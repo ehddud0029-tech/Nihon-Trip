@@ -206,6 +206,18 @@ def write_moved():
                 f'<!doctype html><html lang="{l}"><head><meta charset="utf-8"><title>Go Nihon Trip</title><meta name="robots" content="noindex">'
                 f'<link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0; url={u}"></head>'
                 f'<body><a href="{u}">{u}</a><script>location.replace("{u}")</script></body></html>')
+    # 추천 숙소 탭(stay/hotels/)은 한국어·영어만 있어서, 다른 언어 주소는 숙소 첫 탭으로 보내요 (2026-12-05, 네이버 '접근 불가' 20곳)
+    for l in LANGS:
+        if l in ('ko', 'en'): continue
+        for c in ['', 'tokyo/', 'osaka/', 'fukuoka/', 'hokkaido/', 'okinawa/', 'nagoya/', 'hiroshima/', 'shikoku/']:
+            d = f'{OUT}/{l}/{c}stay/hotels'
+            if os.path.exists(f'{d}/index.html'): continue
+            u = f'{ORIGIN}{BASE}{l}/{c}stay/'
+            os.makedirs(d, exist_ok=True)
+            open(f'{d}/index.html', 'w', encoding='utf-8').write(
+                f'<!doctype html><html lang="{l}"><head><meta charset="utf-8"><title>Go Nihon Trip</title><meta name="robots" content="noindex">'
+                f'<link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0; url={u}"></head>'
+                f'<body><a href="{u}">{u}</a><script>location.replace("{u}")</script></body></html>')
 
 def write_indexnow():
     """IndexNow 키 파일과, main에 올라갈 때 바뀐 페이지를 빙 등에 알리는 GitHub Actions"""
