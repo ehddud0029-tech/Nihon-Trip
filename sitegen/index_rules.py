@@ -27,6 +27,7 @@ def rule_ok(path):
     if not p: return True
     a = p[0]
     if a in JP_TOPIC_DROP: return False
+    if a == 'deals': return False   # 할인·예약 모음(제휴 링크만, patch_deals.py)
     if a in ('stay', 'drink'): return len(p) == 1
     if a == 'airport': return len(p) <= 2
     if a == 'place': return len(p) > 1 and p[1] in _pkeep()   # 2단계

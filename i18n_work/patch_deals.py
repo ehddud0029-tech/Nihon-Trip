@@ -1,0 +1,78 @@
+# 할인·예약 모음 페이지(deals/, 탭 stay·attractions·tours·esim) 추가 (2026-12-05, 사용자 요청).
+# 화면 코드 sitegen/deals_view.js → html·backup pre의 DEALS 블록. 메뉴·하단 탭 '할인 예약'(한국어·영어에서만 보임).
+# gen.py 경로(한·영만), index_rules.py(검색 제외), verify2.py에도 적용. 여러 번 돌려도 안전. 번역 tr_67(영어).
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from patch_weather import block
+W = '/home/claude'
+FILES = [f'{W}/tabishiori.html', f'{W}/i18n_work/backup/tabishiori.pre.html']
+VIEW = '/*DEALS_BEGIN*/\n' + open(f'{W}/sitegen/deals_view.js', encoding='utf-8').read().strip() + '\n/*DEALS_END*/'
+CSS = """/*DLCSS_BEGIN*/
+html:not([lang=ko]):not([lang=en]) [data-view=deals]{display:none!important}
+.dlsec{margin-top:22px}.dlh{margin:16px 0 8px;font-size:15px}.dltop{margin:6px 0 4px}
+.dlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.dlgrid.one{grid-template-columns:minmax(0,1fr)}
+.dlc{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:inherit;text-decoration:none}
+.dlc:hover{border-color:#287DFA}.dlc b{font-size:15.5px;line-height:1.4}.dlk{font-size:11.5px;font-weight:700;color:#287DFA}.dld{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.dlgo{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:#287DFA}
+.dlbig{background:linear-gradient(135deg,#eef4ff,#fff);border-color:#b9d1ff}.dlbig b{font-size:19px}.dlbig .dlgo{color:#B5452B}
+.dlmore{margin:10px 0 0}.dlmore a{font-weight:600}
+/*DLCSS_END*/"""
+ICON = '<path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/>'
+NAV = ('<a href="#deals" data-view="deals"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+       + ICON + '</svg><span>할인 예약</span></a>\n      ')
+MTAB = ('<a href="#deals" data-view="deals"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+        + ICON + '</svg></i>할인 예약</a>\n')
+META = """/*DLMETA_BEGIN*/
+function dealsMeta(L){
+  const M = {ko:{"":["일본 여행 할인·예약 모음 – 호텔 특가·입장권·투어·eSIM","도쿄·오사카·교토·삿포로·후쿠오카 호텔 할인, 디즈니·USJ·팀랩 입장권, 후지산·교토 근교 투어, 일본 eSIM 특가 링크를 한곳에 모았어요."],
+    stay:["일본 호텔 할인 예약 – 도시별 숙소 특가","도쿄·오사카·교토·나고야·삿포로·후쿠오카 호텔 할인과 역 가까운 추천 숙소 예약 링크."],
+    attractions:["일본 어트랙션 입장권 – 디즈니·USJ·팀랩·시부야 스카이","도쿄 디즈니 리조트, 유니버설 스튜디오 재팬, 팀랩, 시부야 스카이, 추라우미 수족관 입장권과 교통 패스."],
+    tours:["일본 근교 투어·체험 – 후지산·교토·비에이·유후인","후지산 당일 투어, 교토·나라 투어, 기모노 체험, 비에이·후라노, 유후인·벳푸, 미야지마 투어 예약 링크."],
+    esim:["일본 eSIM 특가 – 바로 개통되는 데이터 eSIM","QR로 바로 개통되는 일본 eSIM 특가와 eSIM·포켓와이파이·유심 비교."]},
+   en:{"":["Japan Travel Deals – Hotels, Attraction Tickets, Tours & eSIM","Hotel deals in Tokyo, Osaka, Kyoto, Sapporo and Fukuoka, Disney, USJ and teamLab tickets, day tours from Tokyo and Kyoto, and Japan eSIM offers in one place."],
+    stay:["Japan Hotel Deals – Discounted Stays by City","Hotel deals in Tokyo, Osaka, Kyoto, Nagoya, Sapporo and Fukuoka, plus recommended hotels near stations."],
+    attractions:["Japan Attraction Tickets – Disney, USJ, teamLab & Shibuya Sky","Tickets for Tokyo Disney Resort, Universal Studios Japan, teamLab, Shibuya Sky and Churaumi Aquarium, plus sightseeing passes."],
+    tours:["Japan Day Tours & Experiences – Mt Fuji, Kyoto, Biei, Yufuin","Mt Fuji day tours, Kyoto and Nara tours, kimono rental, Biei and Furano, Yufuin and Beppu, and Miyajima tours."],
+    esim:["Japan eSIM Deals – Data eSIM You Can Activate Instantly","Japan eSIM offers that activate by QR code, plus a comparison of eSIM, pocket Wi-Fi and SIM cards."]}};
+  const m = (M[L]||M.en)[DEAL_TABS.some(x=>x[0]===st.sub)?st.sub:""];
+  return {title:m[0]+" | Go Nihon Trip", desc:m[1]};
+}
+/*DLMETA_END*/"""
+R = [
+ ('  if(s.view==="drink") return DRINK_CITIES', '  if(s.view==="deals") return "deals/";\n  if(s.view==="drink") return DRINK_CITIES'),
+ ('  if(seg[0]==="drink"){', '  if(seg[0]==="deals"){ st.view="deals"; st.city="all"; return; }\n  if(seg[0]==="drink"){'),
+ ('||st.view==="drink");', '||st.view==="drink"||st.view==="deals");'),
+ ('  if(st.view==="drink") return drinkMeta(L,T);', '  if(st.view==="drink") return drinkMeta(L,T);\n  if(st.view==="deals") return dealsMeta(L);'),
+ ('  if(s.view==="drink") return !DRINK_CITIES', '  if(s.view==="deals") return ["stay","attractions","tours","esim"].includes(t)?t:"";\n  if(s.view==="drink") return !DRINK_CITIES'),
+ ('  if(seg[0]==="drink"&&n===2&&', '  if(seg[0]==="deals"&&n===2&&["stay","attractions","tours","esim"].includes(l)) return l;\n  if(seg[0]==="drink"&&n===2&&'),
+ ('<a href="#guide" data-view="guide"><svg', NAV + '<a href="#guide" data-view="guide"><svg'),
+ ('  <a href="#guide" data-view="guide"><i>', MTAB + '  <a href="#guide" data-view="guide"><i>'),
+]
+for fn in FILES:
+    s = open(fn, encoding='utf-8').read()
+    s = block(s, '/*DLCSS_BEGIN*/', '/*DLCSS_END*/', CSS, 'footer{border-top:1px solid var(--line);')
+    s = block(s, '/*DEALS_BEGIN*/', '/*DEALS_END*/', VIEW, '/*SUBTAB_BEGIN*/')
+    s = block(s, '/*DLMETA_BEGIN*/', '/*DLMETA_END*/', META, 'function setMeta(sel,val)')
+    for a, b in R:
+        if b in s: continue
+        assert s.count(a) == 1, (fn, a[:60], s.count(a)); s = s.replace(a, b)
+    open(fn, 'w', encoding='utf-8').write(s); print('ok', fn)
+
+# gen.py: 한·영만 경로 생성
+g = f'{W}/sitegen/gen.py'; s = open(g, encoding='utf-8').read()
+a = 'r.push("drink/","drink/types/","drink/visit/","drink/carry/");'
+b = a + ' if(typeof dealOn==="function"&&dealOn()) for(const t of ["","stay","attractions","tours","esim"]) r.push(`deals/${t?t+"/":""}`);'
+if b not in s:
+    assert s.count(a) == 1; s = s.replace(a, b); open(g, 'w', encoding='utf-8').write(s); print('ok gen')
+# index_rules.py: 제휴 링크 모음이라 검색 제외
+p = f'{W}/sitegen/index_rules.py'; s = open(p, encoding='utf-8').read()
+a = "    if a in JP_TOPIC_DROP: return False\n"
+b = a + "    if a == 'deals': return False   # 할인·예약 모음(제휴 링크만, patch_deals.py)\n"
+if b not in s:
+    assert s.count(a) == 1; s = s.replace(a, b); open(p, 'w', encoding='utf-8').write(s); print('ok rules')
+# verify2.py: 영어에서 탭까지 돌기
+v = f'{W}/i18n_work/verify2.py'; s = open(v, encoding='utf-8').read()
+a = ' for(const t of ["types","visit","carry"]){ st.view="drink"; st.city="all"; st.sub=t; await R(); } st.sub="";'
+b = a + ' if(typeof dealOn==="function"&&dealOn()){ for(const t of ["","stay","attractions","tours","esim"]){ st.view="deals"; st.city="all"; st.sub=t; await R(); } st.sub=""; }'
+if b not in s:
+    assert s.count(a) == 1; s = s.replace(a, b); open(v, 'w', encoding='utf-8').write(s); print('ok verify2')
