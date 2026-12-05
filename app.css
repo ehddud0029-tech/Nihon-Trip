@@ -750,6 +750,16 @@ body.nowx #wxnote{display:none}
 .icity .ijump{margin:14px 0 6px}.icity .sgh{margin-top:26px}.icity .ifr{margin:-4px 0 12px;color:var(--ink-2);line-height:1.6}.icity .faq{margin-top:28px}.icity .faq dd a{font-weight:700}
 .itin .igrp .sgh a{color:inherit;text-decoration:none}.itin .igrp .sgh a:hover{text-decoration:underline}.itin .igrp .imore{margin:10px 0 0;font-size:14px;font-weight:600}
 /*ICCSS_END*/
+/*DLCSS_BEGIN*/
+html:not([lang=ko]):not([lang=en]) [data-view=deals]{display:none!important}
+.dlsec{margin-top:22px}.dlh{margin:16px 0 8px;font-size:15px}.dltop{margin:6px 0 4px}
+.dlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.dlgrid.one{grid-template-columns:minmax(0,1fr)}
+.dlc{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:inherit;text-decoration:none}
+.dlc:hover{border-color:#287DFA}.dlc b{font-size:15.5px;line-height:1.4}.dlk{font-size:11.5px;font-weight:700;color:#287DFA}.dld{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.dlgo{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:#287DFA}
+.dlbig{background:linear-gradient(135deg,#eef4ff,#fff);border-color:#b9d1ff}.dlbig b{font-size:19px}.dlbig .dlgo{color:#B5452B}
+.dlmore{margin:10px 0 0}.dlmore a{font-weight:600}
+/*DLCSS_END*/
 footer{border-top:1px solid var(--line);color:var(--ink-2);font-size:12.5px}
 footer .wrap{padding-block:20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -2021,6 +2021,7 @@ function pathOf(s){
   if(!s.__sb){ const sb=subOk(s); if(sb) return pathOf({...s,__sb:1})+sb+"/"; }
   if(s.view==="weather"){ const c=WXN[s.city]?s.city:"all", m=s.wm>=1&&s.wm<=12?s.wm:0; return c==="all"?(m?`weather/${m}/`:"weather/"):(m?`${c}/weather/${m}/`:`${c}/weather/`); }
   if(s.view==="airport"){ const a=APS[s.ap]?s.ap:""; return "airport/"+(a?a+"/"+(s.apk&&apOpts(a,s.apk).length?s.apk+"/":""):""); }
+  if(s.view==="deals") return "deals/";
   if(s.view==="drink") return DRINK_CITIES.includes(s.city) ? `${s.city}/drink/${s.dtab&&DRINK_TABS.includes(s.dtab)?s.dtab+"/":""}` : "drink/";
   if(s.view==="stay") return STAY_CITIES.includes(s.city) ? `${s.city}/stay/` : "stay/";
   if(s.view==="saved") return "saved/";
@@ -2048,6 +2049,7 @@ function readPath(){
   if(seg[0]==="weather"){ st.view="weather"; st.city="all"; st.wm=+seg[1]>=1&&+seg[1]<=12?+seg[1]:0; return; }
   if((CITIES[seg[0]]||WXN[seg[0]])&&seg[1]==="weather"){ st.view="weather"; st.city=seg[0]; st.wm=+seg[2]>=1&&+seg[2]<=12?+seg[2]:0; return; }
   if(seg[0]==="airport"){ st.view="airport"; st.city="all"; st.ap=APS[seg[1]]?seg[1]:""; st.apk=st.ap&&seg[2]?seg[2]:""; return; }
+  if(seg[0]==="deals"){ st.view="deals"; st.city="all"; return; }
   if(seg[0]==="drink"){ st.view="drink"; st.city="all"; st.dtab=""; return; }
   if(CITIES[seg[0]]&&seg[1]==="drink"){ st.view="drink"; st.city=seg[0]; st.dtab=DRINK_TABS.includes(seg[2])?seg[2]:""; return; }
   if(seg[0]==="stay"){ st.view="stay"; st.city="all"; return; }
@@ -2178,6 +2180,7 @@ function pageMeta(){
   if(st.view==="airport") return apMeta(L,T);
   if(st.view==="stay") return stayMeta(L,T);
   if(st.view==="drink") return drinkMeta(L,T);
+  if(st.view==="deals") return dealsMeta(L);
   if(INFO_VIEWS.includes(st.view)) return {title:IT[st.view]+" | Go Nihon Trip", desc:IT.d};
   if(st.view==="home") return {title:T("Go Nihon Trip · 일본 여행 가이드"), desc:null};
   if(st.view==="itin"){ const IM={ko:["일본 여행 추천 일정 – 도쿄·오사카·교토·후쿠오카·홋카이도·오키나와 코스","{t} – 추천 여행 일정","도쿄·오사카·교토·나고야·히로시마·시코쿠·후쿠오카·홋카이도·오키나와의 며칠짜리 추천 일정. 날짜별 동선과 장소별 입장료까지 한눈에."],en:["Japan Itineraries – Tokyo, Osaka, Kyoto, Fukuoka, Hokkaido & Okinawa","{t} – Suggested itinerary","Multi-day itineraries for Tokyo, Osaka, Kyoto, Nagoya, Hiroshima, Shikoku, Fukuoka, Hokkaido and Okinawa, with day-by-day routes and admission fees."],ja:["日本旅行モデルコース – 東京・大阪・京都・福岡・北海道・沖縄","{t} – モデルコース","東京・大阪・京都・名古屋・広島・四国・福岡・北海道・沖縄の数日間のモデルコース。日ごとのルートと料金を一目で。"],es:["Itinerarios por Japón – Tokio, Osaka, Kioto, Nagoya, Hiroshima, Shikoku, Fukuoka, Hokkaido y Okinawa","{t} – Itinerario recomendado","Itinerarios de varios días por Tokio, Osaka, Kioto, Nagoya, Hiroshima, Shikoku, Fukuoka, Hokkaido y Okinawa, con rutas diarias y precios de entrada."],fr:["Itinéraires au Japon – Tokyo, Osaka, Kyoto, Nagoya, Hiroshima, Shikoku, Fukuoka, Hokkaido et Okinawa","{t} – Itinéraire conseillé","Itinéraires de plusieurs jours à Tokyo, Osaka, Kyoto, Nagoya, Hiroshima, Shikoku, Fukuoka, Hokkaido et Okinawa, avec trajets jour par jour et tarifs."],zh:["日本旅行推荐行程 – 东京·大阪·京都·福冈·北海道·冲绳路线","{t} – 推荐行程","东京、大阪、京都、名古屋、广岛、四国、福冈、北海道、冲绳的多日推荐行程，每日路线和门票一目了然。"],tw:["日本旅行推薦行程 – 東京·大阪·京都·福岡·北海道·沖繩路線","{t} – 推薦行程","東京、大阪、京都、名古屋、廣島、四國、福岡、北海道、沖繩的多日推薦行程，每日路線和門票一目瞭然。"],th:["แผนเที่ยวญี่ปุ่นแนะนำ – โตเกียว โอซาก้า เกียวโต ฟุกุโอกะ ฮอกไกโด โอกินาว่า","{t} – แผนเที่ยวแนะนำ","แผนเที่ยวหลายวันในโตเกียว โอซาก้า เกียวโต นาโกย่า ฮิโรชิม่า ชิโกกุ ฟุกุโอกะ ฮอกไกโด และโอกินาว่า พร้อมเส้นทางรายวันและค่าเข้าชม"]}[(window.I18N&&window.I18N.lang)||"ko"];
@@ -2244,6 +2247,22 @@ function drinkMeta(L,T){
   return {title:f(C[0],o)+" | Go Nihon Trip", desc:f(C[1],o)};
 }
 /*DRMETA_END*/
+/*DLMETA_BEGIN*/
+function dealsMeta(L){
+  const M = {ko:{"":["일본 여행 할인·예약 모음 – 호텔 특가·입장권·투어·eSIM","도쿄·오사카·교토·삿포로·후쿠오카 호텔 할인, 디즈니·USJ·팀랩 입장권, 후지산·교토 근교 투어, 일본 eSIM 특가 링크를 한곳에 모았어요."],
+    stay:["일본 호텔 할인 예약 – 도시별 숙소 특가","도쿄·오사카·교토·나고야·삿포로·후쿠오카 호텔 할인과 역 가까운 추천 숙소 예약 링크."],
+    attractions:["일본 어트랙션 입장권 – 디즈니·USJ·팀랩·시부야 스카이","도쿄 디즈니 리조트, 유니버설 스튜디오 재팬, 팀랩, 시부야 스카이, 추라우미 수족관 입장권과 교통 패스."],
+    tours:["일본 근교 투어·체험 – 후지산·교토·비에이·유후인","후지산 당일 투어, 교토·나라 투어, 기모노 체험, 비에이·후라노, 유후인·벳푸, 미야지마 투어 예약 링크."],
+    esim:["일본 eSIM 특가 – 바로 개통되는 데이터 eSIM","QR로 바로 개통되는 일본 eSIM 특가와 eSIM·포켓와이파이·유심 비교."]},
+   en:{"":["Japan Travel Deals – Hotels, Attraction Tickets, Tours & eSIM","Hotel deals in Tokyo, Osaka, Kyoto, Sapporo and Fukuoka, Disney, USJ and teamLab tickets, day tours from Tokyo and Kyoto, and Japan eSIM offers in one place."],
+    stay:["Japan Hotel Deals – Discounted Stays by City","Hotel deals in Tokyo, Osaka, Kyoto, Nagoya, Sapporo and Fukuoka, plus recommended hotels near stations."],
+    attractions:["Japan Attraction Tickets – Disney, USJ, teamLab & Shibuya Sky","Tickets for Tokyo Disney Resort, Universal Studios Japan, teamLab, Shibuya Sky and Churaumi Aquarium, plus sightseeing passes."],
+    tours:["Japan Day Tours & Experiences – Mt Fuji, Kyoto, Biei, Yufuin","Mt Fuji day tours, Kyoto and Nara tours, kimono rental, Biei and Furano, Yufuin and Beppu, and Miyajima tours."],
+    esim:["Japan eSIM Deals – Data eSIM You Can Activate Instantly","Japan eSIM offers that activate by QR code, plus a comparison of eSIM, pocket Wi-Fi and SIM cards."]}};
+  const m = (M[L]||M.en)[DEAL_TABS.some(x=>x[0]===st.sub)?st.sub:""];
+  return {title:m[0]+" | Go Nihon Trip", desc:m[1]};
+}
+/*DLMETA_END*/
 function setMeta(sel,val){ const m=document.querySelector(sel); if(m&&val) m.setAttribute("content",val); }
 function syncUrl(){
   if(!ROUTED) return;
@@ -2266,7 +2285,7 @@ function render(){
   document.body.classList.toggle("is-itin", st.view==="itin");
   document.body.classList.toggle("is-place", st.view==="place");
   document.body.classList.toggle("is-info", INFO_VIEWS.includes(st.view));
-  document.body.classList.toggle("is-wx", st.view==="weather"||st.view==="airport"||st.view==="stay"||st.view==="drink");
+  document.body.classList.toggle("is-wx", st.view==="weather"||st.view==="airport"||st.view==="stay"||st.view==="drink"||st.view==="deals");
   if(st.view==="place"){ const it=byId(st.place); if(!it || !PLACE_TYPES.includes(it.type)) st.view="home"; else { st.city=it.city; st.area=it.sub&&AREA[it.sub]?it.sub:"all"; } }
   if(st.view!=="map" && MAP){ try{ MAP.remove(); }catch(_){} MAP=null; MAPREADY=false; }
   if(st.view==="map"){ setNav(); const mw=$("#mapwrap"); if(!mw || !mw.dataset.live){ $("#main").innerHTML = V.map(); $("#mapwrap").dataset.live="1"; mapMount(); } else mapListRender(); syncUrl(); return; }
@@ -3172,10 +3191,60 @@ V.drink = function(){
   </div>`;
 };
 /*DRINK_END*/
+/*DEALS_BEGIN*/
+/* 할인·예약 모음: deals/ (전체) · deals/stay/ · deals/attractions/ · deals/tours/ · deals/esim/ (i18n_work/patch_deals.py)
+   제휴 링크만 모은 페이지라 한국어·영어에서만 보여요(메뉴도 숨김). 검색에서는 뺌(index_rules.py).
+   '할인' 문구는 2026-12-05 링크 페이지에서 할인 표시를 확인한 곳에만: Trip.com 호텔 목록(특별 할인 N%)·호텔 특가 페이지(최대 80%)·마이리얼트립 eSIM(전 상품 특가). 투어·입장권은 '최저가 보기'. */
+const DEAL_TABS = [["","전체"],["stay","숙소"],["attractions","어트랙션·입장권"],["tours","투어·체험"],["esim","eSIM"]];
+const DEAL_ATTR = ["disney","usj","teamlab","shibuyasky","churaumi","amazing","hakone"];
+const DEAL_TOURS = ["fuji","kyotonara","kimono","biei","otaru","shirakawago","yufuin","miyajima","naoshima","snorkel"];
+const DEAL_ESIM = "https://myrealt.rip/10FBq6a";
+const dealOn = () => ["ko","en"].includes((window.I18N&&window.I18N.lang)||"ko");
+const dealA = (u, inner, cls) => `<a class="${cls||"dlc"}" href="${u}" target="_blank" rel="sponsored noopener">${inner}</a>`;
+function dealTour(k, kind){
+  const t = typeof AD_T!=="undefined" && AD_T[k]; if(!t) return "";
+  return dealA(adUrl(t[0]), `<span class="dlk">${kind}</span><b>${esc(t[1])}</b><span class="dld">${esc(t[2])}</span><span class="dlgo">Trip.com에서 최저가 보기 →</span>`);
+}
+function dealStay(){
+  const lang = (window.I18N&&window.I18N.lang)||"ko";
+  const big = lang==="ko" && typeof TRIP_DEAL!=="undefined" ? dealA(TRIP_DEAL, `<span class="dlk">Trip.com 호텔 특가</span><b>기간 한정 호텔 특가 – 최대 80% 할인</b><span class="dld">Trip.com이 모아 둔 호텔 할인 상품이에요. 할인 폭과 수량은 상품마다 달라요.</span><span class="dlgo">할인 특가 보러 가기 →</span>`, "dlc dlbig") : "";
+  const cities = typeof TRIP_LINKS!=="undefined" ? Object.values(TRIP_LINKS).flat() : [];
+  const city = cities.map(([n,u])=>dealA(u, `<span class="dlk">숙소 · Trip.com</span><b>${esc(n)} 숙소</b><span class="dld">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="dlgo">할인가로 숙소 예약하기 ↗</span>`)).join("");
+  const mrt = typeof HOTELS!=="undefined" ? HOTELS.map(h=>dealA(h.url, `<span class="dlk">추천 숙소 · 마이리얼트립</span><b>${esc(h.ko)}</b><span class="dld">${esc(CITIES[h.city]?CITIES[h.city].ko:"")} · ${esc(h.st||h.area||"")}</span><span class="dlgo">마이리얼트립에서 가격 보기 →</span>`)).join("") : "";
+  return `${big?`<div class="dlgrid one">${big}</div>`:""}
+   <h4 class="dlh">도시별 호텔 할인</h4><div class="dlgrid">${city}</div>
+   ${mrt?`<h4 class="dlh">역 가까운 추천 숙소</h4><div class="dlgrid">${mrt}</div>`:""}
+   <p class="dlmore"><a href="${ROUTED?window.NT_BASE+LPRE+"stay/":"#stay"}" data-view="stay">지역별로 묵기 좋은 동네 비교하기 →</a></p>`;
+}
+function dealEsim(){
+  return `<div class="dlgrid one">${dealA(DEAL_ESIM, `<span class="dlk">eSIM · 마이리얼트립</span><b>일본 eSIM – 전 상품 특가</b><span class="dld">QR을 찍으면 바로 개통돼요. 기기를 들고 다니거나 반납할 필요가 없고, 한국 번호도 그대로 켜 둘 수 있어요. eSIM을 지원하는 휴대폰만 쓸 수 있어요.</span><span class="dlgo">특가로 eSIM 사기 →</span>`, "dlc dlbig")}</div>
+   <p class="dlmore"><a href="${ROUTED?window.NT_BASE+LPRE+"guide/connect/":"#guide"}">eSIM·포켓와이파이·유심·로밍 비교 보기 →</a></p>`;
+}
+V.deals = function(){
+  if(!dealOn()) return `<div class="wx"><div class="ghead"><h2>할인·예약 모음</h2><p>이 페이지는 한국어·영어에서만 볼 수 있어요.</p></div></div>`;
+  const t = DEAL_TABS.some(x=>x[0]===st.sub) ? st.sub : "";
+  const sec = (k, h, body) => `<section class="dlsec" id="dl-${k}"><h3 class="sgh"><span>${h}</span></h3>${body}</section>`;
+  const S = {
+    stay: () => sec("stay","숙소", dealStay()),
+    attractions: () => sec("attractions","어트랙션·입장권", `<div class="dlgrid">${DEAL_ATTR.map(k=>dealTour(k,["amazing","hakone"].includes(k)?"교통·관광 패스":"입장권")).join("")}</div>`),
+    tours: () => sec("tours","투어·체험", `<div class="dlgrid">${DEAL_TOURS.map(k=>dealTour(k,k==="kimono"||k==="snorkel"?"체험":"투어")).join("")}</div>`),
+    esim: () => sec("esim","eSIM", dealEsim()),
+  };
+  const body = t ? S[t]() : ["stay","attractions","tours","esim"].map(k=>S[k]()).join("");
+  return `<div class="wx deals">
+   <div class="ghead"><h2>할인·예약 모음 – 숙소·입장권·투어·eSIM</h2><p>일본 여행에서 미리 예약하면 좋은 숙소, 테마파크·전망대 입장권, 근교 투어, eSIM을 한곳에 모았어요. 가격과 할인은 예약 날짜와 상품마다 달라서 링크한 페이지에서 꼭 확인하세요.</p></div>
+   <p class="adnote dltop"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있고, 가격은 같아요.</p>
+   ${subTabs(DEAL_TABS, t)}
+   ${body}
+   <p class="sisrc">2026년 12월 5일 기준이에요. 할인 표시는 Trip.com 호텔·마이리얼트립 eSIM 페이지에서 확인했고, 투어·입장권은 Trip.com 검색 결과의 최저가로 연결돼요.</p>
+  </div>`;
+};
+/*DEALS_END*/
 /*SUBTAB_BEGIN*/
 function subOk(s){
   const t=s.sub; if(!t) return "";
   if(s.view==="stay") return (t==="booking"||(t==="hotels"&&typeof stayShowHotels==="function"&&stayShowHotels())||(typeof stayNb==="function"&&stayNb(STAY_CITIES.includes(s.city)?s.city:"",t)))?t:"";
+  if(s.view==="deals") return ["stay","attractions","tours","esim"].includes(t)?t:"";
   if(s.view==="drink") return !DRINK_CITIES.includes(s.city)&&["types","visit","carry"].includes(t)?t:"";
   if(s.view==="weather") return WXN[s.city]&&s.city!=="all"&&!(s.wm>=1&&s.wm<=12)&&["outfit","faq"].includes(t)?t:"";
   if(s.view==="transport") return ["times","airport","ic"].includes(t)?t:"";
@@ -3186,6 +3255,7 @@ function subFromSeg(seg){
   const n=seg.length, l=seg[n-1];
   if(seg[0]==="stay"&&n===2&&["hotels","booking"].includes(l)) return l;
   if(CITIES[seg[0]]&&seg[1]==="stay"&&n===3&&(["hotels","booking"].includes(l)||(typeof stayNb==="function"&&stayNb(seg[0],l)))) return l;
+  if(seg[0]==="deals"&&n===2&&["stay","attractions","tours","esim"].includes(l)) return l;
   if(seg[0]==="drink"&&n===2&&["types","visit","carry"].includes(l)) return l;
   if((CITIES[seg[0]]||WXN[seg[0]])&&seg[1]==="weather"&&n===3&&["outfit","faq"].includes(l)) return l;
   if(seg[n-2]==="transport"&&["times","airport","ic"].includes(l)) return l;
