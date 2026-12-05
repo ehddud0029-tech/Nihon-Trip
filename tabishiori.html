@@ -3495,7 +3495,7 @@ const AD_ITIN = {"hakone": ["hakone", "fuji"], "tokyo-fuji": ["fuji", "hakone", 
 const adLang = () => (window.I18N&&window.I18N.lang)||"ko";
 const adOn = () => ["ko","en"].includes(adLang());
 const adUrl = kw => (adLang()==="en" ? "https://www.trip.com/things-to-do/list?locale=en-US&curr=USD&keyword=" : "https://kr.trip.com/things-to-do/list?keyword=") + encodeURIComponent(kw) + "&Allianceid=11318805&SID=335739587&trip_sub1=gonihontrip&trip_sub3=P21198942";
-const adCard = k => { const t=AD_T[k]; return t?`<a class="adrec" href="${adUrl(t[0])}" target="_blank" rel="sponsored noopener"><span class="adk">투어·입장권</span><b>${esc(t[1])}</b><span class="add">${esc(t[2])}</span><span class="adgo">Trip.com 할인가로 구매하기 →</span></a>`:""; };
+const adCard = k => { const t=AD_T[k]; return t?`<a class="adrec" href="${adUrl(t[0])}" target="_blank" rel="sponsored noopener"><span class="adk">투어·입장권</span><b>${esc(t[1])}</b><span class="add">${esc(t[2])}</span><span class="adgo">Trip.com에서 최저가 보기 →</span></a>`:""; };
 const adHotel = (c,nm) => { let l=(typeof TRIP_LINKS!=="undefined"&&TRIP_LINKS[c])||[]; if(nm) l=l.filter(x=>x[0]===nm); return l.slice(0,1).map(([n,u])=>`<a class="adrec h" href="${u}" target="_blank" rel="sponsored noopener"><span class="adk">숙소 · Trip.com</span><b>${esc(n)} 숙소</b><span class="add">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="adgo">Trip.com 할인가로 숙소 예약하기 ↗</span></a>`).join(""); };
 const adNote = `<p class="adnote"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있고, 가격은 같아요.</p>`;
 function adMonth(M){ if(!adOn()) return ""; const m=AD_MONTH[M]; if(!m) return "";
