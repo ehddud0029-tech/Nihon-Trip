@@ -1122,7 +1122,7 @@ function renderCities(){
     const moveCell = `<div class="bmove"><dt>${esc(((tgOn()&&A?A.ko:AREA[pa]?.ko)||c.ko).replace(/ 시내$/,""))} 시내 이동</dt><dd class="mv">${tgMove(pa).map(([k,t])=>`<p class="mv-${k}"><span>${MOVE_LABEL[k]}</span>${esc(t)}</p>`).join("")}</dd>
       <dd class="sub links"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((AREA[pa]?.jp.split("・")[0]||c.jp)+" 駅")}" target="_blank" rel="noopener">주변 역 지도 ↗</a></dd></div>`;
     const ic = IC_CARDS.find(x=>x.cities.includes(st.city));
-    const icBrief = ic ? `<div class="bic"><dt>교통카드</dt><dd class="icrow">${ic.img?`<img src="${ic.img}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<span><b>${esc(ic.name)}</b><small>${esc(ic.area)}</small></span></dd><dd class="sub">${esc(ic.cities[0]===st.city?ic.buy[0]:(ICBUY[st.city]||ic.buy[0]))}</dd><dd class="sub links"><a href="#icguide">교통카드 자세히 보기 ↓</a></dd></div>` : icCell;
+    const icBrief = ic ? `<div class="bic"><dt>교통카드</dt><dd class="icrow">${ic.img?`<img src="${ic.img}" alt="${esc(ic.name)}" loading="lazy" referrerpolicy="no-referrer">`:""}<span><b>${esc(ic.name)}</b><small>${esc(ic.area)}</small></span></dd><dd class="sub">${esc(ic.cities[0]===st.city?ic.buy[0]:(ICBUY[st.city]||ic.buy[0]))}</dd><dd class="sub links"><a href="#icguide">교통카드 자세히 보기 ↓</a></dd></div>` : icCell;
     // 주제별 두 번째 칸 (공항 정보 대신)
     let extraCell = apCell;
     if(st.view==="festivals"){
@@ -1461,7 +1461,7 @@ const smallImg = src => String(src).replace(/\/(\d+)px-([^/]+)$/, "/120px-$2");
 function mapThumb(x){
   const ph = PHOTO[x.id], it = x.cat==="spot" ? byId(x.id) : null;
   const key = x.cat==="spot" ? (MICON[it?.cat] ? it.cat : "nature") : x.cat;
-  return `<span class="mthumb" aria-hidden="true">${ph?`<img src="${esc(smallImg(ph.src))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${MICON[key]}</svg>`}</span>`;
+  return `<span class="mthumb" aria-hidden="true">${ph?`<img src="${esc(smallImg(ph.src))}" alt="${esc(x.name||(byId(x.id)||{}).name||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${MICON[key]}</svg>`}</span>`;
 }
 function mapGeoJSON(){
   return {type:"FeatureCollection",features:mapFiltered().map(x=>({type:"Feature",properties:{id:x.id,cat:x.cat},geometry:{type:"Point",coordinates:[x.ll[1],x.ll[0]]}}))};
@@ -2301,7 +2301,7 @@ let PLACE_IDX = null;
 function placeIdOf(slug){ if(!PLACE_IDX){ PLACE_IDX={}; ALL.forEach(x=>{ if(PLACE_TYPES.includes(x.type)) PLACE_IDX[placeSlug(x.id)]=x.id; }); } return PLACE_IDX[slug]; }
 const placeHref = id => ROUTED ? window.NT_BASE + LPRE + `place/${placeSlug(id)}/` : "#";
 const TYPE_VIEW = {spot:"spots",fest:"festivals",shop:"shopping",food:"food"};
-const plateHTML = it => `<div class="plate" style="--c:var(${colorOf(it)})"><span class="tag">${esc(tagOf(it))}</span><span class="k">${itemIcon(it)}</span>${PHOTO[it.id]?`<img class="bg" src="${esc(PHOTO[it.id].src)}" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer">`:""}${imgTag(it.id)}</div>`;
+const plateHTML = it => `<div class="plate" style="--c:var(${colorOf(it)})"><span class="tag">${esc(tagOf(it))}</span><span class="k">${itemIcon(it)}</span>${PHOTO[it.id]?`<img class="bg" src="${esc(PHOTO[it.id].src)}" alt="${esc(it.name||"")}" aria-hidden="true" decoding="async" referrerpolicy="no-referrer">`:""}${imgTag(it.id)}</div>`;
 /*SHOPINFO_BEGIN*/
 /* 쇼핑 장소의 영업시간·공식 사이트 (2026년 11월, 각 시설 공식 사이트 기준). h=매장 영업시간, r=식당가, hs=일요일·공휴일, u=공식 사이트, f=층별 안내가 있는 시설 */
 const SHOP_INFO = {
@@ -3244,7 +3244,7 @@ V.transport = function(){
        || pick(".apsec");
   } else {
     const ic = st.city!=="all" && IC_CARDS.find(x=>x.cities.includes(st.city));
-    const icOv = ic ? `<section class="ovic"><h3 class="sgh"><span>교통카드</span></h3><div class="ovic-card"><div class="icrow">${ic.img?`<img src="${ic.img}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<span><b>${esc(ic.name)}</b><small>${esc(ic.area)}</small></span></div><p>${esc(ic.cities[0]===st.city?ic.buy[0]:(ICBUY[st.city]||ic.buy[0]))}</p><a class="more" href="${ROUTED?window.NT_BASE+LPRE+pathOf({...st,sub:"ic",area:(CITIES[st.city]&&areasOf(st.city)[0])?areasOf(st.city)[0].key:st.area}):"#"}" data-subtab="ic">교통카드 안내<i> →</i></a></div></section>` : "";
+    const icOv = ic ? `<section class="ovic"><h3 class="sgh"><span>교통카드</span></h3><div class="ovic-card"><div class="icrow">${ic.img?`<img src="${ic.img}" alt="${esc(ic.name)}" loading="lazy" referrerpolicy="no-referrer">`:""}<span><b>${esc(ic.name)}</b><small>${esc(ic.area)}</small></span></div><p>${esc(ic.cities[0]===st.city?ic.buy[0]:(ICBUY[st.city]||ic.buy[0]))}</p><a class="more" href="${ROUTED?window.NT_BASE+LPRE+pathOf({...st,sub:"ic",area:(CITIES[st.city]&&areasOf(st.city)[0])?areasOf(st.city)[0].key:st.area}):"#"}" data-subtab="ic">교통카드 안내<i> →</i></a></div></section>` : "";
     body = icOv + notes;   // 아래 탭 이동 버튼은 위 탭과 같아서 뺌 (2026-11 중복 정리)
   }
   return `<div class="sechead"><div><h2>교통</h2><p>공항에서 시내까지, 그리고 도시 안에서 이동하는 방법</p></div></div>
