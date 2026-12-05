@@ -65,7 +65,7 @@ def fake():
      "daily":{"time":days,"weather_code":[0,2,3,61,71,95,45],"temperature_2m_max":[21]*7,"temperature_2m_min":[13]*7,"precipitation_probability_max":[10]*7}}
     return one
 with sync_playwright() as p:
-    b=p.chromium.launch(); pg=b.new_page(viewport={"width":1300,"height":900})
+    b=p.chromium.launch(**({"executable_path": os.environ["NT_CHROME"]} if os.environ.get("NT_CHROME") else {})); pg=b.new_page(viewport={"width":1300,"height":900})
     errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.goto(f"file:///home/claude/tabishiori.html?lang={LANG}"); pg.wait_for_timeout(800)
     one=fake(); keys=pg.evaluate("Object.keys(CITIES)")

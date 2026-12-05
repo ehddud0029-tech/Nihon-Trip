@@ -98,7 +98,7 @@ def main():
     gen.OUT = adir; ha, ra = serve(adir, gen.Handler)
     outs = []
     with sync_playwright() as p:
-        br = p.chromium.launch()
+        br = p.chromium.launch(**({"executable_path": os.environ["NT_CHROME"]} if os.environ.get("NT_CHROME") else {}))
         for i, lp in enumerate(paths, 1):
             lang, path = lp.split(':', 1); pre = '' if lang == 'ko' else lang + '/'
             b, a = f'{TMP}/b{i}.png', f'{TMP}/a{i}.png'
