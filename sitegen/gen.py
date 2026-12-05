@@ -328,7 +328,7 @@ def main():
     pages = []
     META = {}
     with sync_playwright() as p:
-        br = p.chromium.launch()
+        br = p.chromium.launch(**({"executable_path": os.environ["NT_CHROME"]} if os.environ.get("NT_CHROME") else {}))
         for lang in LANGS:
             pg = br.new_page(viewport={'width': 1300, 'height': 900})
             errs = []

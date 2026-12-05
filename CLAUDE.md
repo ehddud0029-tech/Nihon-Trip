@@ -116,6 +116,8 @@
 - 이미지 alt 채우기(2026-12-05, 네이버 서치어드바이저 'Alt 속성 누락' 대응): 지도·추천 일정 작은 사진(mapThumb)·장소 카드 배경 사진·교통카드 사진에 이름을 alt로. `i18n_work/patch_alt.py`(html·pre, alt="" 남으면 멈춤). region_inject 뒤에 다시 돌려 주세요.
 - Trip.com 제휴 배너(2026-12-05, 사용자 요청): 첫 화면 맨 위 요약 칸 끝에 '{M}월 추천 투어·숙소'(.brec, 고른 달의 투어 3개 + 숙소 1개), 추천 일정 상세의 일정 팁 위에 '이 일정에 필요한 투어·입장권'(.adblk, 일정 key 앞부분·도시별 투어 + 도시 숙소 링크, 하코다테·다카야마·이시가키·미야코는 숙소 없음). 투어는 Trip.com 검색 링크(제휴 ID, trip_sub1=gonihontrip), 숙소는 patch_tripad.py의 TRIP_LINKS. 한국어·영어만, rel="sponsored", '광고' 표시와 수수료 안내. 버튼 문구는 Trip.com 페이지 확인 결과대로(2026-12-05): 투어는 상품별 할인 표시가 없어 '최저가 보기', 숙소는 목록에 '특별 할인 N%'가 떠서 '할인가로 숙소 예약하기'. 데이터·스크립트 `i18n_work/patch_adbanner.py`(html·pre·itin_view.js, 여러 번 돌려도 안전), 번역 tr_66(영어). region_inject 뒤에 다시 돌려 주세요.
 
+- 할인 예약 메뉴 클릭(2026-12-05): VIEWS에 "deals"가 빠져 메뉴를 누르면 관광지로 가던 문제를 `i18n_work/patch_dealsnav.py`(html·pre)로 고침. region_inject 뒤에 다시 돌려 주세요. 새 화면(view)을 추가할 때는 VIEWS 목록에도 꼭 넣기.
+
 ## 수정 전·후 비교 (사용자 요청: 사이트를 고치면 항상 보여주기)
 - 날씨 값은 비교용 예시로 채워요(실제 예보 아님). 화면이 바뀌는 수정을 하면 배포 전에 `python3 sitegen/compare.py <이름> <언어:주소> ... [--mobile] [--ref main]`로 비교 이미지를 만들어 사용자에게 보내요 (왼쪽 수정 전 = 배포된 main, 오른쪽 수정 후 = 작업 공간 원본). 결과는 `sitegen/compare_out/<이름>_<번호>.png`.
 - 바뀐 페이지의 대표 주소 1~3개를 고르고, 모바일 화면이 바뀌면 `--mobile`도 같이 만들어요.

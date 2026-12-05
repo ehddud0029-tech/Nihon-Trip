@@ -1976,7 +1976,7 @@ function arBlock(area, menu, n){
 const restLinks = r => `<a href="${gmapLink(r)}" target="_blank" rel="noopener">Google 지도 ↗</a>`;
 
 /* state */
-const VIEWS = ["home","spots","festivals","food","transport","shopping","map","saved","guide","itin","place","about","contact","privacy","weather","airport","stay","drink"];
+const VIEWS = ["home","spots","festivals","food","transport","shopping","map","saved","guide","itin","place","about","contact","privacy","weather","airport","stay","drink","deals"];
 const INFO_VIEWS = ["about","contact","privacy"];
 const NOW_M = new Date().getMonth()+1;
 const st = {view:"home",homeTo:"spots",city:"all",area:"all",more:false,spotCat:"all",menu:"ramen",q:"",month:NOW_M};
@@ -3149,7 +3149,7 @@ function readPath(){
   if(seg[0]==="guide"){ st.view="guide"; st.gsec=GKEYS.includes(seg[1])?seg[1]:"entry"; return; }
   if(VIEWS.includes(seg[0])){ st.view=seg[0]; if(seg[0]==="festivals"&&+seg[1]>=1&&+seg[1]<=12) st.month=+seg[1]; return; }
   if(CITIES[seg[0]]&&seg[1]==="festivals"){ st.city=seg[0]; st.area="all"; st.view="festivals"; return; }
-  if(CITIES[seg[0]]){ st.city=seg[0]; st.area=seg[1]||"all"; st.view=VIEWS.includes(seg[2])&&!["home","saved","map","guide","itin","place","about","contact","privacy"].includes(seg[2])?seg[2]:"spots"; }
+  if(CITIES[seg[0]]){ st.city=seg[0]; st.area=seg[1]||"all"; st.view=VIEWS.includes(seg[2])&&!["home","saved","map","guide","itin","place","about","contact","privacy","deals"].includes(seg[2])?seg[2]:"spots"; }
 }
 const PMETA = {
  ko:{t:{guide_season:"일본 여행 언제 갈까 – 지역별 벚꽃·장마·단풍 시기와 계절별 옷차림",guide_stay:"일본 숙소 어디가 좋을까 – 도쿄·오사카·교토·후쿠오카·홋카이도·오키나와 숙박 지역 추천",guide_entry:"입국 준비 – 일본 비자, Visit Japan Web 등록, 반입 금지 품목",guide_money:"일본 여행 돈 쓰는 법 – 환전, 현금과 카드 비율, 트래블카드 추천",guide_connect:"일본 여행 통신 – eSIM·포켓와이파이·유심·로밍 비교",guide_etiquette:"일본 여행 에티켓 – 온천, 신사 참배, 쓰레기, 대중교통, 식당 매너",map:"일본 여행 지도 – 관광지·축제·맛집·쇼핑 위치",spots:"{a} 관광지 추천 · {c} 여행",festivals:"{a} 축제·행사 · {c} 여행",food:"{a} 맛집 추천 TOP 5 – 라멘·스시·야키니쿠 메뉴별",transport:"{a} 교통·공항에서 가는 법 · {c} 여행",shopping:"{a} 쇼핑·기념품 · {c} 여행",
