@@ -2402,7 +2402,7 @@ function shopBtn(it){ const s=shopInfo(it); return s&&s.u ? `<a class="btn" href
 /*SHOPINFO_END*/
 /*ADBANNER_BEGIN*/
 /* Trip.com 제휴 배너: 첫 화면 'N월 추천 투어·숙소', 추천 일정 '이 일정에 필요한 투어·입장권' (한국어·영어만, i18n_work/patch_adbanner.py) */
-const AD_T = {"disney": ["Tokyo Disney Resort", "도쿄 디즈니 리조트 입장권", "디즈니랜드·디즈니씨 날짜 지정 티켓"], "usj": ["Universal Studios Japan", "유니버설 스튜디오 재팬 입장권", "날짜 지정 입장권과 익스프레스 패스"], "teamlab": ["teamLab Planets", "팀랩 플래닛 도쿄", "물속을 걸으며 보는 디지털 아트 전시"], "shibuyasky": ["Shibuya Sky", "시부야 스카이 전망대", "해 질 녘 시간대는 일찍 매진돼요"], "fuji": ["Mt Fuji day tour", "후지산·가와구치코 당일 투어", "도쿄 출발 버스 투어"], "hakone": ["Hakone Freepass", "하코네 프리패스", "열차 왕복과 하코네 안 탈것 무제한"], "kimono": ["Kyoto kimono rental", "교토 기모노 체험", "기요미즈데라·기온 산책용 대여"], "kyotonara": ["Kyoto Nara day tour", "교토·나라 당일 투어", "오사카 출발, 사찰과 사슴 공원"], "amazing": ["Osaka Amazing Pass", "오사카 주유패스", "지하철 무제한과 관광지 무료 입장"], "biei": ["Biei Furano tour", "비에이·후라노 당일 투어", "삿포로 출발, 청의 호수와 언덕길"], "otaru": ["Otaru tour", "오타루 투어", "운하와 유리 공방 거리"], "shirakawago": ["Shirakawa-go tour", "시라카와고 투어", "갓쇼즈쿠리 마을 당일 투어"], "churaumi": ["Okinawa Churaumi Aquarium", "추라우미 수족관 입장권", "고래상어가 있는 오키나와 대표 수족관"], "snorkel": ["Okinawa snorkeling", "오키나와 스노클링", "푸른 동굴 등 바다 체험"], "yufuin": ["Yufuin Beppu tour", "유후인·벳푸 버스 투어", "후쿠오카 출발 온천 마을 투어"], "miyajima": ["Miyajima tour", "미야지마 투어", "이쓰쿠시마 신사와 히로시마"], "naoshima": ["Naoshima", "나오시마 투어·입장권", "예술의 섬 나오시마"], "nagoya": ["Nagoya", "나고야 투어·입장권", "나고야성과 근교 명소"], "matsuyama": ["Matsuyama", "마쓰야마 투어·입장권", "도고온천과 마쓰야마성"]};
+const AD_T = {"disney": ["Tokyo Disney Resort", "도쿄 디즈니 리조트 입장권", "디즈니랜드·디즈니씨 날짜 지정 티켓"], "usj": ["Universal Studios Japan", "유니버설 스튜디오 재팬 입장권", "날짜 지정 입장권과 익스프레스 패스"], "teamlab": ["teamLab Planets", "팀랩 플래닛 도쿄", "물속을 걸으며 보는 디지털 아트 전시"], "shibuyasky": ["Shibuya Sky", "시부야 스카이 전망대", "해 질 녘 시간대는 일찍 매진돼요"], "fuji": ["Mt Fuji day tour", "후지산·가와구치코 당일 투어", "도쿄 출발 버스 투어"], "hakone": ["Hakone Freepass", "하코네 프리패스", "열차 왕복과 하코네 안 탈것 무제한"], "kimono": ["Kyoto kimono rental", "교토 기모노 체험", "기요미즈데라·기온 산책용 대여"], "kyotonara": ["Kyoto Nara day tour", "교토·나라 당일 투어", "오사카 출발, 사찰과 사슴 공원"], "amazing": ["Osaka Amazing Pass", "오사카 주유패스", "지하철 무제한과 관광지 무료 입장"], "biei": ["Biei Furano tour", "비에이·후라노 당일 투어", "삿포로 출발, 청의 호수와 언덕길"], "otaru": ["Otaru tour", "오타루 투어", "운하와 유리 공방 거리"], "shirakawago": ["Shirakawa-go tour", "시라카와고 투어", "갓쇼즈쿠리 마을 당일 투어"], "churaumi": ["Okinawa Churaumi Aquarium", "추라우미 수족관 입장권", "고래상어가 있는 오키나와 대표 수족관"], "snorkel": ["Okinawa snorkeling", "오키나와 스노클링", "푸른 동굴 등 바다 체험"], "yufuin": ["Yufuin Beppu tour", "유후인·벳푸 버스 투어", "후쿠오카 출발 온천 마을 투어"], "miyajima": ["Miyajima tour", "미야지마 투어", "이쓰쿠시마 신사와 히로시마"], "naoshima": ["Naoshima", "나오시마 투어·입장권", "예술의 섬 나오시마"], "nagoya": ["Nagoya", "나고야 투어·입장권", "나고야성과 근교 명소"], "matsuyama": ["Matsuyama", "마쓰야마 투어·입장권", "도고온천과 마쓰야마성"], "skytree": ["Tokyo Skytree", "도쿄 스카이트리 전망대", "350m·450m 전망대 입장권"], "harrypotter": ["Warner Bros Studio Tour Tokyo", "워너 브라더스 스튜디오 투어 도쿄 – 해리 포터", "날짜·시간 지정 입장권"], "sanrio": ["Sanrio Puroland", "산리오 퓨로랜드", "헬로키티와 산리오 캐릭터 실내 테마파크"], "subway": ["Tokyo Subway Ticket", "도쿄 지하철 24·48·72시간권", "도쿄메트로·도에이 지하철 무제한"], "skyliner": ["Keisei Skyliner", "게이세이 스카이라이너", "나리타 공항 ↔ 우에노·닛포리 특급"], "nikko": ["Nikko day tour", "닛코 당일 투어", "도쿄 출발, 도쇼구·주젠지호·게곤 폭포"], "kamakura": ["Kamakura day tour", "가마쿠라·에노시마 당일 투어", "도쿄 출발, 대불과 에노덴 해안선"], "kaiyukan": ["Osaka Kaiyukan Aquarium", "가이유칸 수족관 입장권", "고래상어가 있는 오사카 대형 수족관"], "harukas": ["Abeno Harukas 300", "아베노 하루카스 300 전망대", "300m 높이에서 보는 오사카 야경"], "umedasky": ["Umeda Sky Building", "우메다 스카이 빌딩 공중정원", "우메다 야경 전망대"], "jrkansai": ["JR Kansai Area Pass", "JR 간사이 패스", "교토·나라·고베·간사이 공항 JR 무제한"], "rapit": ["Nankai Rapi:t", "난카이 라피트 티켓", "간사이 공항 ↔ 난바 특급"], "arashiyama": ["Arashiyama day tour", "교토 아라시야마 당일 투어", "대나무 숲·도게쓰교와 교토 명소"], "huistenbosch": ["Huis Ten Bosch", "하우스텐보스 입장권·투어", "나가사키 네덜란드풍 테마파크"], "fukuokatower": ["Fukuoka Tower", "후쿠오카 타워 전망대", "모모치 해변 옆 야경 명소"], "aso": ["Aso Kumamoto day tour", "아소·다카치호 당일 투어", "후쿠오카 출발, 화산과 협곡"], "asahiyama": ["Asahiyama Zoo", "아사히야마 동물원", "겨울 펭귄 산책으로 유명한 동물원"], "noboribetsu": ["Noboribetsu day tour", "노보리베쓰·도야호 당일 투어", "삿포로 출발, 지옥계곡과 호수"], "okinawaworld": ["Okinawa World", "오키나와 월드 입장권", "종유동 굴과 전통 공예 마을"], "whale": ["Okinawa whale watching", "오키나와 고래 관찰 투어", "겨울철 게라마 바다 혹등고래"], "kouri": ["Kouri Island day tour", "오키나와 북부 당일 투어", "고우리섬·만좌모·추라우미 수족관"], "ghibli": ["Ghibli Park", "지브리 파크 투어", "나고야 출발, 입장권이 포함된 당일 투어"], "legoland": ["LEGOLAND Japan", "레고랜드 재팬 입장권", "나고야 항구의 레고 테마파크"]};
 const AD_MONTH = {"1": [["biei", "shirakawago", "usj"], "hokkaido"], "2": [["otaru", "biei", "disney"], "hokkaido"], "3": [["fuji", "usj", "kimono"], "osaka"], "4": [["kimono", "fuji", "disney"], "osaka"], "5": [["hakone", "kyotonara", "teamlab"], "tokyo"], "6": [["teamlab", "shibuyasky", "churaumi"], "tokyo"], "7": [["biei", "churaumi", "usj"], "hokkaido"], "8": [["snorkel", "churaumi", "disney"], "osaka"], "9": [["usj", "kyotonara", "hakone"], "osaka"], "10": [["fuji", "shirakawago", "disney"], "tokyo"], "11": [["kimono", "kyotonara", "hakone"], "osaka"], "12": [["disney", "biei", "usj"], "tokyo"]};
 const AD_ITIN = {"hakone": ["hakone", "fuji"], "tokyo-fuji": ["fuji", "hakone", "disney"], "fuji-day": ["fuji", "hakone"], "kyoto": ["kimono", "kyotonara"], "nara": ["kyotonara", "amazing"], "kobe": ["amazing", "usj"], "takamatsu": ["naoshima"], "matsuyama": ["matsuyama"], "takayama": ["shirakawago", "nagoya"], "furano": ["biei"], "hakodate": [], "ishigaki": ["snorkel"], "miyako": ["snorkel"], "itoshima": [], "kansai": ["usj", "kyotonara", "amazing"], "kyushu": ["yufuin"], "setouchi": ["miyajima", "naoshima"], "sapporo": ["biei", "otaru"], "tokyo": ["disney", "teamlab", "shibuyasky"], "osaka": ["usj", "amazing", "kyotonara"], "fukuoka": ["yufuin"], "hokkaido": ["biei", "otaru"], "okinawa": ["churaumi", "snorkel"], "nagoya": ["nagoya", "shirakawago"], "hiroshima": ["miyajima"], "shikoku": ["naoshima", "matsuyama"]};
 const adLang = () => (window.I18N&&window.I18N.lang)||"ko";
@@ -3196,25 +3196,55 @@ V.drink = function(){
    제휴 링크만 모은 페이지라 한국어·영어에서만 보여요(메뉴도 숨김). 검색에서는 뺌(index_rules.py).
    '할인' 문구는 2026-12-05 링크 페이지에서 할인 표시를 확인한 곳에만: Trip.com 호텔 목록(특별 할인 N%)·호텔 특가 페이지(최대 80%)·마이리얼트립 eSIM(전 상품 특가). 투어·입장권은 '최저가 보기'. */
 const DEAL_TABS = [["","전체"],["stay","숙소"],["attractions","어트랙션·입장권"],["tours","투어·체험"],["esim","eSIM"]];
-const DEAL_ATTR = ["disney","usj","teamlab","shibuyasky","churaumi","amazing","hakone"];
-const DEAL_TOURS = ["fuji","kyotonara","kimono","biei","otaru","shirakawago","yufuin","miyajima","naoshima","snorkel"];
+/* 품목 탭 안에서 지역(도시)별로 걸러 보기: st.dcity (2026-12-05, 사용자 요청). 지역 버튼은 그 탭에 상품이 있는 도시만. */
+const DEAL_ATTR = ["disney","usj","teamlab","shibuyasky","skytree","harrypotter","sanrio","kaiyukan","harukas","umedasky","churaumi","okinawaworld","fukuokatower","huistenbosch","asahiyama","legoland","amazing","jrkansai","subway","skyliner","rapit","hakone"];
+const DEAL_PASS = ["amazing","jrkansai","subway","skyliner","rapit","hakone"];
+const DEAL_TOURS = ["fuji","nikko","kamakura","kyotonara","arashiyama","kimono","biei","otaru","noboribetsu","yufuin","aso","kouri","whale","snorkel","ghibli","shirakawago","miyajima","naoshima"];
+const DEAL_EXP = ["kimono","snorkel","whale"];
+const DEAL_CITY = {disney:"tokyo",teamlab:"tokyo",shibuyasky:"tokyo",skytree:"tokyo",harrypotter:"tokyo",sanrio:"tokyo",subway:"tokyo",skyliner:"tokyo",hakone:"tokyo",fuji:"tokyo",nikko:"tokyo",kamakura:"tokyo",
+  usj:"osaka",kaiyukan:"osaka",harukas:"osaka",umedasky:"osaka",amazing:"osaka",jrkansai:"osaka",rapit:"osaka",kyotonara:"osaka",arashiyama:"osaka",kimono:"osaka",
+  fukuokatower:"fukuoka",huistenbosch:"fukuoka",yufuin:"fukuoka",aso:"fukuoka",asahiyama:"hokkaido",biei:"hokkaido",otaru:"hokkaido",noboribetsu:"hokkaido",
+  churaumi:"okinawa",okinawaworld:"okinawa",kouri:"okinawa",whale:"okinawa",snorkel:"okinawa",legoland:"nagoya",ghibli:"nagoya",shirakawago:"nagoya",miyajima:"hiroshima",naoshima:"shikoku"};
+const DEAL_CITIES = ["tokyo","osaka","fukuoka","hokkaido","okinawa","nagoya","hiroshima","shikoku"];
 const DEAL_ESIM = "https://myrealt.rip/10FBq6a";
 const dealOn = () => ["ko","en"].includes((window.I18N&&window.I18N.lang)||"ko");
 const dealA = (u, inner, cls) => `<a class="${cls||"dlc"}" href="${u}" target="_blank" rel="sponsored noopener">${inner}</a>`;
+const dealK = (kind, c) => `<span class="dlk"><span>${kind}</span>${c&&CITIES[c]?`<span class="dlcy">${esc(CITIES[c].ko)}</span>`:""}</span>`;
+const dealCy = c => !st.dcity || !c || c===st.dcity;
 function dealTour(k, kind){
   const t = typeof AD_T!=="undefined" && AD_T[k]; if(!t) return "";
-  return dealA(adUrl(t[0]), `<span class="dlk">${kind}</span><b>${esc(t[1])}</b><span class="dld">${esc(t[2])}</span><span class="dlgo">Trip.com에서 최저가 보기 →</span>`);
+  return dealA(adUrl(t[0]), `${dealK(kind, DEAL_CITY[k])}<b>${esc(t[1])}</b><span class="dld">${esc(t[2])}</span><span class="dlgo">Trip.com에서 최저가 보기 →</span>`);
 }
+const dealTripCities = () => typeof TRIP_LINKS!=="undefined" ? DEAL_CITIES.filter(c=>TRIP_LINKS[c]).flatMap(c=>TRIP_LINKS[c].map(x=>[c,...x])) : [];
+const dealHotels = () => typeof HOTELS!=="undefined" ? HOTELS : [];
+/* 탭별로 상품이 있는 도시 */
+function dealCitiesOf(t){
+  const ks = t==="attractions" ? DEAL_ATTR : t==="tours" ? DEAL_TOURS : t==="stay" ? [] : t==="esim" ? null : DEAL_ATTR.concat(DEAL_TOURS);
+  if(ks===null) return [];
+  const set = new Set(ks.map(k=>DEAL_CITY[k]));
+  if(t==="stay"||!t){ dealTripCities().forEach(x=>set.add(x[0])); dealHotels().forEach(h=>set.add(h.city)); }
+  return DEAL_CITIES.filter(c=>set.has(c));
+}
+function dealCityBar(t){
+  const cs = dealCitiesOf(t); if(!cs.length) return "";
+  const b = (k,l) => `<button type="button" class="chip" data-dlcity="${k}" aria-pressed="${(st.dcity||"")===k}">${esc(l)}</button>`;
+  return `<div class="hometo dlcities" role="group" aria-label="지역 선택">${b("","전체")}${cs.map(c=>b(c,CITIES[c].ko)).join("")}</div>`;
+}
+const dealNone = `<p class="dlnone">이 지역 상품은 아직 없어요. 다른 지역을 골라 보세요.</p>`;
 function dealStay(){
   const lang = (window.I18N&&window.I18N.lang)||"ko";
   const big = lang==="ko" && typeof TRIP_DEAL!=="undefined" ? dealA(TRIP_DEAL, `<span class="dlk">Trip.com 호텔 특가</span><b>기간 한정 호텔 특가 – 최대 80% 할인</b><span class="dld">Trip.com이 모아 둔 호텔 할인 상품이에요. 할인 폭과 수량은 상품마다 달라요.</span><span class="dlgo">할인 특가 보러 가기 →</span>`, "dlc dlbig") : "";
-  const cities = typeof TRIP_LINKS!=="undefined" ? Object.values(TRIP_LINKS).flat() : [];
-  const city = cities.map(([n,u])=>dealA(u, `<span class="dlk">숙소 · Trip.com</span><b>${esc(n)} 숙소</b><span class="dld">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="dlgo">할인가로 숙소 예약하기 ↗</span>`)).join("");
-  const mrt = typeof HOTELS!=="undefined" ? HOTELS.map(h=>dealA(h.url, `<span class="dlk">추천 숙소 · 마이리얼트립</span><b>${esc(h.ko)}</b><span class="dld">${esc(CITIES[h.city]?CITIES[h.city].ko:"")} · ${esc(h.st||h.area||"")}</span><span class="dlgo">마이리얼트립에서 가격 보기 →</span>`)).join("") : "";
+  const city = dealTripCities().filter(x=>dealCy(x[0])).map(([c,n,u])=>dealA(u, `${dealK("숙소 · Trip.com", c)}<b>${esc(n)} 숙소</b><span class="dld">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="dlgo">할인가로 숙소 예약하기 ↗</span>`)).join("");
+  const mrt = dealHotels().filter(h=>dealCy(h.city)).map(h=>dealA(h.url, `${dealK("추천 숙소 · 마이리얼트립", h.city)}<b>${esc(h.ko)}</b><span class="dld">${esc(h.st||h.area||"")}</span><span class="dlgo">마이리얼트립에서 가격 보기 →</span>`)).join("");
   return `${big?`<div class="dlgrid one">${big}</div>`:""}
-   <h4 class="dlh">도시별 호텔 할인</h4><div class="dlgrid">${city}</div>
+   ${city?`<h4 class="dlh">도시별 호텔 할인</h4><div class="dlgrid">${city}</div>`:""}
    ${mrt?`<h4 class="dlh">역 가까운 추천 숙소</h4><div class="dlgrid">${mrt}</div>`:""}
+   ${!city&&!mrt?dealNone:""}
    <p class="dlmore"><a href="${ROUTED?window.NT_BASE+LPRE+"stay/":"#stay"}" data-view="stay">지역별로 묵기 좋은 동네 비교하기 →</a></p>`;
+}
+function dealList(ks, kindOf){
+  const l = ks.filter(k=>dealCy(DEAL_CITY[k])).map(k=>dealTour(k, kindOf(k))).join("");
+  return l ? `<div class="dlgrid">${l}</div>` : dealNone;
 }
 function dealEsim(){
   return `<div class="dlgrid one">${dealA(DEAL_ESIM, `<span class="dlk">eSIM · 마이리얼트립</span><b>일본 eSIM – 전 상품 특가</b><span class="dld">QR을 찍으면 바로 개통돼요. 기기를 들고 다니거나 반납할 필요가 없고, 한국 번호도 그대로 켜 둘 수 있어요. eSIM을 지원하는 휴대폰만 쓸 수 있어요.</span><span class="dlgo">특가로 eSIM 사기 →</span>`, "dlc dlbig")}</div>
@@ -3223,11 +3253,12 @@ function dealEsim(){
 V.deals = function(){
   if(!dealOn()) return `<div class="wx"><div class="ghead"><h2>할인·예약 모음</h2><p>이 페이지는 한국어·영어에서만 볼 수 있어요.</p></div></div>`;
   const t = DEAL_TABS.some(x=>x[0]===st.sub) ? st.sub : "";
+  if(st.dcity && !dealCitiesOf(t).includes(st.dcity)) st.dcity = "";
   const sec = (k, h, body) => `<section class="dlsec" id="dl-${k}"><h3 class="sgh"><span>${h}</span></h3>${body}</section>`;
   const S = {
     stay: () => sec("stay","숙소", dealStay()),
-    attractions: () => sec("attractions","어트랙션·입장권", `<div class="dlgrid">${DEAL_ATTR.map(k=>dealTour(k,["amazing","hakone"].includes(k)?"교통·관광 패스":"입장권")).join("")}</div>`),
-    tours: () => sec("tours","투어·체험", `<div class="dlgrid">${DEAL_TOURS.map(k=>dealTour(k,k==="kimono"||k==="snorkel"?"체험":"투어")).join("")}</div>`),
+    attractions: () => sec("attractions","어트랙션·입장권", dealList(DEAL_ATTR, k=>DEAL_PASS.includes(k)?"교통·관광 패스":"입장권")),
+    tours: () => sec("tours","투어·체험", dealList(DEAL_TOURS, k=>DEAL_EXP.includes(k)?"체험":"투어")),
     esim: () => sec("esim","eSIM", dealEsim()),
   };
   const body = t ? S[t]() : ["stay","attractions","tours","esim"].map(k=>S[k]()).join("");
@@ -3235,10 +3266,12 @@ V.deals = function(){
    <div class="ghead"><h2>할인·예약 모음 – 숙소·입장권·투어·eSIM</h2><p>일본 여행에서 미리 예약하면 좋은 숙소, 테마파크·전망대 입장권, 근교 투어, eSIM을 한곳에 모았어요. 가격과 할인은 예약 날짜와 상품마다 달라서 링크한 페이지에서 꼭 확인하세요.</p></div>
    <p class="adnote dltop"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있고, 가격은 같아요.</p>
    ${subTabs(DEAL_TABS, t)}
+   ${dealCityBar(t)}
    ${body}
    <p class="sisrc">2026년 12월 5일 기준이에요. 할인 표시는 Trip.com 호텔·마이리얼트립 eSIM 페이지에서 확인했고, 투어·입장권은 Trip.com 검색 결과의 최저가로 연결돼요.</p>
   </div>`;
 };
+document.addEventListener("click", e=>{ const b=e.target.closest("[data-dlcity]"); if(!b) return; e.preventDefault(); st.dcity=b.dataset.dlcity; render(); });
 /*DEALS_END*/
 /*SUBTAB_BEGIN*/
 function subOk(s){
