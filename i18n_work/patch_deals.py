@@ -57,7 +57,19 @@ for fn in FILES:
     s = block(s, '/*DLMETA_BEGIN*/', '/*DLMETA_END*/', META, 'function setMeta(sel,val)')
     for a, b in R:
         if b in s: continue
+        if b.startswith(('<a href="#deals"', '  <a href="#deals"')) or a.lstrip().startswith('<a href="#guide"'):
+            if s.count('<a href="#deals" data-view="deals">') >= 2: continue   # 메뉴 칸은 이미 있음(자리는 아래에서 옮김)
         assert s.count(a) == 1, (fn, a[:60], s.count(a)); s = s.replace(a, b)
+    # 메뉴 순서: '할인 예약'을 '추천 일정' 바로 다음 칸으로 (2026-12-05, 사용자 요청) — PC 상단 메뉴·모바일 하단 탭 둘 다
+    L = s.split('\n')
+    for _ in range(2):
+        di = [i for i, x in enumerate(L) if 'data-view="deals"><' in x and x.lstrip().startswith('<a href="#deals"')]
+        ii = [i for i, x in enumerate(L) if x.lstrip().startswith('<a href="#itin" data-view="itin">')]
+        assert len(di) == 2 and len(ii) == 2, (fn, di, ii)
+        for d, it in zip(di, ii):
+            if d == it + 1: continue
+            line = L.pop(d); L.insert(it + 1, line); break
+    s = '\n'.join(L)
     open(fn, 'w', encoding='utf-8').write(s); print('ok', fn)
 
 # gen.py: 한·영만 경로 생성
