@@ -53,7 +53,7 @@ CSS = ('/*TRIPCSS*/.tripad{margin:16px 0 0;background:var(--surface);border:1px 
        '.tpt{display:flex;align-items:center;gap:8px}.tpt b{font-size:17px;color:#287DFA}.tpdt{font-weight:700;font-size:15px}.tpdeal{margin:0 0 6px}.tpdeal+.sisrc{margin:0 0 14px}'
        '.tptag{font-size:11px;font-weight:700;color:var(--ink-2);border:1px solid var(--line);border-radius:4px;padding:1px 6px}'
        '.tpd{margin:6px 0 10px;color:var(--ink-2);font-size:14px;line-height:1.6}'
-       '.tpbs{display:flex;flex-wrap:wrap;gap:8px}.tpbtn{margin:0;background:#287DFA;border-color:#287DFA;color:#fff;white-space:nowrap}'
+       '.tpbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.tpbtn{margin:0;background:#287DFA;border-color:#287DFA;color:#fff;white-space:nowrap;justify-content:center;text-align:center}'
        '@media (max-width:599px){.tpbtn{width:100%;justify-content:center}}/*TRIPCSS_END*/')
 
 v = open(VIEW, encoding='utf-8').read()
