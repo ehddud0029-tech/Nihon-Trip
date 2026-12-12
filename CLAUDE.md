@@ -120,6 +120,8 @@
 - 할인 예약 메뉴 자리(2026-12-05, 사용자 요청): PC 상단 메뉴·모바일 하단 탭 모두 '추천 일정' 바로 다음 칸. patch_deals.py가 옮겨요(여러 번 돌려도 안전).
 - 할인 예약 메뉴 클릭(2026-12-05): VIEWS에 "deals"가 빠져 메뉴를 누르면 관광지로 가던 문제를 `i18n_work/patch_dealsnav.py`(html·pre)로 고침. region_inject 뒤에 다시 돌려 주세요. 새 화면(view)을 추가할 때는 VIEWS 목록에도 꼭 넣기.
 
+- 마이리얼트립 다이나믹 배너(2026-12-12, 사용자 요청): 파트너 계정 배너 id 633(고객 관심 기반 추천, 680×200, 도메인 gonihontrip.com 등록). 첫 화면 'N월 추천 투어·숙소' 아래(mrtHome, subId=home)와 할인 예약 '전체' 탭 맨 위(mrtDeals, subId=deals, 지역 미선택 시). g.js 대신 같은 widgets.html iframe을 직접 넣고 resize 메시지 처리. 한국어만, 배너 옆 공정위 권장 문구. `i18n_work/patch_mrtbanner.py`(html·pre·deals_view.js, 여러 번 돌려도 안전). region_inject·patch_deals 뒤에 다시 돌려 주세요. 상품 내용은 마이리얼트립이 자동 교체(코드 변경 불필요), 크기·테두리를 바꾸면 MRT_SRC도 바꿔야 해요.
+
 ## 수정 전·후 비교 (사용자 요청: 사이트를 고치면 항상 보여주기)
 - 날씨 값은 비교용 예시로 채워요(실제 예보 아님). 화면이 바뀌는 수정을 하면 배포 전에 `python3 sitegen/compare.py <이름> <언어:주소> ... [--mobile] [--ref main]`로 비교 이미지를 만들어 사용자에게 보내요 (왼쪽 수정 전 = 배포된 main, 오른쪽 수정 후 = 작업 공간 원본). 결과는 `sitegen/compare_out/<이름>_<번호>.png`.
 - 바뀐 페이지의 대표 주소 1~3개를 고르고, 모바일 화면이 바뀌면 `--mobile`도 같이 만들어요.

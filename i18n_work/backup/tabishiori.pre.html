@@ -1052,6 +1052,7 @@ body.is-itin .hero{display:none}
 /*ITINWHYCSS*/.iwl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}.iwl li{position:relative;padding-left:16px;line-height:1.7}.iwl li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent,#C8102E)}.iwl li{font-size:15px}.isn small.iclo{display:block;white-space:normal;overflow:visible;color:#B5452B;margin-top:2px;line-height:1.4}.iclo b{font-weight:700}/*ITINWHYCSS_END*/
 /*VNCSS*/.vnote{margin:14px 0;padding:14px 16px;background:var(--surface,#fff);border:1px solid var(--line,#E3E6EC);border-left:4px solid #2E7D5B;border-radius:10px}.vnote h4{margin:0 0 6px;font-size:15px}.vnote p{margin:0 0 6px;line-height:1.8}.vnote small{color:var(--mute,#5A6272);font-size:12px}/*VNCSS_END*/
 /*ADCSS*/.brec{grid-column:1/-1}.adrecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:6px}.adrec{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line,#E3E6EC);border-radius:10px;background:var(--surface,#fff);color:inherit;text-decoration:none}.adrec:hover{border-color:#287DFA}.adrec b{font-size:15px;line-height:1.4}.adk{font-size:11px;font-weight:700;color:#287DFA}.add{font-size:13px;color:var(--mute,#5A6272);line-height:1.5}.adgo{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;color:#287DFA}.adrec.h .adk,.adrec.h .adgo{color:#B5452B}.adblk{margin-bottom:16px}.adnote{margin:8px 0 0;font-size:12px;color:var(--mute,#5A6272)}.adnote b{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--line,#E3E6EC);border-radius:4px;font-size:11px}/*ADCSS_END*/
+/*MRTCSS*/iframe.mrtb{display:block;border:0;max-width:100%;margin-top:6px}.mrtsec .adnote{margin-top:6px}/*MRTCSS_END*/
 </style>
 
 <header class="top">
@@ -2308,7 +2309,7 @@ function renderCities(){
         <dd class="sub">도시를 누르면 관련 관광지·축제로 이동해요</dd></div>
       <div class="bnow"><dt>${M}월에만 즐길 수 있는 것</dt>
         <ol class="picks">${only.map(o=>`<li><button type="button" class="pick" data-open="${o.x.id}"><b>${esc(o.x.name)}</b><em class="pm">${cityOf(o.x)}</em><span class="pd">${esc(o.when)}</span><span class="pdx">${esc(o.desc)}</span></button></li>`).join("")}</ol>
-        <dd class="sub">이름을 누르면 자세히 볼 수 있어요</dd></div>${typeof adMonth==="function"?adMonth(M):""}`;
+        <dd class="sub">이름을 누르면 자세히 볼 수 있어요</dd></div>${typeof adMonth==="function"?adMonth(M):""}${typeof mrtHome==="function"?mrtHome():""}`;
   }
   $("#wxnote").textContent = WX ? "날씨: Open-Meteo 실시간 예보 · 30분마다 갱신" : wxFailed ? "실시간 날씨를 불러오지 못해 평년값을 보여드려요." : "실시간 날씨를 불러오는 중…";
 }
@@ -3511,6 +3512,17 @@ function itinAds(c){ if(!adOn()) return ""; const k=Object.keys(AD_ITIN).find(p=
   const h = /^(hakodate|takayama|ishigaki|miyako)/.test(c.key) ? "" : adHotel(ky?"osaka":c.city, ky?"교토":""); if(!ts.length&&!h) return "";
   return `<div class="gblk adblk"><h4><span class="gbi">${gsvg("list")}</span>이 일정에 필요한 투어·입장권</h4><div class="adrecs">${ts.map(adCard).join("")}${h}</div>${adNote}</div>`; }
 /*ADBANNER_END*/
+/*MRTBANNER_BEGIN*/
+/* 마이리얼트립 다이나믹 배너 (한국어만, i18n_work/patch_mrtbanner.py) */
+const MRT_SRC = "https://ads-partners.myrealtrip.com/widgets.html?id=633&trackingCode=MRTW-2b8d5cec2d30482bab7d9f9f56ead017&template=carousel&width=680&height=200&bordered=true";
+const mrtOn = () => ((window.I18N&&window.I18N.lang)||"ko")==="ko";
+const mrtNote = `<p class="adnote"><b>광고</b> 마이리얼트립과 함께하는 마케팅 파트너십을 통해, 여행자가 구매할 때마다 일정 비율의 수수료를 지급받습니다.</p>`;
+const mrtFrame = sub => `<iframe class="mrtb" src="${MRT_SRC}&subId=${sub}" width="680" height="200" scrolling="no" referrerpolicy="origin" loading="lazy" title="마이리얼트립 추천 여행 상품"></iframe>`;
+function mrtHome(){ return mrtOn() ? `<div class="brec"><dt>마이리얼트립 추천 여행 상품</dt><dd>${mrtFrame("home")}${mrtNote}</dd></div>` : ""; }
+function mrtDeals(){ return mrtOn() ? `<section class="dlsec mrtsec"><h3 class="sgh"><span>마이리얼트립 추천 상품</span></h3>${mrtFrame("deals")}${mrtNote}</section>` : ""; }
+window.addEventListener("message", e=>{ if(e.origin!=="https://ads-partners.myrealtrip.com") return; const m=e.data||{}; if(m.type!=="mrt-widget-resize") return;
+  document.querySelectorAll("iframe.mrtb").forEach(f=>{ if(f.contentWindow===e.source){ if(m.width) f.width=String(m.width); if(m.height) f.height=String(m.height); } }); });
+/*MRTBANNER_END*/
 /*VISITNOTE_BEGIN*/
 const VISIT_NOTES = {"amu_hakata": ["하카타역에는 아뮤 플라자, 하카타 한큐 같은 쇼핑몰이 여러 개 붙어 있고 입점한 가게도 아주 많아요. 처음 갔을 때는 너무 복잡해서 길을 잃기도 했고, 원하는 가게를 찾아가는 것도 쉽지 않았어요. 대신 유명한 맛집이 한곳에 모여 있어서 맛집 투어를 하기에는 오히려 편했어요."], "hakatahankyu": ["하카타역에는 아뮤 플라자, 하카타 한큐 같은 쇼핑몰이 여러 개 붙어 있고 입점한 가게도 아주 많아요. 처음 갔을 때는 너무 복잡해서 길을 잃기도 했고, 원하는 가게를 찾아가는 것도 쉽지 않았어요. 대신 유명한 맛집이 한곳에 모여 있어서 맛집 투어를 하기에는 오히려 편했어요."], "s_kinrinko": ["유후인은 당일치기로 가볍게 다녀오기 좋은 동네예요. 동네가 작아서 하루면 충분히 둘러볼 수 있고, 온천이 유명해서 1박을 하며 목욕할 수 있는 료칸에 묵는 여행객도 많아요. 한국인 여행객은 버스 투어로 유후인과 벳푸를 함께 둘러보기도 해요."], "s_yufudake": ["유후인은 당일치기로 가볍게 다녀오기 좋은 동네예요. 동네가 작아서 하루면 충분히 둘러볼 수 있고, 온천이 유명해서 1박을 하며 목욕할 수 있는 료칸에 묵는 여행객도 많아요. 한국인 여행객은 버스 투어로 유후인과 벳푸를 함께 둘러보기도 해요."], "s_floral": ["유후인은 당일치기로 가볍게 다녀오기 좋은 동네예요. 동네가 작아서 하루면 충분히 둘러볼 수 있고, 온천이 유명해서 1박을 하며 목욕할 수 있는 료칸에 묵는 여행객도 많아요. 한국인 여행객은 버스 투어로 유후인과 벳푸를 함께 둘러보기도 해요."], "floral": ["유후인은 당일치기로 가볍게 다녀오기 좋은 동네예요. 동네가 작아서 하루면 충분히 둘러볼 수 있고, 온천이 유명해서 1박을 하며 목욕할 수 있는 료칸에 묵는 여행객도 많아요. 한국인 여행객은 버스 투어로 유후인과 벳푸를 함께 둘러보기도 해요."], "s_hepfive": ["HEP FIVE 관람차는 밤에 타는 걸 추천해요. 우메다 야경을 내려다볼 수 있고, 곤돌라 안에서 휴대폰 음악을 연결해 들을 수 있어서 분위기 좋게 야경을 즐길 수 있었어요. 오사카 주유패스가 있으면 무료로 탈 수 있어서, 주유패스를 쓴다면 꼭 타 보세요. (패스에 포함된 시설은 바뀔 수 있으니 미리 확인하세요.)"], "hepfive": ["HEP FIVE 관람차는 밤에 타는 걸 추천해요. 우메다 야경을 내려다볼 수 있고, 곤돌라 안에서 휴대폰 음악을 연결해 들을 수 있어서 분위기 좋게 야경을 즐길 수 있었어요. 오사카 주유패스가 있으면 무료로 탈 수 있어서, 주유패스를 쓴다면 꼭 타 보세요. (패스에 포함된 시설은 바뀔 수 있으니 미리 확인하세요.)"], "umeda": ["우메다 공중정원도 야경을 보기에 정말 좋은 곳이에요. 아주 높아서 조금 무섭긴 했지만, 오사카 시내를 한눈에 내려다볼 수 있어서 추천하는 곳이에요."], "dotonbori": ["도톤보리는 관광객이 가장 많이 찾는 곳 중 하나예요. 맛집이 많이 모여 있고 쇼핑도 할 수 있어서, 한곳에서 모든 걸 할 수 있다는 게 가장 큰 장점이에요. 다만 사람이 너무 많아서 맛집은 웨이팅이 길고, 줄을 받지 않는 가게도 있을 정도예요. 꼭 가고 싶은 가게는 미리 예약하는 걸 추천해요."], "kiyomizu": ["기요미즈데라로 가는 길은 정말 사람이 많아요. 조금이라도 여유롭게 구경하고 싶다면 새벽 일찍 출발하는 게 가장 좋아요. 올라가고 내려오는 길에 가게가 많아서 구경하는 재미도 있어요."], "sannenzaka": ["기요미즈데라로 가는 길은 정말 사람이 많아요. 조금이라도 여유롭게 구경하고 싶다면 새벽 일찍 출발하는 게 가장 좋아요. 올라가고 내려오는 길에 가게가 많아서 구경하는 재미도 있어요."], "s_ninenzaka": ["기요미즈데라로 가는 길은 정말 사람이 많아요. 조금이라도 여유롭게 구경하고 싶다면 새벽 일찍 출발하는 게 가장 좋아요. 올라가고 내려오는 길에 가게가 많아서 구경하는 재미도 있어요."], "hakataramen": ["후쿠오카는 돈코츠 라멘으로 유명한데, 국물이 걸쭉하고 기름진 편이라 느끼한 걸 싫어하거나 돼지 냄새에 민감한 사람은 별로라고 느낄 수 있어요. 하지만 관광객도 쉽게 먹을 수 있게 냄새를 잡거나 맛을 대중적으로 바꾼 가게가 많아서, 후쿠오카에 간다면 한 번쯤은 꼭 먹어 보는 걸 추천해요."]};
 const STAY_VNOTES = {"osaka": ["오사카에서 숙소를 정할 때는 보통 도톤보리(난바)나 우메다를 많이 고르게 돼요. 첫 여행이라면 개인적으로 도톤보리를 더 추천해요. 맛집과 쇼핑 거리, 볼거리가 몰려 있어서 여행하기가 훨씬 수월하거든요. 우메다는 꼭 가고 싶은 식당이나 가게가 그쪽에 있을 때, 그리고 덜 시끄러운 곳을 원할 때 추천해요."], "osaka/namba": ["오사카에서 숙소를 정할 때는 보통 도톤보리(난바)나 우메다를 많이 고르게 돼요. 첫 여행이라면 개인적으로 도톤보리를 더 추천해요. 맛집과 쇼핑 거리, 볼거리가 몰려 있어서 여행하기가 훨씬 수월하거든요. 우메다는 꼭 가고 싶은 식당이나 가게가 그쪽에 있을 때, 그리고 덜 시끄러운 곳을 원할 때 추천해요."], "osaka/umeda": ["오사카에서 숙소를 정할 때는 보통 도톤보리(난바)나 우메다를 많이 고르게 돼요. 첫 여행이라면 개인적으로 도톤보리를 더 추천해요. 맛집과 쇼핑 거리, 볼거리가 몰려 있어서 여행하기가 훨씬 수월하거든요. 우메다는 꼭 가고 싶은 식당이나 가게가 그쪽에 있을 때, 그리고 덜 시끄러운 곳을 원할 때 추천해요."]};
@@ -4360,6 +4372,7 @@ V.deals = function(){
    <p class="adnote dltop"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있고, 가격은 같아요.</p>
    ${subTabs(DEAL_TABS, t)}
    ${dealCityBar(t)}
+   ${!t&&!st.dcity&&typeof mrtDeals==="function"?mrtDeals():""}
    ${body}
    <p class="sisrc">2026년 12월 5일 기준이에요. 할인 표시는 Trip.com 호텔·마이리얼트립 eSIM 페이지에서 확인했고, 투어·입장권은 Trip.com 검색 결과의 최저가로 연결돼요.</p>
   </div>`;
