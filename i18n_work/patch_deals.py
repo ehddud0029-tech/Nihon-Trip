@@ -18,6 +18,7 @@ html:not([lang=ko]):not([lang=en]) [data-view=deals]{display:none!important}
 .dlmore{margin:10px 0 0}.dlmore a{font-weight:600}
 .dlk{display:flex;gap:6px;flex-wrap:wrap}.dlcy{color:var(--ink-2);font-weight:600}.dlcy::before{content:"·";margin-right:6px;color:var(--line)}
 .dlcities{margin:12px 0 2px;flex-wrap:wrap}.dlnone{margin:12px 0;color:var(--ink-2)}
+.dlt{font-size:12.5px;font-weight:600}.dlpi{margin:0 0 10px}.dlnv{margin:12px 0 0}
 /*DLCSS_END*/"""
 ICON = '<path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/>'
 NAV = ('<a href="#deals" data-view="deals"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
@@ -30,13 +31,14 @@ function dealsMeta(L){
     stay:["일본 호텔 할인 예약 – 도시별 숙소 특가","도쿄·오사카·교토·나고야·삿포로·후쿠오카 호텔 할인과 역 가까운 추천 숙소 예약 링크."],
     attractions:["일본 어트랙션 입장권 – 디즈니·USJ·팀랩·시부야 스카이","도쿄 디즈니 리조트, 유니버설 스튜디오 재팬, 팀랩, 시부야 스카이, 추라우미 수족관 입장권과 교통 패스."],
     tours:["일본 근교 투어·체험 – 후지산·교토·비에이·유후인","후지산 당일 투어, 교토·나라 투어, 기모노 체험, 비에이·후라노, 유후인·벳푸, 미야지마 투어 예약 링크."],
+    pkg:["일본 패키지 여행 – 후쿠오카·오사카·삿포로 패키지","네이버 여행에서 고른 후쿠오카·규슈, 오사카·교토, 삿포로·홋카이도 한국 출발 패키지 여행 상품."],
     esim:["일본 eSIM 특가 – 바로 개통되는 데이터 eSIM","QR로 바로 개통되는 일본 eSIM 특가와 eSIM·포켓와이파이·유심 비교."]},
    en:{"":["Japan Travel Deals – Hotels, Attraction Tickets, Tours & eSIM","Hotel deals in Tokyo, Osaka, Kyoto, Sapporo and Fukuoka, Disney, USJ and teamLab tickets, day tours from Tokyo and Kyoto, and Japan eSIM offers in one place."],
     stay:["Japan Hotel Deals – Discounted Stays by City","Hotel deals in Tokyo, Osaka, Kyoto, Nagoya, Sapporo and Fukuoka, plus recommended hotels near stations."],
     attractions:["Japan Attraction Tickets – Disney, USJ, teamLab & Shibuya Sky","Tickets for Tokyo Disney Resort, Universal Studios Japan, teamLab, Shibuya Sky and Churaumi Aquarium, plus sightseeing passes."],
     tours:["Japan Day Tours & Experiences – Mt Fuji, Kyoto, Biei, Yufuin","Mt Fuji day tours, Kyoto and Nara tours, kimono rental, Biei and Furano, Yufuin and Beppu, and Miyajima tours."],
     esim:["Japan eSIM Deals – Data eSIM You Can Activate Instantly","Japan eSIM offers that activate by QR code, plus a comparison of eSIM, pocket Wi-Fi and SIM cards."]}};
-  const m = (M[L]||M.en)[DEAL_TABS.some(x=>x[0]===st.sub)?st.sub:""];
+  const m = (M[L]||M.en)[dealTabs().some(x=>x[0]===st.sub)?st.sub:""];
   return {title:m[0]+" | Go Nihon Trip", desc:m[1]};
 }
 /*DLMETA_END*/"""
@@ -45,8 +47,8 @@ R = [
  ('  if(seg[0]==="drink"){', '  if(seg[0]==="deals"){ st.view="deals"; st.city="all"; return; }\n  if(seg[0]==="drink"){'),
  ('||st.view==="drink");', '||st.view==="drink"||st.view==="deals");'),
  ('  if(st.view==="drink") return drinkMeta(L,T);', '  if(st.view==="drink") return drinkMeta(L,T);\n  if(st.view==="deals") return dealsMeta(L);'),
- ('  if(s.view==="drink") return !DRINK_CITIES', '  if(s.view==="deals") return ["stay","attractions","tours","esim"].includes(t)?t:"";\n  if(s.view==="drink") return !DRINK_CITIES'),
- ('  if(seg[0]==="drink"&&n===2&&', '  if(seg[0]==="deals"&&n===2&&["stay","attractions","tours","esim"].includes(l)) return l;\n  if(seg[0]==="drink"&&n===2&&'),
+ ('  if(s.view==="drink") return !DRINK_CITIES', '  if(s.view==="deals") return ["stay","attractions","tours","esim",...(dealKo()?["pkg"]:[])].includes(t)?t:"";\n  if(s.view==="drink") return !DRINK_CITIES'),
+ ('  if(seg[0]==="drink"&&n===2&&', '  if(seg[0]==="deals"&&n===2&&["stay","attractions","tours","esim",...(dealKo()?["pkg"]:[])].includes(l)) return l;\n  if(seg[0]==="drink"&&n===2&&'),
  ('<a href="#guide" data-view="guide"><svg', NAV + '<a href="#guide" data-view="guide"><svg'),
  ('  <a href="#guide" data-view="guide"><i>', MTAB + '  <a href="#guide" data-view="guide"><i>'),
 ]
@@ -75,7 +77,7 @@ for fn in FILES:
 # gen.py: 한·영만 경로 생성
 g = f'{W}/sitegen/gen.py'; s = open(g, encoding='utf-8').read()
 a = 'r.push("drink/","drink/types/","drink/visit/","drink/carry/");'
-b = a + ' if(typeof dealOn==="function"&&dealOn()) for(const t of ["","stay","attractions","tours","esim"]) r.push(`deals/${t?t+"/":""}`);'
+b = a + ' if(typeof dealOn==="function"&&dealOn()) for(const t of dealTabs().map(x=>x[0])) r.push(`deals/${t?t+"/":""}`);'
 if b not in s:
     assert s.count(a) == 1; s = s.replace(a, b); open(g, 'w', encoding='utf-8').write(s); print('ok gen')
 # index_rules.py: 제휴 링크 모음이라 검색 제외
@@ -87,6 +89,6 @@ if b not in s:
 # verify2.py: 영어에서 탭까지 돌기
 v = f'{W}/i18n_work/verify2.py'; s = open(v, encoding='utf-8').read()
 a = ' for(const t of ["types","visit","carry"]){ st.view="drink"; st.city="all"; st.sub=t; await R(); } st.sub="";'
-b = a + ' if(typeof dealOn==="function"&&dealOn()){ for(const t of ["","stay","attractions","tours","esim"]){ st.view="deals"; st.city="all"; st.sub=t; await R(); } st.sub=""; }'
+b = a + ' if(typeof dealOn==="function"&&dealOn()){ for(const t of dealTabs().map(x=>x[0])){ st.view="deals"; st.city="all"; st.sub=t; await R(); } st.sub=""; }'
 if b not in s:
     assert s.count(a) == 1; s = s.replace(a, b); open(v, 'w', encoding='utf-8').write(s); print('ok verify2')
