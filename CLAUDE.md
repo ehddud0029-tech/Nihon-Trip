@@ -140,3 +140,4 @@ python3 /home/claude/nihon-src/restore.py
 ```
 (내 컴퓨터에서 Claude Code로 작업할 때는 스크립트 안의 `/home/claude` 경로를 작업 폴더로 바꿔야 해요.)
 - 마이리얼트립 인기 투어(사진 포함, 2026-12-13 사용자 요청): 할인 예약 '투어·체험' 탭(전체 탭 포함) 맨 위 `DEAL_MRT`(sitegen/deals_view.js) 11개, 6개 도시. 파트너 실험실 '상품 사진 모음'에 있는 상품만 넣어요(사진은 그 상품 소개에만, 그 상품 마이링크와 함께 써야 함, 후기 사진 금지). 사진은 상품 페이지 대표 사진(og:image, cloudfront)을 그대로 불러와요. 한국어에서만 보여요. 가격·별점은 적지 않아요. CSS는 patch_deals.py(.dlph·.dlimg).
+  - 겹치는 투어 정리(2026-12-13 사용자 결정): 코스가 비슷한 Trip.com 투어는 한국어 할인 예약 투어 탭에서 숨김(DEAL_MRT의 dup: fuji·kamakura·arashiyama·yufuin·biei·otaru·kouri·snorkel·shirakawago), 코스가 다르면 두 카드 모두 차이 설명(DEAL_MRT diff, DEAL_TRIP_DIFF: 나라·고베 ↔ 교토·나라). 다른 화면(첫 화면 배너·일정 광고)의 AD_T는 그대로.

@@ -870,7 +870,7 @@ html:not([lang=ko]):not([lang=en]) [data-view=deals]{display:none!important}
 .dlmore{margin:10px 0 0}.dlmore a{font-weight:600}
 .dlk{display:flex;gap:6px;flex-wrap:wrap}.dlcy{color:var(--ink-2);font-weight:600}.dlcy::before{content:"·";margin-right:6px;color:var(--line)}
 .dlcities{margin:12px 0 2px;flex-wrap:wrap}.dlnone{margin:12px 0;color:var(--ink-2)}
-.dlph{padding:0;overflow:hidden}.dlimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--line)}.dlbody{display:flex;flex-direction:column;gap:4px;padding:12px 16px 14px;flex:1}.dlphs{margin:6px 0 0;font-size:12px}
+.dlph{padding:0;overflow:hidden}.dlimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--line)}.dlbody{display:flex;flex-direction:column;gap:4px;padding:12px 16px 14px;flex:1}.dlphs{margin:6px 0 0;font-size:12px}.dldiff{font-size:12.5px;color:#B5452B;font-weight:600}
 .dlt{font-size:12.5px;font-weight:600}.dlpi{margin:0 0 10px}.dlnv{margin:12px 0 0}
 /*DLCSS_END*/
 footer{border-top:1px solid var(--line);color:var(--ink-2);font-size:12.5px}
@@ -4332,21 +4332,24 @@ const DEAL_PKG_NOTE = "이 포스팅은 네이버 여행 커넥트 활동의 일
    한국어 가이드 상품이라 한국어에서만 보여요. 가격·별점·후기 수는 바뀌니 적지 않아요. */
 const MRT_IMG = "https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/";
 const DEAL_MRT = [
-  {city:"tokyo", u:"https://myrealt.rip/1E5hN65", img:"2026/05/20/XacJ/2lH5lwjrAQ.JPG", n:"후지산 하이라이트 포토스팟 일일 버스투어", d:"도쿄·신주쿠에서 출발해 후지산이 잘 보이는 곳을 도는 하루 버스투어예요. 한국어 가이드, 1명도 출발.", k:"투어"},
-  {city:"tokyo", u:"https://myrealt.rip/1E5i6d2", img:"2026/02/09/n3uN/OdHjwXcmxO.jpg", n:"가마쿠라 필수 명소 & 요코하마 1일 버스투어", d:"가마쿠라 명소와 요코하마를 하루에 도는 버스투어예요. 에노덴 티켓이 들어 있고 1명도 출발해요.", k:"투어"},
-  {city:"osaka", u:"https://myrealt.rip/1E5i863", img:"2024/11/26/7vx5/gjTXg0kIYx.jpg", n:"교토 버스투어 – 아라시야마·금각사·여우신사·청수사", d:"오사카에서 출발해 교토 대표 명소 네 곳을 하루에 도는 버스투어예요. 사진 촬영이 포함돼요.", k:"투어"},
-  {city:"osaka", u:"https://myrealt.rip/1E5i914", img:"2024/05/22/omMG/E7hiK4FxrJ.jpg", n:"나라·고베 버스투어 – 사슴공원·동대사·아리마 온천", d:"오사카에서 출발해 나라 사슴공원·동대사와 고베 아리마 온천을 도는 버스투어예요. 한국인 가이드.", k:"투어"},
-  {city:"fukuoka", u:"https://myrealt.rip/1E5iFa3", img:"2024/05/22/5xfV/hQxEnCgPDp.jpg", n:"다자이후·유후인·벳푸 버스투어", d:"후쿠오카에서 매일 출발해 다자이후·유후인·벳푸를 도는 하루 버스투어예요. 입장료가 포함돼요.", k:"투어"},
+  {city:"tokyo", u:"https://myrealt.rip/1E5hN65", dup:["fuji"], img:"2026/05/20/XacJ/2lH5lwjrAQ.JPG", n:"후지산 하이라이트 포토스팟 일일 버스투어", d:"도쿄·신주쿠에서 출발해 후지산이 잘 보이는 곳을 도는 하루 버스투어예요. 한국어 가이드, 1명도 출발.", k:"투어"},
+  {city:"tokyo", u:"https://myrealt.rip/1E5i6d2", dup:["kamakura"], img:"2026/02/09/n3uN/OdHjwXcmxO.jpg", n:"가마쿠라 필수 명소 & 요코하마 1일 버스투어", d:"가마쿠라 명소와 요코하마를 하루에 도는 버스투어예요. 에노덴 티켓이 들어 있고 1명도 출발해요.", k:"투어"},
+  {city:"osaka", u:"https://myrealt.rip/1E5i863", dup:["arashiyama"], img:"2024/11/26/7vx5/gjTXg0kIYx.jpg", n:"교토 버스투어 – 아라시야마·금각사·여우신사·청수사", d:"오사카에서 출발해 교토 대표 명소 네 곳을 하루에 도는 버스투어예요. 사진 촬영이 포함돼요.", k:"투어"},
+  {city:"osaka", u:"https://myrealt.rip/1E5i914", img:"2024/05/22/omMG/E7hiK4FxrJ.jpg", n:"나라·고베 버스투어 – 사슴공원·동대사·아리마 온천", d:"오사카에서 출발해 나라 사슴공원·동대사와 고베 아리마 온천을 도는 버스투어예요. 한국인 가이드.", k:"투어", diff:"아래 Trip.com '교토·나라 당일 투어'와 달리 교토 대신 고베(아리마 온천)에 가요."},
+  {city:"fukuoka", u:"https://myrealt.rip/1E5iFa3", dup:["yufuin"], img:"2024/05/22/5xfV/hQxEnCgPDp.jpg", n:"다자이후·유후인·벳푸 버스투어", d:"후쿠오카에서 매일 출발해 다자이후·유후인·벳푸를 도는 하루 버스투어예요. 입장료가 포함돼요.", k:"투어"},
   {city:"fukuoka", u:"https://myrealt.rip/1E5iG9e", img:"2026/01/26/7NTb/P3VsAjBR5i.jpg", n:"이토시마 반나절 버스투어", d:"후쿠오카 근교 바닷가 마을 이토시마를 반나절에 도는 버스투어예요. 한국인 가이드, 1명부터 출발.", k:"투어"},
-  {city:"hokkaido", u:"https://myrealt.rip/1E5iH9e", img:"2026/12/09/Xx4E/3Xc8GSS0KL.jpg", n:"비에이·후라노 버스투어", d:"삿포로에서 출발해 비에이·후라노를 도는 하루 버스투어예요. 1명부터 출발.", k:"투어"},
-  {city:"hokkaido", u:"https://myrealt.rip/1E5iI44", img:"2026/12/09/uAu8/VzVUh55gj4.jpg", n:"삿포로 출발 오타루 일일 버스투어 (겨울 코스)", d:"오타루를 도는 겨울 코스 하루 버스투어예요. 펭귄 워크가 들어 있어요. 한국인 가이드.", k:"투어"},
-  {city:"okinawa", u:"https://myrealt.rip/1E5iLe2", img:"2026/02/03/jcIr/MDDFmKRvPH.jpg", n:"오키나와 북부 1일 버스투어 – 츄라우미 수족관 티켓 포함", d:"렌터카 없이 북부 명소와 츄라우미 수족관을 하루에 도는 버스투어예요.", k:"투어"},
-  {city:"okinawa", u:"https://myrealt.rip/1E5iMa9", img:"2024/09/09/hSFp/N0h242HHKl.jpg", n:"푸른동굴 보트 스노클링 올인원팩", d:"한국어로 진행하는 푸른동굴 보트 스노클링이에요. 나하·차탄 왕복 셔틀이 있어요.", k:"체험"},
-  {city:"nagoya", u:"https://myrealt.rip/1E5iN20", img:"2026/12/03/x3Lk/qiSraRvlMf.jpg", n:"다카야마·시라카와고 버스투어", d:"나고야에서 출발해 히다 다카야마 옛 거리와 시라카와고 합장촌을 도는 하루 버스투어예요.", k:"투어"},
+  {city:"hokkaido", u:"https://myrealt.rip/1E5iH9e", dup:["biei"], img:"2026/12/09/Xx4E/3Xc8GSS0KL.jpg", n:"비에이·후라노 버스투어", d:"삿포로에서 출발해 비에이·후라노를 도는 하루 버스투어예요. 1명부터 출발.", k:"투어"},
+  {city:"hokkaido", u:"https://myrealt.rip/1E5iI44", dup:["otaru"], img:"2026/12/09/uAu8/VzVUh55gj4.jpg", n:"삿포로 출발 오타루 일일 버스투어 (겨울 코스)", d:"삿포로에서 출발해 부처의 언덕·오타루(자유시간 약 4시간)·시로이 코이비토 파크를 도는 겨울 코스예요. 1월 30일~2월 23일엔 시코츠코 얼음 축제에 가요. 한국인 가이드.", k:"투어"},
+  {city:"okinawa", u:"https://myrealt.rip/1E5iLe2", dup:["kouri"], img:"2026/02/03/jcIr/MDDFmKRvPH.jpg", n:"오키나와 북부 1일 버스투어 – 츄라우미 수족관 티켓 포함", d:"나하·차탄에서 출발해 만좌모·츄라우미 수족관(입장권 포함)·고우리 대교·아메리칸 빌리지를 하루에 도는 버스투어예요.", k:"투어"},
+  {city:"okinawa", u:"https://myrealt.rip/1E5iMa9", dup:["snorkel"], img:"2024/09/09/hSFp/N0h242HHKl.jpg", n:"푸른동굴 보트 스노클링 올인원팩", d:"한국어로 진행하는 푸른동굴 보트 스노클링이에요. 나하·차탄 왕복 셔틀이 있어요.", k:"체험"},
+  {city:"nagoya", u:"https://myrealt.rip/1E5iN20", dup:["shirakawago"], img:"2026/12/03/x3Lk/qiSraRvlMf.jpg", n:"다카야마·시라카와고 버스투어", d:"나고야에서 출발해 히다 다카야마 옛 거리와 시라카와고 합장촌을 도는 하루 버스투어예요.", k:"투어"},
 ];
+/* 겹치는 Trip.com 투어(2026-12-13 사용자 결정): 코스가 비슷하면 마이리얼트립만 남기고(dup), 다르면 두 카드 모두에 차이 설명(diff·DEAL_TRIP_DIFF). */
+const DEAL_TRIP_DIFF = {kyotonara:"마이리얼트립 '나라·고베 버스투어'와 달리 나라에 교토를 더한 코스예요."};
+const dealDup = () => dealKo() ? new Set(DEAL_MRT.flatMap(p=>p.dup||[])) : new Set();
 const dealMrt = () => dealKo() ? DEAL_MRT.filter(p=>dealCy(p.city)) : [];
 function dealMrtCards(){
-  const l = dealMrt().map(p=>dealA(p.u, `<img class="dlimg" src="${MRT_IMG}${p.img}" alt="${esc(p.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="dlbody">${dealK(p.k+" · 마이리얼트립", p.city)}<b>${esc(p.n)}</b><span class="dld">${esc(p.d)}</span><span class="dlgo">마이리얼트립에서 일정·가격 보기 →</span></span>`, "dlc dlph")).join("");
+  const l = dealMrt().map(p=>dealA(p.u, `<img class="dlimg" src="${MRT_IMG}${p.img}" alt="${esc(p.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="dlbody">${dealK(p.k+" · 마이리얼트립", p.city)}<b>${esc(p.n)}</b><span class="dld">${esc(p.d)}</span>${p.diff?`<span class="dld dldiff">${esc(p.diff)}</span>`:""}<span class="dlgo">마이리얼트립에서 일정·가격 보기 →</span></span>`, "dlc dlph")).join("");
   return l ? `<h4 class="dlh">마이리얼트립 인기 투어</h4><div class="dlgrid">${l}</div><p class="dld dlphs">사진: 마이리얼트립 상품 페이지 (공급사 제공)</p>` : "";
 }
 const dealOn = () => ["ko","en"].includes((window.I18N&&window.I18N.lang)||"ko");
@@ -4355,7 +4358,7 @@ const dealK = (kind, c) => `<span class="dlk"><span>${kind}</span>${c&&CITIES[c]
 const dealCy = c => !st.dcity || !c || c===st.dcity;
 function dealTour(k, kind){
   const t = typeof AD_T!=="undefined" && AD_T[k]; if(!t) return "";
-  return dealA(adUrl(t[0]), `${dealK(kind, DEAL_CITY[k])}<b>${esc(t[1])}</b><span class="dld">${esc(t[2])}</span><span class="dlgo">Trip.com에서 최저가 보기 →</span>`);
+  return dealA(adUrl(t[0]), `${dealK(kind, DEAL_CITY[k])}<b>${esc(t[1])}</b><span class="dld">${esc(t[2])}</span>${dealKo()&&DEAL_TRIP_DIFF[k]?`<span class="dld dldiff">${esc(DEAL_TRIP_DIFF[k])}</span>`:""}<span class="dlgo">Trip.com에서 최저가 보기 →</span>`);
 }
 const dealTripCities = () => typeof TRIP_LINKS!=="undefined" ? DEAL_CITIES.filter(c=>TRIP_LINKS[c]).flatMap(c=>TRIP_LINKS[c].map(x=>[c,...x])) : [];
 const dealHotels = () => typeof HOTELS!=="undefined" ? HOTELS : [];
@@ -4387,7 +4390,7 @@ function dealStay(){
    <p class="dlmore"><a href="${ROUTED?window.NT_BASE+LPRE+"stay/":"#stay"}" data-view="stay">지역별로 묵기 좋은 동네 비교하기 →</a></p>`;
 }
 function dealList(ks, kindOf){
-  const l = ks.filter(k=>dealCy(DEAL_CITY[k])).map(k=>dealTour(k, kindOf(k))).join("");
+  const dd = dealDup(); const l = ks.filter(k=>!dd.has(k) && dealCy(DEAL_CITY[k])).map(k=>dealTour(k, kindOf(k))).join("");
   return l ? `<div class="dlgrid">${l}</div>` : dealNone;
 }
 function dealPkg(){
