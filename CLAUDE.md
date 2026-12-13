@@ -47,6 +47,7 @@
 - 추가 추천 일정 10개는 `i18n_work/itin_more.py` (7개 언어 문구를 한곳에), `itin_emit.py`가 합쳐서 itin_data.js·tr_27과 zh_39·th_39를 만들어요. 그다음 html·pre의 `const ITIN =` 줄을 itin_data.js로 바꿔요 (region_inject.py도 같은 일을 해요).
 
 - 모바일 하단 탭바 색(--bar)·선택 표시·날씨 탭, 모든 언어에서 가로 스크롤(칸 최소 58px, 지금 탭이 화면 안으로): `i18n_work/patch_tabbar.py` (html과 backup pre에 같이 적용).
+- 모바일 글자 잘림·칸 넘침 고침(2026-12-13): 교통 요약 경로 줄바꿈, 추천 일정 장소·식당 이름 줄바꿈, 입장료 배지·사진 출처 안 자름, 술 구매 카드 가격 칸, 좁은 화면(≤400px) 머리말 여백 축소·≤350px 로고 글자 숨김. `i18n_work/patch_mobfix.py`(CSS 블록 MOBFIX, html·pre, 다시 돌리면 블록만 교체). 카드 설명 2줄 말줄임(.pdx)은 의도된 디자인이라 그대로.
 
 - 도쿄 영상 참고 보완: 도청 전망실 시간·휴무·프로젝션 매핑, 센소지 팁(아사쿠사 문화관광센터 전망 테라스)은 `i18n_work/patch_tokyo_video.py`, 도쿄돔 시티(s_tokyodome)는 region_fuji_kyoto.py의 POPULAR. 번역 tr_40·zh_41·th_41.
 - **region_inject.py를 돌린 뒤에는** `patch_th.py → patch_weather.py → patch_airport.py → patch_tabbar.py → patch_tokyo_video.py`를 차례로 다시 돌려 주세요 (region_inject가 DESC 등 일부 줄을 다시 써요. 각 패치는 여러 번 돌려도 안전해요).
