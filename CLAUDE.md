@@ -139,3 +139,4 @@ git clone -b source https://github.com/ehddud0029-tech/Nihon-Trip.git /home/clau
 python3 /home/claude/nihon-src/restore.py
 ```
 (내 컴퓨터에서 Claude Code로 작업할 때는 스크립트 안의 `/home/claude` 경로를 작업 폴더로 바꿔야 해요.)
+- 마이리얼트립 인기 투어(사진 포함, 2026-12-13 사용자 요청): 할인 예약 '투어·체험' 탭(전체 탭 포함) 맨 위 `DEAL_MRT`(sitegen/deals_view.js) 11개, 6개 도시. 파트너 실험실 '상품 사진 모음'에 있는 상품만 넣어요(사진은 그 상품 소개에만, 그 상품 마이링크와 함께 써야 함, 후기 사진 금지). 사진은 상품 페이지 대표 사진(og:image, cloudfront)을 그대로 불러와요. 한국어에서만 보여요. 가격·별점은 적지 않아요. CSS는 patch_deals.py(.dlph·.dlimg).

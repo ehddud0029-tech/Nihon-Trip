@@ -18,6 +18,7 @@ html:not([lang=ko]):not([lang=en]) [data-view=deals]{display:none!important}
 .dlmore{margin:10px 0 0}.dlmore a{font-weight:600}
 .dlk{display:flex;gap:6px;flex-wrap:wrap}.dlcy{color:var(--ink-2);font-weight:600}.dlcy::before{content:"·";margin-right:6px;color:var(--line)}
 .dlcities{margin:12px 0 2px;flex-wrap:wrap}.dlnone{margin:12px 0;color:var(--ink-2)}
+.dlph{padding:0;overflow:hidden}.dlimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--line)}.dlbody{display:flex;flex-direction:column;gap:4px;padding:12px 16px 14px;flex:1}.dlphs{margin:6px 0 0;font-size:12px}
 .dlt{font-size:12.5px;font-weight:600}.dlpi{margin:0 0 10px}.dlnv{margin:12px 0 0}
 /*DLCSS_END*/"""
 ICON = '<path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/>'
