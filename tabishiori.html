@@ -3156,7 +3156,7 @@ V.itin = function(){
    <a class="iback" href="${itinHref("")}" data-itin=""><i>← </i>전체 일정</a> <a class="iback" href="${itinHref(c.city)}" data-itin="${c.city}">${esc(CITIES[c.city].ko)} 일정 안내</a>
    <div class="ghead"><div class="ich"><span class="inb${c.n===0?" day":""}">${esc(nightsLabel(c.n))}</span><span class="ist">${esc(CITIES[c.city].ko)}</span></div><h2 itemprop="name">${esc(c.title)}</h2><p itemprop="description">${esc(c.sum)}</p></div>
    ${itinWhy(c)}${(ieSeen=new Set(),"")}<ol class="idays" itemprop="itinerary" itemscope itemtype="https://schema.org/ItemList">${c.plan.map((d,i)=>`<li class="iday" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><meta itemprop="position" content="${i+1}"><div class="idh"><span class="idn">${esc(dayLabel(i+1))}</span><h3 itemprop="name">${esc(d.t)}</h3></div><ol class="istops">${d.s.map(itinStop).join("")}</ol>${itinEat(d,i,c.city,ieSeen)}</li>`).join("")}</ol>
-   ${typeof itinAds==="function"?itinAds(c):""}${c.tips.length?`<div class="gblk"><h4><span class="gbi">${gsvg("list")}</span>일정 팁</h4><ul class="gul">${c.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
+   ${typeof itinAds==="function"?itinAds(c):""}${typeof itinPkg==="function"?itinPkg(c):""}${c.tips.length?`<div class="gblk"><h4><span class="gbi">${gsvg("list")}</span>일정 팁</h4><ul class="gul">${c.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
    <p class="sisrc">2026년 10월 기준 · 요금과 시간은 바뀔 수 있으니 방문 전에 공식 사이트에서 확인하세요.</p>
    ${others.length?`<div class="gmore"><h4>다른 일정</h4><div>${others.map(o=>`<a href="${itinHref(o.key)}" data-itin="${o.key}"><span>${esc(o.title)}</span> →</a>`).join("")}</div></div>`:""}
   </div>`;
@@ -3403,7 +3403,7 @@ function dealsMeta(L){
     stay:["일본 호텔 할인 예약 – 도시별 숙소 특가","도쿄·오사카·교토·나고야·삿포로·후쿠오카 호텔 할인과 역 가까운 추천 숙소 예약 링크."],
     attractions:["일본 어트랙션 입장권 – 디즈니·USJ·팀랩·시부야 스카이","도쿄 디즈니 리조트, 유니버설 스튜디오 재팬, 팀랩, 시부야 스카이, 추라우미 수족관 입장권과 교통 패스."],
     tours:["일본 근교 투어·체험 – 후지산·교토·비에이·유후인","후지산 당일 투어, 교토·나라 투어, 기모노 체험, 비에이·후라노, 유후인·벳푸, 미야지마 투어 예약 링크."],
-    pkg:["일본 패키지 여행 – 후쿠오카·오사카·삿포로 패키지","네이버 여행에서 고른 후쿠오카·규슈, 오사카·교토, 삿포로·홋카이도 한국 출발 패키지 여행 상품."],
+    pkg:["일본 패키지 여행 – 도쿄·오사카·후쿠오카·삿포로·오키나와·나고야","네이버 여행에서 고른 도쿄·후지산, 오사카·교토, 후쿠오카·규슈, 삿포로·홋카이도, 오키나와, 나고야 한국 출발 인기 패키지 여행 상품."],
     esim:["일본 eSIM 특가 – 바로 개통되는 데이터 eSIM","QR로 바로 개통되는 일본 eSIM 특가와 eSIM·포켓와이파이·유심 비교."]},
    en:{"":["Japan Travel Deals – Hotels, Attraction Tickets, Tours & eSIM","Hotel deals in Tokyo, Osaka, Kyoto, Sapporo and Fukuoka, Disney, USJ and teamLab tickets, day tours from Tokyo and Kyoto, and Japan eSIM offers in one place."],
     stay:["Japan Hotel Deals – Discounted Stays by City","Hotel deals in Tokyo, Osaka, Kyoto, Nagoya, Sapporo and Fukuoka, plus recommended hotels near stations."],
@@ -4372,13 +4372,21 @@ const DEAL_CITY = {disney:"tokyo",teamlab:"tokyo",shibuyasky:"tokyo",skytree:"to
   churaumi:"okinawa",okinawaworld:"okinawa",kouri:"okinawa",whale:"okinawa",snorkel:"okinawa",legoland:"nagoya",ghibli:"nagoya",shirakawago:"nagoya",miyajima:"hiroshima",naoshima:"shikoku"};
 const DEAL_CITIES = ["tokyo","osaka","fukuoka","hokkaido","okinawa","nagoya","hiroshima","shikoku"];
 const DEAL_ESIM = "https://myrealt.rip/10FBq6a";
-/* 네이버 여행 커넥트 링크(브랜드커넥트에서 발급, 2026-12-12). 링크 클릭 후 24시간 안에 네이버 패키지 상품을 예약하면 실적(패키지 3%, 가이드 투어 5%).
-   가격·출발일은 자주 바뀌어 숫자는 적지 않아요. 확인 당시 네 상품 모두 할인 표시(5%)가 있었어요. */
+/* 네이버 여행 커넥트 링크(브랜드커넥트에서 발급, 2026-12-12·12-15). 사진(img)은 각 상품 페이지 대표 사진(og:image, pkgtour-phinf.pstatic.net) – 그 상품 카드에만, 그 상품 링크와 함께 써요.
+   2026-12-15: 투어·티켓의 가이드 투어(투어비스·유투어 등)는 크리에이터 도구에서 '링크 발급 대상 아님'이라 넣지 않았어요. 여기어때 판매 패키지도 대상 아님. 링크 클릭 후 24시간 안에 네이버 패키지 상품을 예약하면 실적(패키지 3%, 가이드 투어 5%).
+   가격·출발일은 자주 바뀌어 숫자는 적지 않아요. */
+const PKG_IMG = "https://pkgtour-phinf.pstatic.net/";
 const DEAL_PKG = [
-  {city:"fukuoka", u:"https://naver.me/xNpwzufs", n:"후쿠오카 3일 – 힐튼 1박 + 료칸 1박", d:"유후인·벳푸·다자이후를 도는 2박 3일 패키지예요. 하루는 온천 료칸에서 묵어요.", t:"해외 패키지 · 2박 3일"},
-  {city:"fukuoka", u:"https://naver.me/x4lg7DqW", n:"규슈 3일 – 후쿠오카·구마모토·아소·유후인·벳푸", d:"온천 료칸(가족탕)과 특식이 들어간 2박 3일 규슈 일주 패키지예요.", t:"해외 패키지 · 2박 3일"},
-  {city:"osaka", u:"https://naver.me/FTdlyNKd", n:"오사카 3일 – 교토·고베·오사카 풀패키지", d:"교토 기모노 숲, 고베 야경, 오사카성·도톤보리를 도는 2박 3일 패키지예요. 온천 호텔에서 묵어요.", t:"해외 패키지 · 2박 3일"},
-  {city:"hokkaido", u:"https://naver.me/Gi03MzIl", n:"삿포로 4일 – 후라노·비에이·오타루·노보리베츠", d:"부산 출발 3박 4일 홋카이도 일주 패키지예요. 스노우 래프팅과 온천 호텔이 들어 있어요.", t:"해외 패키지 · 3박 4일 · 부산 출발"},
+  {city:"tokyo", u:"https://naver.me/xdMOKD8I", img:"MjAyNjEwMjBfMTM5/MDAxNzkyNDcxMTIzNDM2.nuef_IS3GwNfqBFb63PtGxvdGQiCIgvnFh2W4wDHDZgg.KbsCdaHkMylfyGII1vPAqXUMGQ1YGTds3YFXVfS5wfQg.JPEG/82fb4d400243598d74ee72e484866eb0.tn.900x657.jpg?type=w1280_jpg", n:"도쿄 4일 – 시내 호텔 3연박 + 1일 자유", d:"시내 호텔에서 3박 연속 묵고, 하루는 자유 일정이나 하코네·요코하마 관광 중에서 골라요. 시부야·하라주쿠도 들러요.", t:"해외 패키지 · 3박 4일 · 세미패키지"},
+  {city:"tokyo", u:"https://naver.me/IGsXf64B", img:"MjAyNjAzMTdfMTE5/MDAxNzczNzMyMzQ2MTYx.5kl7-gCJ2uZnin-7DPMfY2f7i3HfFtMlDl40JMUzAQAg.6UrmnP9YW-GpxPp2D3WVnYH_RhRryE8tVKenzm7g5pgg.JPEG/38601769.jpg?type=w1280_jpg", n:"도쿄·시즈오카·하코네 4일 – 후지산·온천 호텔", d:"도쿄와 시즈오카·하코네를 돌며 후지산을 보는 3박 4일 패키지예요. 온천 호텔에서 묵는 날이 있어요.", t:"해외 패키지 · 3박 4일"},
+  {city:"osaka", u:"https://naver.me/FTdlyNKd", img:"MjAyNjExMTNfMTY4/MDAxNzk0NDk4MzEyOTAx.HMzBEz5m_acwWByLMEJMQa5QD2Co0whSrMytY13BLU4g.UTqZG8ZRmUr6KVJnpZhoYluN-W__Liyr-NOzGvlGdN8g.PNG/1794468294732_%EA%B3%A0%EB%B2%A0%2B%ED%95%AD%EA%B5%AC%EC%9D%98%2B%EB%B3%84%EB%B9%9B%2B%EC%95%BC%EA%B2%BD%2Bpanorama%2B%282%29-1.png?type=w1280_jpg", n:"오사카 3일 – 교토·고베·오사카 풀패키지", d:"교토 기모노 숲, 고베 야경, 오사카성·도톤보리를 도는 2박 3일 패키지예요. 온천 호텔에서 묵어요.", t:"해외 패키지 · 2박 3일"},
+  {city:"osaka", u:"https://naver.me/GfrW7dBG", img:"MjAyNjAzMDVfMTc1/MDAxNzcyNzE1NTc2ODA4.-WXBMeZv2xj7Uvb6XcRy_h-m3ymqJ7obkTPnafqnmJMg.RIYugjbeikyuipiiRyrg2vzmO1O0F-VERketrxs3gIUg.JPEG/1900700.jpg?type=w1280_jpg", n:"오사카 4일 – 시내 호텔 3연박, 매일 밤 온천", d:"시내 호텔에 3박 연속 묵으며 오사카·교토·고베·나라를 도는 패키지예요. 매일 밤 온천과 주류 무제한, 가이드 팁 포함. 유니버설 스튜디오를 고를 수 있어요.", t:"해외 패키지 · 3박 4일"},
+  {city:"fukuoka", u:"https://naver.me/xNpwzufs", img:"MjAyNjA5MThfMjIx/MDAxNzg5NjkxMjI3Njc3.eveCIS4WwbiW1pnwjcxs7WBX-a-QStJluoeLGBDfla4g.x7aIax8SmmJs2QmHPrItyLXVQNjtSEtzG0klZJzCeVEg.PNG/f98b7db137a2cc22e3cf5c9fb6964954.tn.900x657.png?type=w1280_jpg", n:"후쿠오카 3일 – 힐튼 1박 + 료칸 1박", d:"유후인·벳푸·다자이후를 도는 2박 3일 패키지예요. 하루는 온천 료칸에서 묵어요.", t:"해외 패키지 · 2박 3일"},
+  {city:"fukuoka", u:"https://naver.me/x4lg7DqW", img:"MjAyNjA4MDZfODYg/MDAxNzg2MDAwNzQ3NzAw.FygIAUrKKUNrBc4PMuMo7oiDcuuojc5ZJXO5voWUqW4g.x5846cxsXpW39Qw1FHLnCTdRHamXUJEm-5R6eqOg9JAg.PNG/638546979801896949.png?type=w1280_jpg", n:"규슈 3일 – 후쿠오카·구마모토·아소·유후인·벳푸", d:"온천 료칸(가족탕)과 특식이 들어간 2박 3일 규슈 일주 패키지예요.", t:"해외 패키지 · 2박 3일"},
+  {city:"hokkaido", u:"https://naver.me/Gi03MzIl", img:"MjAyNjAzMDdfMTAz/MDAxNzcyODQyNzY5OTY4.ihB2K4W2AObPXKLhu1deyq5Bg5xkMk251uhAFLMlekIg.ZgHJyehrKSvZH4chZo4t3pz-4DmXyx4VfzSmNM1huuUg.JPEG/071a159cc31fe9da7895ef76000fcaf2.tn.900x657.jpg?type=w1280_jpg", n:"삿포로 4일 – 후라노·비에이·오타루·노보리베츠", d:"부산 출발 3박 4일 홋카이도 일주 패키지예요. 스노우 래프팅과 온천 호텔이 들어 있어요.", t:"해외 패키지 · 3박 4일 · 부산 출발"},
+  {city:"hokkaido", u:"https://naver.me/FmGyCTHr", img:"MjAyNjEwMDJfNyAg/MDAxNzkwOTM5NzEzODQx.hqehZg5CuuSsC7s7fpE631cn6flVbwAtiwDz2qQfWWog.M47XtmlynpN8INTNSsF3PMdTteXB3UVu9KUoWQBMuhwg.PNG/1996748.png?type=w1280_jpg", n:"홋카이도 4일 – 온천 2박 + 시내 스파 1박", d:"비에이·오비히로를 도는 3박 4일 패키지예요. 가이드 팁, 게 뷔페, 주류 무제한이 들어 있어요.", t:"해외 패키지 · 3박 4일"},
+  {city:"okinawa", u:"https://naver.me/FCZm6YPP", img:"MjAyNjA5MThfMTgw/MDAxNzg5NzE1MDg3MDIz.pcmDd_1mhdgLnafgo3KC_mzU2Kh_aoACFZa4cs8epBUg.PAipaUR0HiN-lFw0f5fdMHW07rc0LJdqqag1xQ0nB4gg.JPEG/65ab28133316bcf71a3dae0ac11dfb6f.tn.900x657.jpg?type=w1280_jpg", n:"오키나와 4일 – 리조트 숙박 + 1일 자유", d:"그랜드 머큐어 잔파 비치 리조트에 묵는 3박 4일 패키지예요. 하루는 자유 일정이고 대욕장·라운지·디너 뷔페·주류 무제한이 들어 있어요. 선택 관광은 없어요.", t:"해외 패키지 · 3박 4일 · 세미패키지"},
+  {city:"nagoya", u:"https://naver.me/x1ubFQ9i", img:"MjAyNjExMjdfOTUg/MDAxNzk1NzA3ODI1NTU0.Rchp9rIalJyQyx_6h9TO0ToCC7ztJU6WE9MW0mblY_4g.ud8WbwNzZ78cq1pPFcM4TP9HMhB9Pa9dNl2Yidxay9gg.PNG/1795665941949_%EC%8B%A0%ED%98%B8%ED%83%80%EC%B9%B4%2B%EB%A1%9C%ED%94%84%EC%9B%A8%EC%9D%B4%2B%28%EA%B8%B0%ED%9A%8D%EC%A0%84%2B%EB%A9%94%EC%9D%B8%EC%82%AC%EC%A7%84%29.png?type=w1280_jpg", n:"나고야 4일 – 시라카와고 + 게로 온천", d:"눈 덮인 시라카와고 합장촌을 보고 일본 3대 온천 게로에서 묵는 3박 4일 패키지예요.", t:"해외 패키지 · 3박 4일"},
 ];
 const DEAL_PKG_NOTE = "이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.";
 /* 마이리얼트립 인기 투어(사진 포함, 2026-12-13 사용자 요청): 파트너 실험실 '상품 사진 모음'에 있는 상품만 골랐어요(공급사가 사진 사용을 허락한 상품).
@@ -4447,11 +4455,18 @@ function dealList(ks, kindOf){
   const dd = dealDup(); const l = ks.filter(k=>!dd.has(k) && dealCy(DEAL_CITY[k])).map(k=>dealTour(k, kindOf(k))).join("");
   return l ? `<div class="dlgrid">${l}</div>` : dealNone;
 }
+const pkgCard = p => dealA(p.u, `<img class="dlimg" src="${PKG_IMG}${p.img}" alt="${esc(p.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="dlbody">${dealK("패키지 · 네이버 여행", p.city)}<b>${esc(p.n)}</b><span class="dld">${esc(p.d)}</span><span class="dld dlt">${esc(p.t)}</span><span class="dlgo">네이버에서 출발일·가격 보기 →</span></span>`, "dlc dlph");
 function dealPkg(){
-  const l = DEAL_PKG.filter(p=>dealCy(p.city)).map(p=>dealA(p.u, `${dealK("패키지 · 네이버 여행", p.city)}<b>${esc(p.n)}</b><span class="dld">${esc(p.d)}</span><span class="dld dlt">${esc(p.t)}</span><span class="dlgo">네이버에서 출발일·가격 보기 →</span>`)).join("");
+  const l = DEAL_PKG.filter(p=>dealCy(p.city)).map(pkgCard).join("");
   return `<p class="dld dlpi">항공·숙소·일정이 묶인 한국 출발 패키지예요. 출발일마다 가격과 남은 자리가 달라서 네이버 여행 상품 페이지에서 확인하세요.</p>
-   ${l?`<div class="dlgrid">${l}</div>`:dealNone}
+   ${l?`<div class="dlgrid">${l}</div><p class="dld dlphs">사진: 네이버 패키지 상품 페이지 (여행사 제공)</p>`:dealNone}
    <p class="adnote dlnv">${DEAL_PKG_NOTE}</p>`;
+}
+/* 추천 일정 상세: 같은 도시 패키지(한국어만, 2026-12-15 사용자 요청). 당일치기·이시가키·미야코·하코다테 일정엔 안 보여요. 교토·나라·고베 일정은 오사카 패키지. */
+function itinPkg(c){
+  if(!dealKo() || /(-day$|^ishigaki|^miyako|^hakodate)/.test(c.key)) return "";
+  const l = DEAL_PKG.filter(p=>p.city===c.city).map(pkgCard).join(""); if(!l) return "";
+  return `<div class="gblk adblk"><h4><span class="gbi">${gsvg("list")}</span>이 지역 인기 패키지 여행</h4><p class="dld dlpi">항공·숙소·일정이 묶인 한국 출발 패키지예요. 가격과 출발일은 네이버 여행 상품 페이지에서 확인하세요.</p><div class="dlgrid">${l}</div><p class="dld dlphs">사진: 네이버 패키지 상품 페이지 (여행사 제공)</p><p class="adnote dlnv">${DEAL_PKG_NOTE}</p></div>`;
 }
 function dealEsim(){
   return `<div class="dlgrid one">${dealA(DEAL_ESIM, `<span class="dlk">eSIM · 마이리얼트립</span><b>일본 eSIM – 전 상품 특가</b><span class="dld">QR을 찍으면 바로 개통돼요. 기기를 들고 다니거나 반납할 필요가 없고, 한국 번호도 그대로 켜 둘 수 있어요. eSIM을 지원하는 휴대폰만 쓸 수 있어요.</span><span class="dlgo">특가로 eSIM 사기 →</span>`, "dlc dlbig")}</div>
@@ -4477,7 +4492,7 @@ V.deals = function(){
    ${dealCityBar(t)}
    ${!t&&!st.dcity&&typeof mrtDeals==="function"?mrtDeals():""}
    ${body}
-   <p class="sisrc">2026년 12월 5일 기준이에요. 할인 표시는 Trip.com 호텔·마이리얼트립 eSIM 페이지에서 확인했고, 투어·입장권은 Trip.com 검색 결과의 최저가로 연결돼요.${dealKo()?" 마이리얼트립 인기 투어는 2026년 12월 13일 마이리얼트립 파트너 상품 사진 모음에서 골랐어요.":""}${dealKo()?" 패키지 여행은 2026년 12월 12일 네이버 여행 상품을 골랐어요.":""}</p>
+   <p class="sisrc">2026년 12월 5일 기준이에요. 할인 표시는 Trip.com 호텔·마이리얼트립 eSIM 페이지에서 확인했고, 투어·입장권은 Trip.com 검색 결과의 최저가로 연결돼요.${dealKo()?" 마이리얼트립 인기 투어는 2026년 12월 13일 마이리얼트립 파트너 상품 사진 모음에서 골랐어요.":""}${dealKo()?" 패키지 여행은 2026년 12월 12일·15일 네이버 여행 인기 상품을 골랐어요.":""}</p>
   </div>`;
 };
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-dlcity]"); if(!b) return; e.preventDefault(); st.dcity=b.dataset.dlcity; render(); });

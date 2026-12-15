@@ -32,7 +32,7 @@ function dealsMeta(L){
     stay:["일본 호텔 할인 예약 – 도시별 숙소 특가","도쿄·오사카·교토·나고야·삿포로·후쿠오카 호텔 할인과 역 가까운 추천 숙소 예약 링크."],
     attractions:["일본 어트랙션 입장권 – 디즈니·USJ·팀랩·시부야 스카이","도쿄 디즈니 리조트, 유니버설 스튜디오 재팬, 팀랩, 시부야 스카이, 추라우미 수족관 입장권과 교통 패스."],
     tours:["일본 근교 투어·체험 – 후지산·교토·비에이·유후인","후지산 당일 투어, 교토·나라 투어, 기모노 체험, 비에이·후라노, 유후인·벳푸, 미야지마 투어 예약 링크."],
-    pkg:["일본 패키지 여행 – 후쿠오카·오사카·삿포로 패키지","네이버 여행에서 고른 후쿠오카·규슈, 오사카·교토, 삿포로·홋카이도 한국 출발 패키지 여행 상품."],
+    pkg:["일본 패키지 여행 – 도쿄·오사카·후쿠오카·삿포로·오키나와·나고야","네이버 여행에서 고른 도쿄·후지산, 오사카·교토, 후쿠오카·규슈, 삿포로·홋카이도, 오키나와, 나고야 한국 출발 인기 패키지 여행 상품."],
     esim:["일본 eSIM 특가 – 바로 개통되는 데이터 eSIM","QR로 바로 개통되는 일본 eSIM 특가와 eSIM·포켓와이파이·유심 비교."]},
    en:{"":["Japan Travel Deals – Hotels, Attraction Tickets, Tours & eSIM","Hotel deals in Tokyo, Osaka, Kyoto, Sapporo and Fukuoka, Disney, USJ and teamLab tickets, day tours from Tokyo and Kyoto, and Japan eSIM offers in one place."],
     stay:["Japan Hotel Deals – Discounted Stays by City","Hotel deals in Tokyo, Osaka, Kyoto, Nagoya, Sapporo and Fukuoka, plus recommended hotels near stations."],

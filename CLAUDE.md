@@ -142,3 +142,5 @@ python3 /home/claude/nihon-src/restore.py
 (내 컴퓨터에서 Claude Code로 작업할 때는 스크립트 안의 `/home/claude` 경로를 작업 폴더로 바꿔야 해요.)
 - 마이리얼트립 인기 투어(사진 포함, 2026-12-13 사용자 요청): 할인 예약 '투어·체험' 탭(전체 탭 포함) 맨 위 `DEAL_MRT`(sitegen/deals_view.js) 11개, 6개 도시. 파트너 실험실 '상품 사진 모음'에 있는 상품만 넣어요(사진은 그 상품 소개에만, 그 상품 마이링크와 함께 써야 함, 후기 사진 금지). 사진은 상품 페이지 대표 사진(og:image, cloudfront)을 그대로 불러와요. 한국어에서만 보여요. 가격·별점은 적지 않아요. CSS는 patch_deals.py(.dlph·.dlimg).
   - 겹치는 투어 정리(2026-12-13 사용자 결정): 코스가 비슷한 Trip.com 투어는 한국어 할인 예약 투어 탭에서 숨김(DEAL_MRT의 dup: fuji·kamakura·arashiyama·yufuin·biei·otaru·kouri·snorkel·shirakawago), 코스가 다르면 두 카드 모두 차이 설명(DEAL_MRT diff, DEAL_TRIP_DIFF: 나라·고베 ↔ 교토·나라). 다른 화면(첫 화면 배너·일정 광고)의 AD_T는 그대로.
+
+- 네이버 여행 커넥트 패키지(2026-12-15): `sitegen/deals_view.js`의 DEAL_PKG(도시·naver.me 링크·상품 대표 사진 img·이름·설명). 할인 예약 '패키지 여행' 탭은 사진 카드, 추천 일정 상세에는 '이 지역 인기 패키지 여행'(itinPkg, 한국어만, 당일치기·이시가키·미야코·하코다테 제외)이 붙어요. 호출은 `i18n_work/patch_naverpkg.py`(html·pre·itin_view.js). 대가성 문구(DEAL_PKG_NOTE) 필수, 가격 숫자는 안 적어요. 투어·티켓 가이드 투어와 여기어때 패키지는 크리에이터 도구에서 '발급 대상 아님'. region_inject 뒤에는 patch_deals.py·patch_naverpkg.py도 다시 돌려 주세요.
