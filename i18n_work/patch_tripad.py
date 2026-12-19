@@ -27,8 +27,11 @@ const tripNb = (c,k) => { if(k in TRIP_NB){ const n=TRIP_NB[k]; return n ? tripC
 const tripAll = () => STAY_CITIES.flatMap(k=>tripCity(k));
 /* Trip.com 할인 예약 링크 (2026-11-15, 사용자 제공, 한국어 원화 페이지라 한국어에서만): 숙소 '예약 방법' 맨 위 */
 const TRIP_DEAL = "https://kr.trip.com/sale/w/27435/holidaydeals2025.html?locale=ko-kr&curr=krw&transparentBar=1&Allianceid=11318805&SID=335739587&trip_sub1=&trip_sub3=P21198942";
+/* 호텔 최대 80% 캠페인 종료일(Trip.com 파트너 캠페인 프로모션, 2026-12-19 확인): 지나면 자동으로 숨김 */
+const TRIP_DEAL_END = Date.parse("2026-12-31T23:59:59+09:00");
+const tripDealOn = () => Date.now() <= TRIP_DEAL_END;
 function tripDeal(){
-  if(((window.I18N&&window.I18N.lang)||"ko")!=="ko") return "";
+  if(((window.I18N&&window.I18N.lang)||"ko")!=="ko" || !tripDealOn()) return "";
   return `<aside class="tripad tpdeal"><div class="tpt"><span class="tptag">광고</span><b>Trip.com</b><span class="tpdt">할인 예약</span></div>
    <p class="tpd">Trip.com 할인 페이지에서 숙소를 할인된 요금으로 예약할 수 있어요. 할인 조건과 기간은 페이지에서 확인하세요.</p>
    <div class="tpbs"><a class="btn tpbtn" href="${TRIP_DEAL}" target="_blank" rel="sponsored noopener">할인 받고 예약하기 ↗</a></div></aside>${STAY_AD}`;
