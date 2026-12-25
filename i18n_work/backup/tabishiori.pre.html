@@ -3918,7 +3918,7 @@ const MRT_SRC = "https://ads-partners.myrealtrip.com/widgets.html?id=633&trackin
 const mrtOn = () => ((window.I18N&&window.I18N.lang)||"ko")==="ko";
 const mrtNote = `<p class="adnote"><b>광고</b> 마이리얼트립과 함께하는 마케팅 파트너십을 통해, 여행자가 구매할 때마다 일정 비율의 수수료를 지급받습니다.</p>`;
 const mrtFrame = sub => `<iframe class="mrtb" src="${MRT_SRC}&subId=${sub}" width="680" height="200" scrolling="no" referrerpolicy="origin" loading="lazy" title="마이리얼트립 추천 여행 상품"></iframe>`;
-function mrtHome(){ return mrtOn() ? `<div class="brec"><dt>마이리얼트립 추천 여행 상품</dt><dd>${mrtFrame("home")}${mrtNote}</dd></div>` : ""; }
+function mrtHome(){ return ""; }   // 2026-12-25 사용자 요청: 첫 화면 위 '일본 인기 투어'(927)와 겹쳐서 아래 633 배너는 뺌
 function mrtDeals(){ return mrtOn() ? `<section class="dlsec mrtsec"><h3 class="sgh"><span>마이리얼트립 추천 상품</span></h3>${mrtFrame("deals")}${mrtNote}</section>` : ""; }
 window.addEventListener("message", e=>{ if(e.origin!=="https://ads-partners.myrealtrip.com") return; const m=e.data||{}; if(m.type!=="mrt-widget-resize") return;
   document.querySelectorAll("iframe.mrtb").forEach(f=>{ if(f.contentWindow===e.source){ if(m.width) f.width=String(m.width); if(m.height) f.height=String(m.height); } }); });
