@@ -29,14 +29,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Shippori+Mincho+B1:wght@700&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<link rel="stylesheet" href="/app.css?v=0ff778b8">
+<link rel="stylesheet" href="/app.css?v=a76436ff">
 <script>window.NT_BASE="/";(function(){var B=NT_BASE,p=location.pathname,r=p.toLowerCase().indexOf(B.toLowerCase())===0?p.slice(B.length):p.replace(/^\//,"");
 var cur=(r.match(/^(en|ja|zh|tw|th|es|fr)(\/|$)/)||[])[1]||"ko",q=(location.search.match(/[?&]lang=(ko|en|ja|zh|tw|th|es|fr)\b/)||[])[1],s=null;
 try{s=localStorage.getItem("tabishiori-lang")}catch(e){} if(q){try{localStorage.setItem("tabishiori-lang",q)}catch(e){}}
 var want=q||(cur==="ko"&&/^(en|ja|zh|tw|th|es|fr)$/.test(s||"")&&!/bot|crawl|spider|slurp|yeti|daum|bing/i.test(navigator.userAgent)?s:null);
 if(want&&want!==cur){var bare=cur==="ko"?r:r.replace(/^(en|ja|zh|tw|th|es|fr)\/?/,"");location.replace(B+(want==="ko"?"":want+"/")+bare+location.hash);return;}
 window.NT_LANG=cur;document.documentElement.lang=cur==="zh"?"zh-Hans":cur==="tw"?"zh-Hant":cur;
-if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=0ff778b8"><\/script><script src="'+B+'engine.js?v=0ff778b8"><\/script>');})();</script>
+if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=a76436ff"><\/script><script src="'+B+'engine.js?v=a76436ff"><\/script>');})();</script>
 </head>
 <body>
 <header class="top">
@@ -69,7 +69,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=0ff778b8"><\/s
   <div class="eyebrow">日本旅行 · 行前準備</div>
   <h1 id="heroTitle">東京 · 澀谷·惠比壽·六本木，先看什麼？</h1>
   <div class="cityscroll" id="cityscroll"><button type="button" class="cnav prev" id="cityPrev" aria-label="檢視上一組地區" hidden=""><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></span></button><div class="cities" id="cities" role="group" aria-label="選擇地區"><button class="city" type="button" data-city="all" aria-pressed="false">全部<span class="jp">日本</span></button><button class="city" type="button" data-city="tokyo" aria-pressed="true">東京<span class="jp">東京</span></button><button class="city" type="button" data-city="osaka" aria-pressed="false">大阪<span class="jp">大阪</span></button><button class="city" type="button" data-city="fukuoka" aria-pressed="false">福岡<span class="jp">福岡</span></button><button class="city" type="button" data-city="hokkaido" aria-pressed="false">北海道<span class="jp">北海道</span></button><button class="city" type="button" data-city="okinawa" aria-pressed="false">沖繩<span class="jp">沖縄</span></button><button class="city" type="button" data-city="nagoya" aria-pressed="false">名古屋<span class="jp">名古屋</span></button><button class="city" type="button" data-city="hiroshima" aria-pressed="false">廣島<span class="jp">広島</span></button><button class="city" type="button" data-city="shikoku" aria-pressed="false">四国<span class="jp">四国</span></button></div><button type="button" class="cnav next" id="cityNext" aria-label="檢視更多地區" hidden=""><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></span></button></div>
-  <div class="areas" id="areas" role="group" aria-label="選擇區域"><button class="area" type="button" data-area="shinjuku" aria-pressed="false">新宿</button><button class="area" type="button" data-area="shibuya" aria-pressed="true">澀谷·惠比壽·六本木</button><button class="area" type="button" data-area="ginza" aria-pressed="false">銀座·築地</button><button class="area" type="button" data-area="asakusa" aria-pressed="false">淺草·上野</button><button class="area" type="button" data-area="tokyoeki" aria-pressed="false">東京站·神田</button><button class="area" type="button" data-area="yokohama" aria-pressed="false">橫濱</button><button class="area" type="button" data-area="kamakura" aria-pressed="false">鎌倉·江之島</button><button class="area" type="button" data-area="hakone" aria-pressed="false">箱根</button><button class="area" type="button" data-area="fuji" aria-pressed="false">富士山·河口湖</button></div>
+  <div class="areas" id="areas" role="group" aria-label="選擇區域"><a class="area" href="/tw/tokyo/shinjuku/shopping/" data-area="shinjuku">新宿</a><a class="area" href="/tw/tokyo/shibuya/shopping/" data-area="shibuya" aria-current="true">澀谷·惠比壽·六本木</a><a class="area" href="/tw/tokyo/ginza/shopping/" data-area="ginza">銀座·築地</a><a class="area" href="/tw/tokyo/asakusa/shopping/" data-area="asakusa">淺草·上野</a><a class="area" href="/tw/tokyo/tokyoeki/shopping/" data-area="tokyoeki">東京站·神田</a><a class="area" href="/tw/tokyo/yokohama/shopping/" data-area="yokohama">橫濱</a><a class="area" href="/tw/tokyo/kamakura/shopping/" data-area="kamakura">鎌倉·江之島</a><a class="area" href="/tw/tokyo/hakone/shopping/" data-area="hakone">箱根</a><a class="area" href="/tw/tokyo/fuji/shopping/" data-area="fuji">富士山·河口湖</a></div>
   <dl class="brief" id="brief"><div class="bgift"><dt>澀谷·惠比壽·六本木值得買的伴手禮</dt><ol class="picks"><li><span class="pick"><b>東京香蕉</b><em class="pm">東京站</em><span class="pdx">夾著香蕉奶油的鬆軟蛋糕，東京經典伴手禮。</span></span></li><li><span class="pick"><b>人形燒</b><em class="pm">浅草</em><span class="pdx">包著紅豆餡的人偶造型蛋糕，淺草名物。</span></span></li><li><span class="pick"><b>銀座West葉子派</b><em class="pm">銀座</em><span class="pdx">樹葉形的酥脆黃油派，銀座老字號西點店的招牌商品。</span></span></li></ol><dd class="sub links"><a href="#gifts">檢視全部特產·伴手禮 ↓</a></dd></div><div class="btax"><dt>購物小貼士</dt><dd class="mv">
         <p class="mv-etc"><span>購物小貼士</span>澀谷Scramble Square、PARCO、MIYASHITA PARK等大型商場都在車站周邊，週末下午非常擁擠。</p>
         <p class="mv-walk"><span>營業時間</span>百貨店一般營業時間為上午10點到晚上8點，唐吉訶德等折扣店營業到深夜。</p>
@@ -133,10 +133,10 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=0ff778b8"><\/s
 
 <div class="scrim" id="scrim" hidden=""></div>
 <aside class="drawer" id="drawer" hidden="" aria-modal="true" role="dialog"></aside>
-<script src="/areas.js?v=0ff778b8"></script>
-<script src="/autoreserve.js?v=0ff778b8"></script>
-<script src="/google_picks.js?v=0ff778b8"></script>
-<script src="/geo.js?v=0ff778b8"></script>
-<script src="/app.js?v=0ff778b8"></script>
+<script src="/areas.js?v=a76436ff"></script>
+<script src="/autoreserve.js?v=a76436ff"></script>
+<script src="/google_picks.js?v=a76436ff"></script>
+<script src="/geo.js?v=a76436ff"></script>
+<script src="/app.js?v=a76436ff"></script>
 </body>
 </html>
