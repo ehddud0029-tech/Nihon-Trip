@@ -8,11 +8,11 @@ const dealTabs = () => dealKo() ? DEAL_TABS : DEAL_TABS.filter(x=>x[0]!=="pkg");
 /* 품목 탭 안에서 지역(도시)별로 걸러 보기: st.dcity (2026-12-05, 사용자 요청). 지역 버튼은 그 탭에 상품이 있는 도시만. */
 const DEAL_ATTR = ["disney","usj","teamlab","shibuyasky","skytree","harrypotter","sanrio","kaiyukan","harukas","umedasky","churaumi","okinawaworld","fukuokatower","huistenbosch","asahiyama","legoland","amazing","jrkansai","subway","skyliner","rapit","hakone"];
 const DEAL_PASS = ["amazing","jrkansai","subway","skyliner","rapit","hakone"];
-const DEAL_TOURS = ["fuji","nikko","kamakura","kyotonara","arashiyama","kimono","biei","otaru","noboribetsu","yufuin","aso","kouri","whale","snorkel","ghibli","shirakawago","miyajima","naoshima"];
+const DEAL_TOURS = ["fuji","nikko","kamakura","kyotonara","arashiyama","kimono","biei","otaru","bieiwinter","shikotsu","sapporoski","noboribetsu","yufuin","aso","kouri","whale","snorkel","ghibli","shirakawago","miyajima","naoshima"];
 const DEAL_EXP = ["kimono","snorkel","whale"];
 const DEAL_CITY = {disney:"tokyo",teamlab:"tokyo",shibuyasky:"tokyo",skytree:"tokyo",harrypotter:"tokyo",sanrio:"tokyo",subway:"tokyo",skyliner:"tokyo",hakone:"tokyo",fuji:"tokyo",nikko:"tokyo",kamakura:"tokyo",
   usj:"osaka",kaiyukan:"osaka",harukas:"osaka",umedasky:"osaka",amazing:"osaka",jrkansai:"osaka",rapit:"osaka",kyotonara:"osaka",arashiyama:"osaka",kimono:"osaka",
-  fukuokatower:"fukuoka",huistenbosch:"fukuoka",yufuin:"fukuoka",aso:"fukuoka",asahiyama:"hokkaido",biei:"hokkaido",otaru:"hokkaido",noboribetsu:"hokkaido",
+  fukuokatower:"fukuoka",huistenbosch:"fukuoka",yufuin:"fukuoka",aso:"fukuoka",asahiyama:"hokkaido",biei:"hokkaido",otaru:"hokkaido",noboribetsu:"hokkaido",bieiwinter:"hokkaido",shikotsu:"hokkaido",sapporoski:"hokkaido",
   churaumi:"okinawa",okinawaworld:"okinawa",kouri:"okinawa",whale:"okinawa",snorkel:"okinawa",legoland:"nagoya",ghibli:"nagoya",shirakawago:"nagoya",miyajima:"hiroshima",naoshima:"shikoku"};
 const DEAL_CITIES = ["tokyo","osaka","fukuoka","hokkaido","okinawa","nagoya","hiroshima","shikoku"];
 const DEAL_ESIM = "https://myrealt.rip/10FBq6a";

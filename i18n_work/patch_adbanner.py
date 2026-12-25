@@ -22,6 +22,9 @@ T = {
  "kyotonara": ("Kyoto Nara day tour", "교토·나라 당일 투어", "오사카 출발, 사찰과 사슴 공원", "Kyoto & Nara day tour", "From Osaka: temples and the deer park"),
  "amazing": ("Osaka Amazing Pass", "오사카 주유패스", "지하철 무제한과 관광지 무료 입장", "Osaka Amazing Pass", "Unlimited subway rides and free entry to sights"),
  "biei": ("Biei Furano tour", "비에이·후라노 당일 투어", "삿포로 출발, 청의 호수와 언덕길", "Biei & Furano day tour", "From Sapporo: the Blue Pond and rolling hills"),
+ "bieiwinter": ("Biei Christmas tree tour", "비에이 겨울 당일 투어", "크리스마스트리 나무·흰수염 폭포·청의 호수 조명", "Biei winter day tour", "Christmas Tree, Shirahige Falls and the lit-up Blue Pond"),
+ "shikotsu": ("Shikotsu Ice Festival", "시코쓰호 얼음 축제 당일 투어", "노보리베쓰 지옥계곡·도야호를 함께 도는 코스가 많아요", "Lake Shikotsu Ice Festival day tour", "Many include Noboribetsu's Hell Valley and Lake Toya"),
+ "sapporoski": ("Sapporo ski day tour", "삿포로 스키 당일 투어", "삿포로 국제 스키장 등, 강습·온천을 묶은 상품도 있어요", "Sapporo ski day tour", "Sapporo Kokusai and more; some add lessons or an onsen"),
  "otaru": ("Otaru tour", "오타루 투어", "운하와 유리 공방 거리", "Otaru tour", "The canal and glass-workshop streets"),
  "shirakawago": ("Shirakawa-go tour", "시라카와고 투어", "갓쇼즈쿠리 마을 당일 투어", "Shirakawa-go tour", "Day tour to the gassho-zukuri village"),
  "churaumi": ("Okinawa Churaumi Aquarium", "추라우미 수족관 입장권", "고래상어가 있는 오키나와 대표 수족관", "Okinawa Churaumi Aquarium tickets", "Okinawa's famous aquarium with whale sharks"),
@@ -58,19 +61,20 @@ T = {
 }
 # 달별 추천: (투어 3개, 숙소 도시 키)
 MONTH = {
- 1: (["biei", "shirakawago", "usj"], "hokkaido"), 2: (["otaru", "biei", "disney"], "hokkaido"),
+ 1: (["bieiwinter", "sapporoski", "shirakawago"], "hokkaido"), 2: (["shikotsu", "bieiwinter", "otaru"], "hokkaido"),
  3: (["fuji", "usj", "kimono"], "osaka"), 4: (["kimono", "fuji", "disney"], "osaka"),
  5: (["hakone", "kyotonara", "teamlab"], "tokyo"), 6: (["teamlab", "shibuyasky", "churaumi"], "tokyo"),
  7: (["biei", "churaumi", "usj"], "hokkaido"), 8: (["snorkel", "churaumi", "disney"], "osaka"),
  9: (["usj", "kyotonara", "hakone"], "osaka"), 10: (["fuji", "shirakawago", "disney"], "tokyo"),
- 11: (["kimono", "kyotonara", "hakone"], "osaka"), 12: (["disney", "biei", "usj"], "tokyo"),
+ 11: (["kimono", "kyotonara", "hakone"], "osaka"), 12: (["disney", "bieiwinter", "usj"], "tokyo"),
 }
 # 추천 일정: 일정 key(앞부분) 또는 도시 → 투어 목록
 ITIN = {
  "hakone": ["hakone", "fuji"], "tokyo-fuji": ["fuji", "hakone", "disney"], "fuji-day": ["fuji", "hakone"],
  "kyoto": ["kimono", "kyotonara"], "nara": ["kyotonara", "amazing"], "kobe": ["amazing", "usj"],
  "takamatsu": ["naoshima"], "matsuyama": ["matsuyama"], "takayama": ["shirakawago", "nagoya"],
- "furano": ["biei"], "hakodate": [], "ishigaki": ["snorkel"], "miyako": ["snorkel"], "itoshima": [],
+ "sapporo-winter": ["bieiwinter", "sapporoski", "otaru"], "sapporo-snowfes": ["shikotsu", "otaru", "bieiwinter"],
+ "furano": ["biei", "bieiwinter"], "hakodate": [], "ishigaki": ["snorkel"], "miyako": ["snorkel"], "itoshima": [],
  "kansai": ["usj", "kyotonara", "amazing"], "kyushu": ["yufuin"], "setouchi": ["miyajima", "naoshima"], "sapporo": ["biei", "otaru"],
  "tokyo": ["disney", "teamlab", "shibuyasky"], "osaka": ["usj", "amazing", "kyotonara"],
  "fukuoka": ["yufuin"], "hokkaido": ["biei", "otaru"], "okinawa": ["churaumi", "snorkel"],
@@ -119,7 +123,7 @@ R = [
 def rules(s, fn, only=None):
     for i, (a, b) in enumerate(R):
         if only is not None and i not in only: continue
-        if b in s: continue
+        if b in s or (i == 0 and 'adMonth(M)' in s) or (i == 1 and 'itinAds(c)' in s): continue   # 뒤에 돌린 패치가 같은 줄을 고쳤으면 그대로
         assert s.count(a) == 1, (fn, a[:50], s.count(a)); s = s.replace(a, b)
     return s
 

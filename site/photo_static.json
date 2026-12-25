@@ -4374,5 +4374,61 @@
 "license": "CC BY-SA 3.0",
 "lang": "ja",
 "commons": true
+},
+"f_munich": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/%E3%83%9F%E3%83%A5%E3%83%B3%E3%83%98%E3%83%B3%E3%83%BB%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9%E5%B8%82_in_Sapporo%EF%BC%88Munich_Christmas_in_Sapporo_City%EF%BC%89_-_panoramio_%281%29.jpg/960px-%E3%83%9F%E3%83%A5%E3%83%B3%E3%83%98%E3%83%B3%E3%83%BB%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9%E5%B8%82_in_Sapporo%EF%BC%88Munich_Christmas_in_Sapporo_City%EF%BC%89_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"file": "ミュンヘン・クリスマス市 in Sapporo（Munich Christmas in Sapporo City） - panoramio (1).jpg",
+"lang": "commons",
+"artist": "t-konno",
+"license": "CC BY-SA 3.0",
+"commons": true
+},
+"f_shikotsu": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A2015%EF%BC%88Lake_Shikotsu_Ice_Festival_2015%EF%BC%89_-_panoramio.jpg/960px-%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A2015%EF%BC%88Lake_Shikotsu_Ice_Festival_2015%EF%BC%89_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"file": "千歳・支笏湖氷濤まつり2015（Lake Shikotsu Ice Festival 2015） - panoramio.jpg",
+"lang": "commons",
+"artist": "t-konno",
+"license": "CC BY-SA 3.0",
+"commons": true
+},
+"f_sounkyo": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Souunkyouhyoubakumatsuri.jpg/960px-Souunkyouhyoubakumatsuri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"file": "Souunkyouhyoubakumatsuri.jpg",
+"lang": "commons",
+"artist": "Outside147",
+"license": "CC BY-SA 3.0",
+"commons": true
+},
+"f_aurora": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Hokkaido-Abashiri_Drift_Icebreaker_Ship_Aurora-xl.jpg/960px-Hokkaido-Abashiri_Drift_Icebreaker_Ship_Aurora-xl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"file": "Hokkaido-Abashiri Drift Icebreaker Ship Aurora-xl.jpg",
+"lang": "commons",
+"artist": "kkawamura",
+"license": "CC BY 4.0",
+"commons": true
+},
+"s_noboribetsu": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_10.jpg/960px-Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"file": "Jigokudani (Hell Valley), Noboribetsu Onsen, Hokkaido, April 2023 10.jpg",
+"lang": "commons",
+"artist": "Calistemon",
+"license": "CC BY-SA 4.0",
+"commons": true
+},
+"s_xmastree": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/The_Christmas-tree_called_in_Biei%2C_Hokkaidou_-_panoramio.jpg/960px-The_Christmas-tree_called_in_Biei%2C_Hokkaidou_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"file": "The Christmas-tree called in Biei, Hokkaidou - panoramio.jpg",
+"lang": "commons",
+"artist": "oyakata",
+"license": "CC BY 3.0",
+"commons": true
+},
+"s_kokusaiski": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Sapporo-kokusai_Ski_Area_20160226.jpg/960px-Sapporo-kokusai_Ski_Area_20160226.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"file": "Sapporo-kokusai Ski Area 20160226.jpg",
+"lang": "commons",
+"artist": "Rsa",
+"license": "CC BY-SA 3.0",
+"commons": true
 }
 }
