@@ -2456,18 +2456,6 @@ const POP = {
  /* areas: [이름, 추천 일정 도시, 숫자 근거, 설명, 관광지 id]
     fests: [축제 id, 2027년 날짜(공식 발표), 끝나는 날, 덧붙일 말] — 끝나는 날이 지나면 축제 데이터의 평소 시기로 자동으로 바뀜 */
  seasons:[
-  {k:"winter",n:"겨울",m:[12,1,2],c:"--ai",sum:"눈 축제와 설경, 온천",
-   areas:[
-    ["홋카이도","hokkaido","외국인 숙박이 가장 많은 달이 1월, 2월, 12월이에요. 1월은 한 달 평균의 1.8배예요.","2월 초에 삿포로·오타루·아사히카와 축제가 겹쳐요. 이때 간다면 숙소부터 잡으세요.",["otaru","s_jozankei","s_asahiyama","s_moerenuma"]],
-    ["후쿠오카","fukuoka","12월이 5월 다음으로 외국인 숙박이 많아요.","크리스마스 마켓과 온천을 짧은 일정에 묶기 좋아요.",["s_nakasu","dazaifu","s_kinrinko","s_jigoku"]]],
-   fests:[
-    ["f_shirakawa_light","2027년 1월 11·17·24·31일","2027-01-31","미리 예약해야 볼 수 있어요."],
-    ["yaedake","2027년 1월 16~31일","2027-01-31"],
-    ["yamayaki","2027년 1월 23일","2027-01-23"],
-    ["luminarie","2027년 1월 29일~2월 7일","2027-02-07"],
-    ["snowfes","2027년 2월 4~11일","2027-02-11","2026년에는 253만 명이 찾았어요."],
-    ["asahifuyu","2027년 2월 6~11일","2027-02-11"],
-    ["yukiakari","2027년 2월 6~13일","2027-02-13"]]},
   {k:"spring",n:"봄",m:[3,4,5],c:"--shu",sum:"벚꽃과 골든위크 축제",
    areas:[
     ["교토·오사카","osaka","두 곳 모두 4월에 외국인 숙박이 가장 많아요. 교토의 4월은 한 달 평균의 1.4배예요.","벚꽃 철 교토는 이른 아침에 움직이면 덜 붐벼요.",["s_tetsugaku","kiyomizu","arashiyama","s_osakajo_park"]],
@@ -2486,7 +2474,19 @@ const POP = {
     ["교토","osaka","교토시 조사에서 2025년 관광객이 가장 많은 달은 11월이었어요(약 587만 명).","단풍 절정은 보통 11월 중순에서 12월 초예요.",["s_tofukuji","kiyomizu","s_nanzenji","arashiyama"]],
     ["히로시마","hiroshima","10월이 4월 다음으로 외국인 숙박이 많아요.","미야지마 단풍은 11월 중순부터 하순이 좋아요.",["h_misen","h_itsukushima","h_shukkeien"]],
     ["시코쿠","shikoku","10월에 외국인 숙박이 가장 많아요.","나오시마의 미술관은 쉬는 날을 먼저 확인하세요.",["k_ritsurin","k_chichu","k_dogo"]]],
-   fests:[["autumnfest",,,"2026년에는 241만 명이 찾았어요."],["danjiri"],["f_takayama_autumn"],["tsunahiki"],["jidai"],["f_korankei"],["momiji"]]}
+   fests:[["autumnfest",,,"2026년에는 241만 명이 찾았어요."],["danjiri"],["f_takayama_autumn"],["tsunahiki"],["jidai"],["f_korankei"],["momiji"]]},
+  {k:"winter",n:"겨울",m:[12,1,2],c:"--ai",sum:"눈 축제와 설경, 온천",
+   areas:[
+    ["홋카이도","hokkaido","외국인 숙박이 가장 많은 달이 1월, 2월, 12월이에요. 1월은 한 달 평균의 1.8배예요.","2월 초에 삿포로·오타루·아사히카와 축제가 겹쳐요. 이때 간다면 숙소부터 잡으세요.",["otaru","s_jozankei","s_asahiyama","s_moerenuma"]],
+    ["후쿠오카","fukuoka","12월이 5월 다음으로 외국인 숙박이 많아요.","크리스마스 마켓과 온천을 짧은 일정에 묶기 좋아요.",["s_nakasu","dazaifu","s_kinrinko","s_jigoku"]]],
+   fests:[
+    ["f_shirakawa_light","2027년 1월 11·17·24·31일","2027-01-31","미리 예약해야 볼 수 있어요."],
+    ["yaedake","2027년 1월 16~31일","2027-01-31"],
+    ["yamayaki","2027년 1월 23일","2027-01-23"],
+    ["luminarie","2027년 1월 29일~2월 7일","2027-02-07"],
+    ["snowfes","2027년 2월 4~11일","2027-02-11","2026년에는 253만 명이 찾았어요."],
+    ["asahifuyu","2027년 2월 6~11일","2027-02-11"],
+    ["yukiakari","2027년 2월 6~13일","2027-02-13"]]}
  ],
  src:[["일본 관광청 숙박여행통계조사(2025년 확정값)","https://www.mlit.go.jp/kankocho/tokei_hakusyo/shukuhakutokei.html"],["교토시 관광종합조사(2025년)","https://www.city.kyoto.lg.jp/sankan/cmsfiles/contents/0000354/354591/honsatsu.pdf"]]
 };
