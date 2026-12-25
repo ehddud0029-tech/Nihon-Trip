@@ -36,14 +36,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Shippori+Mincho+B1:wght@700&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<link rel="stylesheet" href="/app.css?v=34c088ff">
+<link rel="stylesheet" href="/app.css?v=b77e79aa">
 <script>window.NT_BASE="/";(function(){var B=NT_BASE,p=location.pathname,r=p.toLowerCase().indexOf(B.toLowerCase())===0?p.slice(B.length):p.replace(/^\//,"");
 var cur=(r.match(/^(en|ja|zh|tw|th|es|fr)(\/|$)/)||[])[1]||"ko",q=(location.search.match(/[?&]lang=(ko|en|ja|zh|tw|th|es|fr)\b/)||[])[1],s=null;
 try{s=localStorage.getItem("tabishiori-lang")}catch(e){} if(q){try{localStorage.setItem("tabishiori-lang",q)}catch(e){}}
 var want=q||(cur==="ko"&&/^(en|ja|zh|tw|th|es|fr)$/.test(s||"")&&!/bot|crawl|spider|slurp|yeti|daum|bing/i.test(navigator.userAgent)?s:null);
 if(want&&want!==cur){var bare=cur==="ko"?r:r.replace(/^(en|ja|zh|tw|th|es|fr)\/?/,"");location.replace(B+(want==="ko"?"":want+"/")+bare+location.hash);return;}
 window.NT_LANG=cur;document.documentElement.lang=cur==="zh"?"zh-Hans":cur==="tw"?"zh-Hant":cur;
-if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=34c088ff"><\/script><script src="'+B+'engine.js?v=34c088ff"><\/script>');})();</script>
+if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=b77e79aa"><\/script><script src="'+B+'engine.js?v=b77e79aa"><\/script>');})();</script>
 </head>
 <body>
 <header class="top">
@@ -77,7 +77,12 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=34c088ff"><\/s
   <div id="heroTitle">어느 지역부터 둘러볼까요?</div>
   <div class="cityscroll" id="cityscroll"><button type="button" class="cnav prev" id="cityPrev" aria-label="이전 지역 보기" hidden=""><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></span></button><div class="cities" id="cities" role="group" aria-label="지역 선택"><button class="city" type="button" data-city="all" aria-pressed="true">전체<span class="jp">日本</span></button><button class="city" type="button" data-city="tokyo" aria-pressed="false">도쿄<span class="jp">東京</span></button><button class="city" type="button" data-city="osaka" aria-pressed="false">오사카<span class="jp">大阪</span></button><button class="city" type="button" data-city="fukuoka" aria-pressed="false">후쿠오카<span class="jp">福岡</span></button><button class="city" type="button" data-city="hokkaido" aria-pressed="false">홋카이도<span class="jp">北海道</span></button><button class="city" type="button" data-city="okinawa" aria-pressed="false">오키나와<span class="jp">沖縄</span></button><button class="city" type="button" data-city="nagoya" aria-pressed="false">나고야<span class="jp">名古屋</span></button><button class="city" type="button" data-city="hiroshima" aria-pressed="false">히로시마<span class="jp">広島</span></button><button class="city" type="button" data-city="shikoku" aria-pressed="false">시코쿠<span class="jp">四国</span></button></div><button type="button" class="cnav next" id="cityNext" aria-label="다음 지역 보기" hidden=""><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></span></button></div>
   <div class="areas" id="areas" role="group" aria-label="하위 지역 선택" hidden=""></div>
-  <dl class="brief ball" id="brief">
+  <dl class="brief ball" id="brief"><div class="brec hsrec"><form class="hsbox" data-hsbox=""><p class="hst"><b>숙소 최저가 검색</b><span>트립닷컴 실시간 요금 · 광고</span></p><div class="hsr">
+   <label class="hsf hsc"><span>도시</span><select name="city"><option value="228" selected="">도쿄</option><option value="219">오사카</option><option value="734">교토</option><option value="248">후쿠오카</option><option value="641">삿포로</option><option value="92573">오키나와(나하)</option><option value="360">나고야</option><option value="262">히로시마</option><option value="1698">마쓰야마</option><option value="5999">다카마쓰</option></select></label>
+   <label class="hsf"><span>체크인</span><input type="date" name="in" min="2026-12-25" value="2027-01-08" required=""></label>
+   <label class="hsf"><span>체크아웃</span><input type="date" name="out" min="2026-12-25" value="2027-01-11" required=""></label>
+   <label class="hsf hsg"><span>성인</span><select name="ad"><option>1</option><option selected="">2</option><option>3</option><option>4</option></select></label>
+   <button type="submit">검색 ↗</button></div></form></div><div class="brec hsrec"><div class="mrtt"><p class="hst"><b>일본 인기 투어</b><span>광고</span></p><iframe class="mrtb mrtc" data-src="https://ads-partners.myrealtrip.com/widgets.html?id=927&amp;trackingCode=MRTW-2b8d5cec2d30482bab7d9f9f56ead017&amp;template=carousel&amp;height=200&amp;bordered=true&amp;subId=home" height="200" scrolling="no" referrerpolicy="origin" loading="lazy" title="마이리얼트립 일본 인기 투어"></iframe><p class="adnote"><b>광고</b> 마이리얼트립과 함께하는 마케팅 파트너십을 통해, 여행자가 구매할 때마다 일정 비율의 수수료를 지급받습니다.</p></div></div>
       <nav class="hmsel" aria-label="월 선택"><button type="button" data-hm="1">1월</button><button type="button" data-hm="2">2월</button><button type="button" data-hm="3">3월</button><button type="button" data-hm="4">4월</button><button type="button" data-hm="5">5월</button><button type="button" data-hm="6">6월</button><button type="button" data-hm="7">7월</button><button type="button" data-hm="8">8월</button><button type="button" data-hm="9">9월</button><button type="button" data-hm="10">10월</button><button type="button" data-hm="11">11월</button><button type="button" data-hm="12" aria-pressed="true" class="now">12월</button></nav>
       <div class="bmonth"><dt>12월 평년기온</dt>
         <dd class="tcities"><button type="button" class="tcity" data-city="tokyo"><b>도쿄</b><span class="tavg">12°</span></button><button type="button" class="tcity" data-city="osaka"><b>오사카</b><span class="tavg">12°</span></button><button type="button" class="tcity" data-city="fukuoka"><b>후쿠오카</b><span class="tavg">12°</span></button><button type="button" class="tcity" data-city="hokkaido"><b>홋카이도</b><span class="tavg">2°</span></button><button type="button" class="tcity" data-city="okinawa"><b>오키나와</b><span class="tavg">21°</span></button><button type="button" class="tcity" data-city="nagoya"><b>나고야</b><span class="tavg">12°</span></button><button type="button" class="tcity" data-city="hiroshima"><b>히로시마</b><span class="tavg">12°</span></button><button type="button" class="tcity" data-city="shikoku"><b>시코쿠</b><span class="tavg">12°</span></button></dd>
@@ -138,10 +143,10 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=34c088ff"><\/s
 
 <div class="scrim" id="scrim" hidden=""></div>
 <aside class="drawer" id="drawer" hidden="" aria-modal="true" role="dialog"></aside>
-<script src="/areas.js?v=34c088ff"></script>
-<script src="/autoreserve.js?v=34c088ff"></script>
-<script src="/google_picks.js?v=34c088ff"></script>
-<script src="/geo.js?v=34c088ff"></script>
-<script src="/app.js?v=34c088ff"></script>
+<script src="/areas.js?v=b77e79aa"></script>
+<script src="/autoreserve.js?v=b77e79aa"></script>
+<script src="/google_picks.js?v=b77e79aa"></script>
+<script src="/geo.js?v=b77e79aa"></script>
+<script src="/app.js?v=b77e79aa"></script>
 </body>
 </html>
