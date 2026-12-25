@@ -1093,6 +1093,62 @@ a.area[aria-current="true"]{background:var(--shu);border-color:var(--shu);color:
 /*HSCSS*/.hsbox{margin:14px 0 10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.04)}.hst{margin:0 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.hst b{font-size:15.5px;color:var(--ink)}.hst span{font-size:12.5px;font-weight:400;color:var(--ink-2)}.hsr{display:grid;grid-template-columns:1.2fr 1fr 1fr .6fr auto;gap:8px;align-items:end}.hsf{display:flex;flex-direction:column;gap:3px;min-width:0}.hsf span{font-size:11.5px;font-weight:600;color:var(--ink-2)}.hsf select,.hsf input{width:100%;min-width:0;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14.5px;font-weight:400;color:var(--ink)}.hsbox button{height:42px;padding:0 18px;border:0;border-radius:10px;background:#287dfa;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}.hsbox button:hover{background:#1f6ad8}.mrtt{margin:14px 0 10px;min-width:0}.mrtt .hst{margin-bottom:6px}iframe.mrtc{display:block;border:0;width:100%;max-width:100%;border-radius:12px;background:var(--surface)}.brief .hsrec{padding:12px 16px}.brief .hsrec div{padding:0;background:none}.brief .hsrec .hsbox,.brief .hsrec .mrtt{margin:0}.brief .hsrec .hsbox{border:0;box-shadow:none;padding:0}@media(max-width:700px){.hsbox{padding:12px}.hst{margin-bottom:8px}.hsr{grid-template-columns:1fr 1fr 68px;gap:6px}.hsc{grid-column:1/3;grid-row:1}.hsg{grid-column:3;grid-row:1}.hsr>label:nth-child(2){grid-column:1;grid-row:2}.hsr>label:nth-child(3){grid-column:2;grid-row:2}.hsbox button{grid-column:3;grid-row:2;height:40px;padding:0 6px;font-size:14px}.hsf select,.hsf input{height:40px;padding:0 6px;font-size:13.5px}}/*HSCSS_END*/
 .ihot .ieh::before{content:"🎟️ "}.ihot .ieatc em{font-style:normal;font-size:12px;color:var(--accent,#c0392b)}.ihot .ihotn{font-size:11.5px;color:var(--ink-2)}
 .ihtl .ieh::before{content:"🏨 "}
+/*POPCSS_BEGIN*/
+.brief.ball .popbox div{padding:0}
+.brief.ball .popbox dt::before{content:"📅"}
+.popbox [hidden]{display:none!important}
+.popseas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+.popseas button{display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.popseas b{font-size:17px;color:var(--c)}
+.popseas small{font-size:12.5px;color:var(--ink-2)}
+.popseas button[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.poptabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.poptabs button{font:inherit;font-size:15px;font-weight:600;padding:10px 12px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.poptabs button[aria-pressed="true"]{color:var(--shu);border-bottom-color:var(--shu)}
+.popseas button:focus-visible,.poptabs button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+.popnote{margin:8px 0;font-size:13px;line-height:1.65;color:var(--ink-2)}
+.popnote a{color:inherit}
+.popheat{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:13px;font-variant-numeric:tabular-nums}
+.popheat thead th{font-weight:600;color:var(--ink-2);padding:4px 0;text-align:center}
+.popheat thead th i{font-style:normal}
+.popheat thead th.now{color:var(--shu);font-weight:800}
+.popheat th:first-child{width:104px;text-align:left}
+.popheat tbody th{font-size:14.5px;line-height:1.3;white-space:nowrap}
+.popheat tbody th small{display:block;font-size:12px;font-weight:500;color:var(--ink-2)}
+.popheat td{position:relative;height:42px;text-align:center;border-radius:4px;background:color-mix(in srgb,var(--shu) var(--a),var(--surface));color:var(--ink)}
+.popheat td.hi{color:#fff}
+.popheat td.top{font-weight:800}
+.popareas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.popareas article{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:14px}
+.popareas article>b{font-size:17px}
+.popareas p{margin:0;font-size:14px;line-height:1.6;word-break:keep-all}
+.popareas p+p{color:var(--ink-2)}
+.popchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.popchips a{font-size:13px;line-height:1.4;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--ink);text-decoration:none}
+.popchips a:hover{border-color:var(--c);color:var(--c)}
+.popgo{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:700;color:var(--shu);text-decoration:none}
+.popfests{list-style:none;margin:0;padding:0}
+.popfests li{border-top:1px solid var(--line)}
+.popfests a{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;padding:10px 2px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5}
+.popfests a:hover b{color:var(--c)}
+.pfw{color:var(--ink-2);word-break:keep-all}
+.pfn small{color:var(--ink-2);font-size:13px}
+.pfn em{display:block;font-style:normal;font-size:13.5px;color:var(--ink-2)}
+.popmon{margin:10px 0 0;font-size:13.5px;color:var(--ink-2)}
+.popmon a{display:inline-block;margin-left:6px;padding:4px 8px;color:var(--shu);font-weight:700;text-decoration:none}
+@media (max-width:640px){
+.pconly{display:none}
+.poptabs button{font-size:14px;padding:10px 8px}
+.popseas{gap:6px}.popseas small{font-size:11px}
+.popheat{border-spacing:1px}
+.popheat th:first-child{width:70px}
+.popheat thead th{font-size:11.5px}.popheat thead th i{display:none}
+.popheat tbody th{font-size:13px}.popheat tbody th small{font-size:11px}
+.popheat td{height:36px;border-radius:3px}.popheat td span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.popfests a{grid-template-columns:1fr;gap:1px}
+}
+@media (max-width:360px){.poptabs{gap:0}.poptabs button{font-size:13px;padding:10px 5px}.popheat thead th{font-size:10px}.popheat th:first-child{width:60px}}
+/*POPCSS_END*/
 </style>
 
 <header class="top">
@@ -2364,11 +2420,102 @@ function renderCities(){
         <dd class="sub">도시를 누르면 관련 관광지·축제로 이동해요</dd></div>
       <div class="bnow"><dt>${M}월에만 즐길 수 있는 것</dt>
         <ol class="picks">${only.map(o=>`<li><button type="button" class="pick" data-open="${o.x.id}"><b>${esc(o.x.name)}</b><em class="pm">${cityOf(o.x)}</em><span class="pd">${esc(o.when)}</span><span class="pdx">${esc(o.desc)}</span></button></li>`).join("")}</ol>
-        <dd class="sub">이름을 누르면 자세히 볼 수 있어요</dd></div>${typeof adMonth==="function"?adMonth(M):""}${typeof mrtHome==="function"?mrtHome():""}`;
+        <dd class="sub">이름을 누르면 자세히 볼 수 있어요</dd></div>${popularBox(M)}${typeof adMonth==="function"?adMonth(M):""}${typeof mrtHome==="function"?mrtHome():""}`;
   }
   $("#wxnote").textContent = WX ? "날씨: Open-Meteo 실시간 예보 · 30분마다 갱신" : wxFailed ? "실시간 날씨를 불러오지 못해 평년값을 보여드려요." : "실시간 날씨를 불러오는 중…";
 }
 function fixH1(){ const h=document.getElementById("heroTitle"); if(!h) return; const others=[...document.querySelectorAll("h1")].filter(x=>x!==h).length, want=others?"DIV":"H1"; if(h.tagName===want) return; const n=document.createElement(want); for(const a of h.attributes) n.setAttribute(a.name,a.value); n.textContent=h.textContent; h.replaceWith(n); }
+/*POPULAR_BEGIN*/
+/* 여행 추천(첫 화면) > 계절별로 많이 가는 지역 (한국어만). 계절 버튼과 내용 버튼(지역·축제·붐비는 달)으로 나눠 보여줘요. 붙이는 스크립트: i18n_work/patch_popular.py
+   nights = 일본 관광청 숙박여행통계조사 2025년 확정값 표 2-1 '외국인 연숙박자 수' 1~12월 (단위: 명×박). 시코쿠는 4개 현을 더한 값 */
+const POP = {
+ nights:[
+  ["홋카이도","hokkaido",[1984710,1818540,981650,647740,710590,822310,1191800,1017160,709390,941900,683560,1793280]],
+  ["도쿄","tokyo",[4694550,4257990,5163040,5608530,5483380,5092990,4683310,4692040,4507750,5356980,5001320,5573850]],
+  ["나고야","nagoya",[434070,376630,388290,495050,444670,370160,368930,384760,336900,457850,417160,385160]],
+  ["교토","osaka",[1133490,1020520,1522030,2077260,1786400,1522290,1471920,1488730,1476450,1833930,1592310,1365890]],
+  ["오사카","osaka",[2135890,1878250,2001850,2502230,2319260,2052840,2010480,1956030,1500790,2179470,2054950,1925690]],
+  ["히로시마","hiroshima",[93460,83080,179780,288570,226720,145830,144330,160820,176890,249290,222380,144510]],
+  ["시코쿠","shikoku",[140480,124610,191060,223590,199200,143730,133610,133700,142010,245820,225990,174950]],
+  ["후쿠오카","fukuoka",[686360,627590,733990,753970,817660,688370,587890,671870,621190,757790,688940,785500]],
+  ["오키나와","okinawa",[629020,619050,691110,780640,797130,824410,879010,1017330,894190,989040,571010,519750]]
+ ],
+ /* areas: [이름, 추천 일정 도시, 숫자 근거, 설명, 관광지 id]
+    fests: [축제 id, 2027년 날짜(공식 발표), 끝나는 날, 덧붙일 말] — 끝나는 날이 지나면 축제 데이터의 평소 시기로 자동으로 바뀜 */
+ seasons:[
+  {k:"winter",n:"겨울",m:[12,1,2],c:"--ai",sum:"눈 축제와 설경, 온천",
+   areas:[
+    ["홋카이도","hokkaido","외국인 숙박이 가장 많은 달이 1월, 2월, 12월이에요. 1월은 한 달 평균의 1.8배예요.","2월 초에 삿포로·오타루·아사히카와 축제가 겹쳐요. 이때 간다면 숙소부터 잡으세요.",["otaru","s_jozankei","s_asahiyama","s_moerenuma"]],
+    ["후쿠오카","fukuoka","12월이 5월 다음으로 외국인 숙박이 많아요.","크리스마스 마켓과 온천을 짧은 일정에 묶기 좋아요.",["s_nakasu","dazaifu","s_kinrinko","s_jigoku"]]],
+   fests:[
+    ["f_shirakawa_light","2027년 1월 11·17·24·31일","2027-01-31","미리 예약해야 볼 수 있어요."],
+    ["yaedake","2027년 1월 16~31일","2027-01-31"],
+    ["yamayaki","2027년 1월 23일","2027-01-23"],
+    ["luminarie","2027년 1월 29일~2월 7일","2027-02-07"],
+    ["snowfes","2027년 2월 4~11일","2027-02-11","2026년에는 253만 명이 찾았어요."],
+    ["asahifuyu","2027년 2월 6~11일","2027-02-11"],
+    ["yukiakari","2027년 2월 6~13일","2027-02-13"]]},
+  {k:"spring",n:"봄",m:[3,4,5],c:"--shu",sum:"벚꽃과 골든위크 축제",
+   areas:[
+    ["교토·오사카","osaka","두 곳 모두 4월에 외국인 숙박이 가장 많아요. 교토의 4월은 한 달 평균의 1.4배예요.","벚꽃 철 교토는 이른 아침에 움직이면 덜 붐벼요.",["s_tetsugaku","kiyomizu","arashiyama","s_osakajo_park"]],
+    ["도쿄","tokyo","4월에 외국인 숙박이 가장 많아요.","우에노와 메구로강이 대표 벚꽃 자리예요.",["s_uenopark","gyoen","meguro","sensoji"]],
+    ["히로시마","hiroshima","4월은 한 달 평균의 1.6배예요. 봄과 가을에 몰리는 지역이에요.","미야지마와 오노미치를 함께 돌기 좋아요.",["h_itsukushima","h_peacepark","h_senkoji"]]],
+   fests:[["fkjosakura"],["hanami"],["miyakoodori"],["f_takayama_spring"],["dontaku",,,"해마다 200만 명 안팎이 모이는 축제예요."],["aoi"],["sanja"]]},
+  {k:"summer",n:"여름",m:[6,7,8],c:"--matsu",sum:"바다, 라벤더, 불꽃놀이",
+   areas:[
+    ["오키나와","okinawa","8월에 외국인 숙박이 가장 많아요. 한 달 평균의 1.3배예요.","태풍이 잦은 때라 바꿀 수 있는 항공권과 숙소가 좋아요.",["churaumi","kouri","s_kabira","s_maehama"]],
+    ["홋카이도","hokkaido","일본인까지 더한 전체 숙박은 8월과 7월이 1년 중 가장 많아요.","라벤더는 7월 중순이 절정이에요.",["s_tomita","s_aoiike","s_shikisai"]]],
+   fests:[
+    ["yosakoi","2027년 6월 9~13일","2027-06-13"],
+    ["yamakasa"],["gion-m",,,"2026년 전야제(7월 16일)에 38만 명이 모였어요."],["tenjin-m"],["sumida"],["okuribi"],["eisa"]]},
+  {k:"autumn",n:"가을",m:[9,10,11],c:"--yamabuki",sum:"단풍과 가마 축제",
+   areas:[
+    ["교토","osaka","교토시 조사에서 2025년 관광객이 가장 많은 달은 11월이었어요(약 587만 명).","단풍 절정은 보통 11월 중순에서 12월 초예요.",["s_tofukuji","kiyomizu","s_nanzenji","arashiyama"]],
+    ["히로시마","hiroshima","10월이 4월 다음으로 외국인 숙박이 많아요.","미야지마 단풍은 11월 중순부터 하순이 좋아요.",["h_misen","h_itsukushima","h_shukkeien"]],
+    ["시코쿠","shikoku","10월에 외국인 숙박이 가장 많아요.","나오시마의 미술관은 쉬는 날을 먼저 확인하세요.",["k_ritsurin","k_chichu","k_dogo"]]],
+   fests:[["autumnfest",,,"2026년에는 241만 명이 찾았어요."],["danjiri"],["f_takayama_autumn"],["tsunahiki"],["jidai"],["f_korankei"],["momiji"]]}
+ ],
+ src:[["일본 관광청 숙박여행통계조사(2025년 확정값)","https://www.mlit.go.jp/kankocho/tokei_hakusyo/shukuhakutokei.html"],["교토시 관광종합조사(2025년)","https://www.city.kyoto.lg.jp/sankan/cmsfiles/contents/0000354/354591/honsatsu.pdf"]]
+};
+/* 고른 버튼: s=계절(null이면 위에서 고른 달의 계절), t=내용 */
+const popUI = {s:null,t:"area"};
+const POPT = [["area","인기 지역·관광지"],["fest","축제"],["heat","붐비는 달"]];
+const popMonths = s => `${s.m[0]}~${s.m[2]}월`;
+const popFest = r => { const x=byId(r[0]), on=r[1]&&new Date()<=new Date(r[2]+"T23:59:59+09:00"); return x&&{x,when:on?r[1]:x.when,note:r[3]||""}; };
+const popWhere = x => { const q=placeOf(x), p=q.includes("(")?CITIES[x.city].ko:q, a=x.area||""; return !a||p.includes(a) ? p : a.includes(p) ? a : `${p} · ${a}`; };
+const popOn = () => ((window.I18N&&window.I18N.lang)||"ko")==="ko";
+/* 내용은 모두 그려 두고(검색엔진도 읽음) 고른 칸만 보여줘요 */
+function popShow(box){
+  box.querySelectorAll("[data-pops]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pops===popUI.s)));
+  box.querySelectorAll("[data-popt]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.popt===popUI.t)));
+  box.querySelectorAll("[data-poppane]").forEach(d=>{ const [t,s]=d.dataset.poppane.split(":"); d.hidden = t!==popUI.t || (s&&s!==popUI.s); });
+}
+function popularBox(M){
+  if(!popOn()||st.view!=="home") return "";   // 다른 화면의 숨은 첫 화면 칸에는 넣지 않아요 (중복 글 방지)
+  const cur=popUI.s||POP.seasons.find(s=>s.m.includes(M)).k, hid=(t,k)=>t===popUI.t&&(!k||k===cur)?"":" hidden";
+  const heat=`<div data-poppane="heat"${hid("heat")}><p class="popnote">색이 진할수록 그 지역에 외국인이 많이 묵은 달이에요. 지역 이름 아래는 가장 많은 세 달이에요.<span class="pconly"> 칸 안의 숫자는 그 지역의 한 달 평균을 100으로 놓은 값이에요.</span></p>
+   <table class="popheat"><thead><tr><th scope="col">지역</th>${Array.from({length:12},(_,i)=>`<th scope="col"${i+1===M?' class="now"':""}>${i+1}<i>월</i></th>`).join("")}</tr></thead><tbody>${POP.nights.map(([n,c,v])=>{
+     const avg=v.reduce((a,b)=>a+b,0)/12, top=v.map((x,i)=>[x,i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+     return `<tr><th scope="row">${n}<small>${[...top].sort((a,b)=>a-b).map(i=>i+1).join("·")}월</small></th>${v.map((x,i)=>{ const p=Math.round(x/avg*100), a=Math.max(4,Math.min(82,Math.round((p-55)*.75))); return `<td class="${a>=64?"hi":""}${top.includes(i)?" top":""}" style="--a:${a}%"><span>${p}</span></td>`; }).join("")}</tr>`; }).join("")}</tbody></table>
+   <p class="popnote">지역끼리의 크기가 아니라 한 지역 안에서 언제 몰리는지를 보여줘요. 한국인만이 아니라 외국인 전체 기준이에요. 나고야는 아이치현, 시코쿠는 4개 현을 더한 값이에요.<br>자료: ${POP.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join(", ")}</p></div>`;
+  const panes=POP.seasons.map(s=>`<div data-poppane="area:${s.k}" style="--c:var(${s.c})"${hid("area",s.k)}><div class="popareas">${s.areas.map(([n,c,why,tip,ids])=>`<article><b>${esc(n)}</b><p>${esc(why)}</p><p>${esc(tip)}</p><div class="popchips">${ids.map(byId).filter(Boolean).map(x=>`<a href="${placeHref(x.id)}" data-open="${x.id}">${esc(x.name)}</a>`).join("")}</div><a class="popgo" href="${itinHref(c)}" data-itin="${c}">${c==="osaka"?"오사카·교토":esc(CITIES[c].ko)} 추천 일정 →</a></article>`).join("")}</div></div>
+    <div data-poppane="fest:${s.k}" style="--c:var(${s.c})"${hid("fest",s.k)}><ul class="popfests">${s.fests.map(popFest).filter(Boolean).map(f=>`<li><a href="${placeHref(f.x.id)}" data-open="${f.x.id}"><span class="pfw">${esc(f.when)}</span><span class="pfn"><b>${esc(f.x.name)}</b> <small>${esc(popWhere(f.x))}</small>${f.note?`<em>${esc(f.note)}</em>`:""}</span></a></li>`).join("")}</ul>
+     <p class="popmon">월별 축제 전체 보기 ${s.m.map(m=>`<a href="${ROUTED?`${window.NT_BASE+LPRE}festivals/${m}/`:"#"}">${m}월</a>`).join("")}</p>
+     <p class="popnote">연도가 적힌 날짜는 2026년 12월에 공식 발표로 확인했어요. 연도가 없으면 해마다 열리는 시기라, 가기 전에 공식 사이트에서 확인하세요. 방문객 수는 주최 측과 현지 언론 발표예요.</p></div>`).join("");
+  return `<div class="brec popbox"><dt>계절별로 많이 가는 지역</dt>
+   <div class="popseas" role="group" aria-label="계절 선택">${POP.seasons.map(s=>`<button type="button" data-pops="${s.k}" aria-pressed="${s.k===cur}" style="--c:var(${s.c})"><b>${s.n}</b><small>${popMonths(s)}</small></button>`).join("")}</div>
+   <div class="poptabs" role="group" aria-label="내용 선택">${POPT.map(([k,n])=>`<button type="button" data-popt="${k}" aria-pressed="${k===popUI.t}">${n}</button>`).join("")}</div>
+   ${panes}${heat}</div>`;
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-hm]")){ popUI.s=null; return; }   // 달을 바꾸면 그 달의 계절로
+  const b=e.target.closest("[data-pops],[data-popt]"); if(!b) return;
+  const box=b.closest(".popbox");
+  if(b.dataset.pops){ popUI.s=b.dataset.pops; if(popUI.t==="heat") popUI.t="area"; }
+  else { popUI.t=b.dataset.popt; if(!popUI.s) popUI.s=box.querySelector('[data-pops][aria-pressed="true"]')?.dataset.pops; }
+  popShow(box);
+});
+/*POPULAR_END*/
 function setNav(){
   setTimeout(fixH1,0);
   document.querySelectorAll("[data-view]").forEach(a=>{
