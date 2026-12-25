@@ -8,7 +8,7 @@ import json
 W = '/home/claude'
 FILES = [f'{W}/tabishiori.html', f'{W}/i18n_work/backup/tabishiori.pre.html']
 VIEW = f'{W}/sitegen/itin_view.js'
-AFF = 'Allianceid=11318805&SID=335739587&trip_sub1=gonihontrip&trip_sub3=P21198942'
+AFF = 'Allianceid=11318805&SID=338752058&trip_sub1=gonihontrip'
 
 # 키 → (Trip.com 검색어, 한국어 이름, 한국어 설명, 영어 이름, 영어 설명)
 T = {

@@ -3569,7 +3569,7 @@ const AD_MONTH = {"1": [["biei", "shirakawago", "usj"], "hokkaido"], "2": [["ota
 const AD_ITIN = {"hakone": ["hakone", "fuji"], "tokyo-fuji": ["fuji", "hakone", "disney"], "fuji-day": ["fuji", "hakone"], "kyoto": ["kimono", "kyotonara"], "nara": ["kyotonara", "amazing"], "kobe": ["amazing", "usj"], "takamatsu": ["naoshima"], "matsuyama": ["matsuyama"], "takayama": ["shirakawago", "nagoya"], "furano": ["biei"], "hakodate": [], "ishigaki": ["snorkel"], "miyako": ["snorkel"], "itoshima": [], "kansai": ["usj", "kyotonara", "amazing"], "kyushu": ["yufuin"], "setouchi": ["miyajima", "naoshima"], "sapporo": ["biei", "otaru"], "tokyo": ["disney", "teamlab", "shibuyasky"], "osaka": ["usj", "amazing", "kyotonara"], "fukuoka": ["yufuin"], "hokkaido": ["biei", "otaru"], "okinawa": ["churaumi", "snorkel"], "nagoya": ["nagoya", "shirakawago"], "hiroshima": ["miyajima"], "shikoku": ["naoshima", "matsuyama"]};
 const adLang = () => (window.I18N&&window.I18N.lang)||"ko";
 const adOn = () => ["ko","en"].includes(adLang());
-const adUrl = kw => (adLang()==="en" ? "https://www.trip.com/things-to-do/list?locale=en-US&curr=USD&keyword=" : "https://kr.trip.com/things-to-do/list?keyword=") + encodeURIComponent(kw) + "&Allianceid=11318805&SID=335739587&trip_sub1=gonihontrip&trip_sub3=P21198942";
+const adUrl = kw => (adLang()==="en" ? "https://www.trip.com/things-to-do/list?locale=en-US&curr=USD&keyword=" : "https://kr.trip.com/things-to-do/list?keyword=") + encodeURIComponent(kw) + "&Allianceid=11318805&SID=338752058&trip_sub1=gonihontrip";
 const adCard = k => { const t=AD_T[k]; return t?`<a class="adrec" href="${adUrl(t[0])}" target="_blank" rel="sponsored noopener"><span class="adk">투어·입장권</span><b>${esc(t[1])}</b><span class="add">${esc(t[2])}</span><span class="adgo">Trip.com에서 최저가 보기 →</span></a>`:""; };
 const adHotel = (c,nm) => { let l=(typeof TRIP_LINKS!=="undefined"&&TRIP_LINKS[c])||[]; if(nm) l=l.filter(x=>x[0]===nm); return l.slice(0,1).map(([n,u])=>`<a class="adrec h" href="${u}" target="_blank" rel="sponsored noopener"><span class="adk">숙소 · Trip.com</span><b>${esc(n)} 숙소</b><span class="add">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="adgo">Trip.com 할인가로 숙소 예약하기 ↗</span></a>`).join(""); };
 const adNote = `<p class="adnote"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있고, 가격은 같아요.</p>`;
@@ -4028,25 +4028,27 @@ const stayTabList = () => [["", "묵기 좋은 동네"], ...(stayShowHotels()?[[
 /*TRIPAD_BEGIN*/
 /* Trip.com 호텔 제휴 링크 (2026-11-15, 사용자 제공). 도시 키 → [이름, 주소] */
 const TRIP_LINKS = {
- tokyo:[["도쿄","https://www.trip.com/t/30BKzQBdAX2"]],
- osaka:[["오사카","https://www.trip.com/t/VfjGSLDdAX2"],["교토","https://www.trip.com/t/jVdM5pDdAX2"]],
- nagoya:[["나고야","https://www.trip.com/t/SLSPyREdAX2"]],
- hokkaido:[["삿포로","https://www.trip.com/t/nk7WKaFdAX2"]],
- fukuoka:[["후쿠오카","https://www.trip.com/t/frLQ2FGdAX2"]]
+ tokyo:[["도쿄","https://kr.trip.com/hotels/list?city=228&Allianceid=11318805&SID=338752058&trip_sub1=gonihon_city"]],
+ osaka:[["오사카","https://kr.trip.com/hotels/list?city=219&Allianceid=11318805&SID=338752058&trip_sub1=gonihon_city"],["교토","https://kr.trip.com/hotels/list?city=734&Allianceid=11318805&SID=338752058&trip_sub1=gonihon_city"]],
+ nagoya:[["나고야","https://kr.trip.com/hotels/list?city=360&Allianceid=11318805&SID=338752058&trip_sub1=gonihon_city"]],
+ hokkaido:[["삿포로","https://kr.trip.com/hotels/list?city=641&Allianceid=11318805&SID=338752058&trip_sub1=gonihon_city"]],
+ fukuoka:[["후쿠오카","https://kr.trip.com/hotels/list?city=248&Allianceid=11318805&SID=338752058&trip_sub1=gonihon_city"]]
 };
+/* 영어 페이지는 www.trip.com 영어·USD로 */
+const tripU = u => ((window.I18N&&window.I18N.lang)||"ko")==="en" ? u.replace("https://kr.trip.com/","https://www.trip.com/")+"&locale=en-US&curr=USD" : u;
 /* 동네 페이지: 동네 키 → 보여 줄 링크 이름 (없으면 도시 첫 링크, null이면 안 보임) */
 const TRIP_NB = {kyotoeki:"교토",kawaramachi:"교토",namba:"오사카",umeda:"오사카",tennoji:"오사카",hakodate:null,takayama:null};
 function tripBox(list){
   if(!list || !list.length || !stayShowHotels()) return "";
   return `<aside class="tripad"><div class="tpt"><span class="tptag">광고</span><b>Trip.com</b></div>
    <p class="tpd">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</p>
-   <div class="tpbs">${list.map(([n,u])=>`<a class="btn tpbtn" href="${u}" target="_blank" rel="sponsored noopener">Trip.com에서 ${esc(n)} 호텔 보기 ↗</a>`).join("")}</div></aside>`;
+   <div class="tpbs">${list.map(([n,u])=>`<a class="btn tpbtn" href="${tripU(u)}" target="_blank" rel="sponsored noopener">Trip.com에서 ${esc(n)} 호텔 보기 ↗</a>`).join("")}</div></aside>`;
 }
 const tripCity = c => TRIP_LINKS[c] || [];
 const tripNb = (c,k) => { if(k in TRIP_NB){ const n=TRIP_NB[k]; return n ? tripCity(c).filter(x=>x[0]===n) : []; } return tripCity(c).slice(0,1); };
 const tripAll = () => STAY_CITIES.flatMap(k=>tripCity(k));
 /* Trip.com 할인 예약 링크 (2026-11-15, 사용자 제공, 한국어 원화 페이지라 한국어에서만): 숙소 '예약 방법' 맨 위 */
-const TRIP_DEAL = "https://kr.trip.com/sale/w/27435/holidaydeals2025.html?locale=ko-kr&curr=krw&transparentBar=1&Allianceid=11318805&SID=335739587&trip_sub1=&trip_sub3=P21198942";
+const TRIP_DEAL = "https://kr.trip.com/sale/w/27435/holidaydeals2025.html?locale=ko-kr&curr=krw&transparentBar=1&Allianceid=11318805&SID=338752058&trip_sub1=gonihontrip";
 /* 호텔 최대 80% 캠페인 종료일(Trip.com 파트너 캠페인 프로모션, 2026-12-19 확인): 지나면 자동으로 숨김 */
 const TRIP_DEAL_END = Date.parse("2026-12-31T23:59:59+09:00");
 const tripDealOn = () => Date.now() <= TRIP_DEAL_END;
@@ -4489,7 +4491,7 @@ const dealNone = `<p class="dlnone">이 지역 상품은 아직 없어요. 다�
 function dealStay(){
   const lang = (window.I18N&&window.I18N.lang)||"ko";
   const big = lang==="ko" && typeof TRIP_DEAL!=="undefined" && (typeof tripDealOn!=="function" || tripDealOn()) ? dealA(TRIP_DEAL, `<span class="dlk">Trip.com 호텔 특가</span><b>기간 한정 호텔 특가 – 최대 80% 할인</b><span class="dld">Trip.com이 모아 둔 호텔 할인 상품이에요. 할인 폭과 수량은 상품마다 달라요.</span><span class="dlgo">할인 특가 보러 가기 →</span>`, "dlc dlbig") : "";
-  const city = dealTripCities().filter(x=>dealCy(x[0])).map(([c,n,u])=>dealA(u, `${dealK("숙소 · Trip.com", c)}<b>${esc(n)} 숙소</b><span class="dld">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="dlgo">할인가로 숙소 예약하기 ↗</span>`)).join("");
+  const city = dealTripCities().filter(x=>dealCy(x[0])).map(([c,n,u])=>dealA(typeof tripU==="function"?tripU(u):u, `${dealK("숙소 · Trip.com", c)}<b>${esc(n)} 숙소</b><span class="dld">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="dlgo">할인가로 숙소 예약하기 ↗</span>`)).join("");
   const mrt = dealHotels().filter(h=>dealCy(h.city)).map(h=>dealA(h.url, `${dealK("추천 숙소 · 마이리얼트립", h.city)}<b>${esc(h.ko)}</b><span class="dld">${esc(h.st||h.area||"")}</span><span class="dlgo">마이리얼트립에서 가격 보기 →</span>`)).join("");
   return `${typeof hsBox==="function"?hsBox(st.dcity||""):""}${big?`<div class="dlgrid one">${big}</div>`:""}
    ${city?`<h4 class="dlh">도시별 호텔 할인</h4><div class="dlgrid">${city}</div>`:""}
