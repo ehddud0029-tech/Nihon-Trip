@@ -720,7 +720,7 @@ ol.arlist .nm a{color:inherit;text-decoration:none}ol.arlist .nm a:hover{color:v
 .gifts{scroll-margin-top:150px}@media (max-width:599px){.gifts{scroll-margin-top:76px}}
 /*DDCSS_END*/
 /*IECSS_BEGIN*/
-.ieat{margin:10px 0 2px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;gap:6px}
+.ieat{margin:10px 0 2px;padding:10px 12px;background:var(--surface);border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;gap:6px}
 .ieat .ieh{font-size:13px;font-weight:700;color:var(--shu)}.ieat .ieh::before{content:"🍽️ "}
 .ieat .ieatc{display:grid;grid-template-columns:minmax(0,max-content) auto minmax(0,1fr) 10px;gap:8px;align-items:center;color:var(--ink);text-decoration:none;font-size:14px}
 .ieat .ieatc b{font-weight:600}.ieat .ieatc span{color:var(--ink-2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ieat .ieatc i{font-style:normal;color:var(--ink-2)}
