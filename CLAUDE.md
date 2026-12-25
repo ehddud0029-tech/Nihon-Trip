@@ -128,6 +128,8 @@
 - 날씨 값은 비교용 예시로 채워요(실제 예보 아님). 화면이 바뀌는 수정을 하면 배포 전에 `python3 sitegen/compare.py <이름> <언어:주소> ... [--mobile] [--ref main]`로 비교 이미지를 만들어 사용자에게 보내요 (왼쪽 수정 전 = 배포된 main, 오른쪽 수정 후 = 작업 공간 원본). 결과는 `sitegen/compare_out/<이름>_<번호>.png`.
 - 바뀐 페이지의 대표 주소 1~3개를 고르고, 모바일 화면이 바뀌면 `--mobile`도 같이 만들어요.
 
+- 검색 제목·설명 보강(2026-12-25): `i18n_work/patch_seotitle.py`(html·pre, patch_info·patch_staynb·region_inject 다음에) — 추천 일정·여행 준비의 숨은 h1 = 검색 제목(숙소·날씨·공항·술 포함 6개 화면은 날씨 로딩 뒤에도 유지, renderCities), 홈 한국어 제목·설명(설명은 gen.py HOME_DESC['ko']와 같게), 에티켓 한국어 설명, 일본어 월별 축제 설명(행사 수 {k}). 월별 축제 h1은 화면에 보여서 그대로 둠.
+
 ## 배포
 ```
 python3 /home/claude/deploy.py "변경 내용" --trailer "Co-Authored-By: ..."

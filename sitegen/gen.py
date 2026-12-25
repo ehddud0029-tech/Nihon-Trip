@@ -19,7 +19,7 @@ LANGS = ['ko', 'en', 'ja', 'zh', 'tw', 'th', 'es', 'fr']
 HREFLANG = {'zh': 'zh-Hans', 'tw': 'zh-Hant'}   # 주소는 /zh/·/tw/, 언어 코드는 표준 표기
 OG_LOCALE = {'ko': 'ko_KR', 'en': 'en_US', 'ja': 'ja_JP', 'es': 'es_ES', 'fr': 'fr_FR', 'zh': 'zh_CN', 'tw': 'zh_TW', 'th': 'th_TH'}
 HOME_DESC = {
-    'ko': '도쿄·오사카·나고야·히로시마·시코쿠·후쿠오카·홋카이도·오키나와와 근교 도시의 관광지, 축제, 맛집, 교통, 쇼핑 정보와 실시간 날씨',
+    'ko': '도쿄·오사카·나고야·히로시마·시코쿠·후쿠오카·홋카이도·오키나와와 근교 도시의 관광지, 축제, 맛집, 교통, 쇼핑 정보를 지역별로 모았어요. 실시간 날씨도 함께 볼 수 있어요.',
     'en': 'Sights, festivals, restaurants, transport and shopping in Tokyo, Osaka, Nagoya, Hiroshima, Shikoku, Fukuoka, Hokkaido, Okinawa and nearby cities, with live weather.',
     'ja': '東京・大阪・名古屋・広島・四国・福岡・北海道・沖縄と近郊都市の観光地、祭り、グルメ、交通、ショッピング情報とリアルタイムの天気。',
     'es': 'Lugares, festivales, restaurantes, transporte y compras en Tokio, Osaka, Nagoya, Hiroshima, Shikoku, Fukuoka, Hokkaido, Okinawa y ciudades cercanas, con el tiempo en directo.',
