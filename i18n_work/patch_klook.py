@@ -37,7 +37,7 @@ const KLOOK_TOUR = ["safari","kitakyu","hozu","yanagawa"];
 /* 그날 일정의 장소 → 상품 (걸어가거나 바로 옆에 있는 것만) */
 const KLOOK_SPOT = {arashiyama:["torokko","hozu"], dotonbori:["naniwa"], s_kyototower:["biovortex"], s_nakasu:["nakasu"], s_goryokaku:["goryokaku"]};
 const KLOOK_CY = {kyoto:"osaka"}, KLOOK_NM = {kyoto:"교토"};   // 교토는 할인 예약에서 오사카 지역에 묶여 있음
-const KLOOK_NOTE = "클룩 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있어요.";
+const KLOOK_NOTE = "클룩 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받아요.";
 const klookOn = () => !!KLOOK_AID && ((window.I18N&&window.I18N.lang)||"ko")==="ko";
 const klookU = p => "https://www.klook.com/ko/activity/"+p+"/?aid="+KLOOK_AID;
 function klookDeals(ids, h){

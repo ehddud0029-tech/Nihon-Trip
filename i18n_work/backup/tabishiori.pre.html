@@ -2875,7 +2875,7 @@ function gBlock(b){
   if(b.type==="ratio") return `<div class="gblk">${h}<div class="gratio">${b.bars.map(([l,v])=>`<div class="grow"><span class="gl">${esc(l)}</span><div class="gbar"><span class="gcard" style="width:${v}%"><b>${esc(b.cardL)}</b> <i>${v}%</i></span><span class="gcash" style="width:${100-v}%"><b>${esc(b.cashL)}</b> <i>${100-v}%</i></span></div></div>`).join("")}</div><ul class="gul">${b.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;
   if(b.type==="cards") return `<div class="gblk">${h}<div class="gcards">${b.cards.map(c=>`<article class="gc"><b>${esc(c.name)}</b><div class="gtags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><p>${esc(c.desc)}</p></article>`).join("")}</div>${b.foot?`<p class="gfoot">${esc(b.foot)}</p>`:""}</div>`;
   if(b.type==="table") return `<div class="gblk">${h}<div class="gtbl"><table><thead><tr>${b.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td><span class="tl">${esc(b.cols[i])}</span><span>${esc(c)}</span></td>`:`<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
-  if(b.type==="compare"){ const adL=(window.I18N&&window.I18N.lang)||"ko", ad=adL==="ko"||adL==="en", anyL=ad&&b.opts.some(o=>o.link); return `<div class="gblk">${h}<div class="gopts">${b.opts.map(o=>`<article class="go go-${o.key}"><h5>${esc(o.name)}</h5><dl><dt>${esc(b.pros)}</dt><dd>${esc(o.pros)}</dd><dt>${esc(b.cons)}</dt><dd>${esc(o.cons)}</dd><dt>${esc(b.for)}</dt><dd>${esc(o.for)}</dd></dl>${ad&&o.link?`<a class="gbuy" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${esc(b.buy)} ↗</a>`:""}</article>`).join("")}</div>${anyL?`<p class="sisrc">이 링크로 구매하면 Go Nihon Trip이 제휴 수수료를 받을 수 있어요. 가격은 같아요.</p>`:""}</div>`; }
+  if(b.type==="compare"){ const adL=(window.I18N&&window.I18N.lang)||"ko", ad=adL==="ko"||adL==="en", anyL=ad&&b.opts.some(o=>o.link); return `<div class="gblk">${h}<div class="gopts">${b.opts.map(o=>`<article class="go go-${o.key}"><h5>${esc(o.name)}</h5><dl><dt>${esc(b.pros)}</dt><dd>${esc(o.pros)}</dd><dt>${esc(b.cons)}</dt><dd>${esc(o.cons)}</dd><dt>${esc(b.for)}</dt><dd>${esc(o.for)}</dd></dl>${ad&&o.link?`<a class="gbuy" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${esc(b.buy)} ↗</a>`:""}</article>`).join("")}</div>${anyL?`<p class="sisrc">이 링크로 구매하면 Go Nihon Trip이 제휴 수수료를 받아요. 가격은 같아요.</p>`:""}</div>`; }
   return `<div class="gblk${b.type==="warn"?" warn":""}">${h}<ul class="gul">${b.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${b.foot?`<p class="gfoot">${esc(b.foot)}</p>`:""}</div>`;
 }
 V.guide = function(){
@@ -3740,7 +3740,7 @@ const adOn = () => ["ko","en"].includes(adLang());
 const adUrl = kw => (adLang()==="en" ? "https://www.trip.com/things-to-do/list?locale=en-US&curr=USD&keyword=" : "https://kr.trip.com/things-to-do/list?keyword=") + encodeURIComponent(kw) + "&Allianceid=11318805&SID=338752058&trip_sub1=gonihontrip";
 const adCard = k => { const t=AD_T[k]; return t?`<a class="adrec" href="${adUrl(t[0])}" target="_blank" rel="sponsored noopener"><span class="adk">투어·입장권</span><b>${esc(t[1])}</b><span class="add">${esc(t[2])}</span><span class="adgo">Trip.com에서 최저가 보기 →</span></a>`:""; };
 const adHotel = (c,nm) => { let l=(typeof TRIP_LINKS!=="undefined"&&TRIP_LINKS[c])||[]; if(nm) l=l.filter(x=>x[0]===nm); return l.slice(0,1).map(([n,u])=>`<a class="adrec h" href="${u}" target="_blank" rel="sponsored noopener"><span class="adk">숙소 · Trip.com</span><b>${esc(n)} 숙소</b><span class="add">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="adgo">Trip.com 할인가로 숙소 예약하기 ↗</span></a>`).join(""); };
-const adNote = `<p class="adnote"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있고, 가격은 같아요.</p>`;
+const adNote = `<p class="adnote"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받고, 가격은 같아요.</p>`;
 function adMonth(M){ if(!adOn()) return ""; const m=AD_MONTH[M]; if(!m) return "";
   return `<div class="brec"><dt>${M}월 추천 투어·숙소</dt><dd><div class="adrecs">${m[0].map(adCard).join("")}${adHotel(m[1])}</div>${adNote}</dd></div>`; }
 function itinAds(c){ if(!adOn()) return ""; const k=Object.keys(AD_ITIN).find(p=>c.key===p||c.key.startsWith(p+"-"))||c.city, ts=AD_ITIN[k]||[];
@@ -3785,7 +3785,7 @@ function itinHotels(c){
   if(!((window.I18N&&window.I18N.lang)||"ko").startsWith("ko")) return "";
   const k = /^kyoto/.test(c.key) ? "kyoto" : /^(sapporo)/.test(c.key) ? "hokkaido" : /^okinawa/.test(c.key) ? "okinawa" : /^nagoya/.test(c.key) ? "nagoya" : /^(osaka|kansai)/.test(c.key) ? "osaka" : /^(tokyo)/.test(c.key) ? "tokyo" : /^(fukuoka|kyushu)/.test(c.key) ? "fukuoka" : "";
   const hs = (TRIP_HOT[k]||[]); if(!hs.length || !c.n) return "";
-  return `<div class="ieat ihot ihtl"><span class="ieh">이 일정에 묵기 좋은 ${TRIP_HOT_NM[k]} 인기 호텔 · 광고</span>${hs.map(h=>`<a class="ieatc" href="${tripHotU(h[1])}" target="_blank" rel="sponsored noopener"><b>${esc(h[0])}</b><em>${esc(h[2])}</em><span>트립닷컴</span><i>›</i></a>`).join("")}<small class="ihotn">트립닷컴 '가장 인기 있는 호텔' 기준 · 제휴 링크로 예약하면 수수료를 받을 수 있어요.</small></div>`;
+  return `<div class="ieat ihot ihtl"><span class="ieh">이 일정에 묵기 좋은 ${TRIP_HOT_NM[k]} 인기 호텔 · 광고</span>${hs.map(h=>`<a class="ieatc" href="${tripHotU(h[1])}" target="_blank" rel="sponsored noopener"><b>${esc(h[0])}</b><em>${esc(h[2])}</em><span>트립닷컴</span><i>›</i></a>`).join("")}<small class="ihotn">트립닷컴 '가장 인기 있는 호텔' 기준 · 제휴 링크로 예약하면 수수료를 받아요.</small></div>`;
 }
 /*TRIPHOT_END*/
 /*KLOOK_BEGIN*/
@@ -3817,7 +3817,7 @@ const KLOOK_TOUR = ["safari","kitakyu","hozu","yanagawa"];
 /* 그날 일정의 장소 → 상품 (걸어가거나 바로 옆에 있는 것만) */
 const KLOOK_SPOT = {arashiyama:["torokko","hozu"], dotonbori:["naniwa"], s_kyototower:["biovortex"], s_nakasu:["nakasu"], s_goryokaku:["goryokaku"]};
 const KLOOK_CY = {kyoto:"osaka"}, KLOOK_NM = {kyoto:"교토"};   // 교토는 할인 예약에서 오사카 지역에 묶여 있음
-const KLOOK_NOTE = "클룩 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있어요.";
+const KLOOK_NOTE = "클룩 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받아요.";
 const klookOn = () => !!KLOOK_AID && ((window.I18N&&window.I18N.lang)||"ko")==="ko";
 const klookU = p => "https://www.klook.com/ko/activity/"+p+"/?aid="+KLOOK_AID;
 function klookDeals(ids, h){
@@ -4365,7 +4365,7 @@ function hotelCard(h){
    <p class="hst">${esc(h.st)}</p><ul class="gul">${h.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
    <a class="btn hbtn" href="${h.url}" target="_blank" rel="sponsored noopener">마이리얼트립에서 예약하기 ↗</a></article>`;
 }
-const STAY_AD = `<p class="sisrc">이 링크로 예약하면 Go Nihon Trip이 제휴 수수료를 받을 수 있어요. 숙박 요금은 같아요.</p>`;
+const STAY_AD = `<p class="sisrc">이 링크로 예약하면 Go Nihon Trip이 제휴 수수료를 받아요. 숙박 요금은 같아요.</p>`;
 function stayChips(cur,t){ return `<div class="wxmon">${STAY_CITIES.map(k=>stayA(k,esc(CITIES[k].ko),k===cur?"on":"",t)).join("")}</div>`; }
 const STAY_SITES = ["아고다: 아시아 숙소가 많고 한국어로 예약할 수 있어요.","부킹닷컴: 무료 취소 요금이 많아 일정이 바뀔 수 있을 때 좋아요.",
  "라쿠텐 트래블·자란: 일본 예약 사이트라 료칸·온천 숙소가 많고 할인 쿠폰이 자주 나와요.","에어비앤비: 가족·친구끼리 집을 통째로 빌리기 좋아요. 청소비·수수료가 따로 붙으니 총액으로 비교하고, 숙소 설명에 일본 민박 신고 번호가 있는지 확인하세요.",
@@ -4835,7 +4835,7 @@ V.deals = function(){
   const body = t ? S[t]() : ["stay","attractions","tours",...(dealKo()?["pkg"]:[]),"esim"].map(k=>S[k]()).join("");
   return `<div class="wx deals">
    <div class="ghead"><h2>할인·예약 모음 – 숙소·입장권·투어·${dealKo()?"패키지·":""}eSIM</h2><p>일본 여행에서 미리 예약하면 좋은 숙소, 테마파크·전망대 입장권, 근교 투어, ${dealKo()?"패키지 여행, ":""}eSIM을 한곳에 모았어요. 가격과 할인은 예약 날짜와 상품마다 달라서 링크한 페이지에서 꼭 확인하세요.</p></div>
-   <p class="adnote dltop"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있고, 가격은 같아요.</p>
+   <p class="adnote dltop"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받고, 가격은 같아요.</p>
    ${subTabs(dealTabs(), t)}
    ${dealCityBar(t)}
    ${!t&&!st.dcity&&typeof mrtDeals==="function"?mrtDeals():""}

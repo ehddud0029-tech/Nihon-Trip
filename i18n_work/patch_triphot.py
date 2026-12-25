@@ -45,7 +45,7 @@ function itinHotels(c){
   if(!((window.I18N&&window.I18N.lang)||"ko").startsWith("ko")) return "";
   const k = /^kyoto/.test(c.key) ? "kyoto" : /^(sapporo)/.test(c.key) ? "hokkaido" : /^okinawa/.test(c.key) ? "okinawa" : /^nagoya/.test(c.key) ? "nagoya" : /^(osaka|kansai)/.test(c.key) ? "osaka" : /^(tokyo)/.test(c.key) ? "tokyo" : /^(fukuoka|kyushu)/.test(c.key) ? "fukuoka" : "";
   const hs = (TRIP_HOT[k]||[]); if(!hs.length || !c.n) return "";
-  return `<div class="ieat ihot ihtl"><span class="ieh">이 일정에 묵기 좋은 ${TRIP_HOT_NM[k]} 인기 호텔 · 광고</span>${hs.map(h=>`<a class="ieatc" href="${tripHotU(h[1])}" target="_blank" rel="sponsored noopener"><b>${esc(h[0])}</b><em>${esc(h[2])}</em><span>트립닷컴</span><i>›</i></a>`).join("")}<small class="ihotn">트립닷컴 '가장 인기 있는 호텔' 기준 · 제휴 링크로 예약하면 수수료를 받을 수 있어요.</small></div>`;
+  return `<div class="ieat ihot ihtl"><span class="ieh">이 일정에 묵기 좋은 ${TRIP_HOT_NM[k]} 인기 호텔 · 광고</span>${hs.map(h=>`<a class="ieatc" href="${tripHotU(h[1])}" target="_blank" rel="sponsored noopener"><b>${esc(h[0])}</b><em>${esc(h[2])}</em><span>트립닷컴</span><i>›</i></a>`).join("")}<small class="ihotn">트립닷컴 '가장 인기 있는 호텔' 기준 · 제휴 링크로 예약하면 수수료를 받아요.</small></div>`;
 }
 /*TRIPHOT_END*/
 '''

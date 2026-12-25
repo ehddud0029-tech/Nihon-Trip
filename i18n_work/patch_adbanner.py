@@ -93,7 +93,7 @@ const adOn = () => ["ko","en"].includes(adLang());
 const adUrl = kw => (adLang()==="en" ? "https://www.trip.com/things-to-do/list?locale=en-US&curr=USD&keyword=" : "https://kr.trip.com/things-to-do/list?keyword=") + encodeURIComponent(kw) + "&%s";
 const adCard = k => { const t=AD_T[k]; return t?`<a class="adrec" href="${adUrl(t[0])}" target="_blank" rel="sponsored noopener"><span class="adk">투어·입장권</span><b>${esc(t[1])}</b><span class="add">${esc(t[2])}</span><span class="adgo">Trip.com에서 최저가 보기 →</span></a>`:""; };
 const adHotel = (c,nm) => { let l=(typeof TRIP_LINKS!=="undefined"&&TRIP_LINKS[c])||[]; if(nm) l=l.filter(x=>x[0]===nm); return l.slice(0,1).map(([n,u])=>`<a class="adrec h" href="${u}" target="_blank" rel="sponsored noopener"><span class="adk">숙소 · Trip.com</span><b>${esc(n)} 숙소</b><span class="add">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="adgo">Trip.com 할인가로 숙소 예약하기 ↗</span></a>`).join(""); };
-const adNote = `<p class="adnote"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있고, 가격은 같아요.</p>`;
+const adNote = `<p class="adnote"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받고, 가격은 같아요.</p>`;
 function adMonth(M){ if(!adOn()) return ""; const m=AD_MONTH[M]; if(!m) return "";
   return `<div class="brec"><dt>${M}월 추천 투어·숙소</dt><dd><div class="adrecs">${m[0].map(adCard).join("")}${adHotel(m[1])}</div>${adNote}</dd></div>`; }
 function itinAds(c){ if(!adOn()) return ""; const k=Object.keys(AD_ITIN).find(p=>c.key===p||c.key.startsWith(p+"-"))||c.city, ts=AD_ITIN[k]||[];
@@ -140,7 +140,7 @@ v = open(VIEW, encoding='utf-8').read(); open(VIEW, 'w', encoding='utf-8').write
 
 rows = [("투어·입장권", "Tours & tickets"), ("숙소 · Trip.com", "Stay · Trip.com"), ("Trip.com 할인가로 숙소 예약하기 ↗", "Book hotels at a discount on Trip.com ↗"), ("날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.", "Pick your dates to compare prices across many hotels."), ("Trip.com에서 최저가 보기 →", "See lowest prices on Trip.com →"),
         ("이 일정에 필요한 투어·입장권", "Tours & tickets for this itinerary"),
-        ("제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있고, 가격은 같아요.", "These are affiliate links. If you book through them, Go Nihon Trip may earn a commission at no extra cost to you.")]
+        ("제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받고, 가격은 같아요.", "These are affiliate links. If you book through them, Go Nihon Trip may earn a commission at no extra cost to you.")]
 rows += [(v[1], v[3]) for v in T.values()] + [(v[2], v[4]) for v in T.values()]
 rows += [(f"{m}월 추천 투어·숙소", f"Top tours & stays for {NUM_EN[m-1]}") for m in range(1, 13)]
 for c, en in (("도쿄", "Tokyo"), ("오사카", "Osaka"), ("교토", "Kyoto"), ("나고야", "Nagoya"), ("삿포로", "Sapporo"), ("후쿠오카", "Fukuoka")):

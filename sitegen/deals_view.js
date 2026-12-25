@@ -131,7 +131,7 @@ V.deals = function(){
   const body = t ? S[t]() : ["stay","attractions","tours",...(dealKo()?["pkg"]:[]),"esim"].map(k=>S[k]()).join("");
   return `<div class="wx deals">
    <div class="ghead"><h2>할인·예약 모음 – 숙소·입장권·투어·${dealKo()?"패키지·":""}eSIM</h2><p>일본 여행에서 미리 예약하면 좋은 숙소, 테마파크·전망대 입장권, 근교 투어, ${dealKo()?"패키지 여행, ":""}eSIM을 한곳에 모았어요. 가격과 할인은 예약 날짜와 상품마다 달라서 링크한 페이지에서 꼭 확인하세요.</p></div>
-   <p class="adnote dltop"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받을 수 있고, 가격은 같아요.</p>
+   <p class="adnote dltop"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받고, 가격은 같아요.</p>
    ${subTabs(dealTabs(), t)}
    ${dealCityBar(t)}
    ${!t&&!st.dcity&&typeof mrtDeals==="function"?mrtDeals():""}
