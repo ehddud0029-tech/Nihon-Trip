@@ -1090,6 +1090,7 @@ a.area[aria-current="true"]{background:var(--shu);border-color:var(--shu);color:
 .brand>span:not(.seal){display:none}
 }
 /*MOBFIX_END*/
+/*HSCSS*/.hsbox{margin:14px 0 10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.04)}.hst{margin:0 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.hst b{font-size:15.5px;color:var(--ink)}.hst span{font-size:12.5px;font-weight:400;color:var(--ink-2)}.hsr{display:grid;grid-template-columns:1.2fr 1fr 1fr .6fr auto;gap:8px;align-items:end}.hsf{display:flex;flex-direction:column;gap:3px;min-width:0}.hsf span{font-size:11.5px;font-weight:600;color:var(--ink-2)}.hsf select,.hsf input{width:100%;min-width:0;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14.5px;font-weight:400;color:var(--ink)}.hsbox button{height:42px;padding:0 18px;border:0;border-radius:10px;background:#287dfa;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}.hsbox button:hover{background:#1f6ad8}.mrtt{margin:14px 0 10px;min-width:0}.mrtt .hst{margin-bottom:6px}iframe.mrtc{display:block;border:0;width:100%;max-width:100%;border-radius:12px;background:var(--surface)}.brief .hsrec{padding:12px 16px}.brief .hsrec div{padding:0;background:none}.brief .hsrec .hsbox,.brief .hsrec .mrtt{margin:0}.brief .hsrec .hsbox{border:0;box-shadow:none;padding:0}@media(max-width:700px){.hsbox{padding:12px}.hst{margin-bottom:8px}.hsr{grid-template-columns:1fr 1fr 68px;gap:6px}.hsc{grid-column:1/3;grid-row:1}.hsg{grid-column:3;grid-row:1}.hsr>label:nth-child(2){grid-column:1;grid-row:2}.hsr>label:nth-child(3){grid-column:2;grid-row:2}.hsbox button{grid-column:3;grid-row:2;height:40px;padding:0 6px;font-size:14px}.hsf select,.hsf input{height:40px;padding:0 6px;font-size:13.5px}}/*HSCSS_END*/
 </style>
 
 <header class="top">
@@ -2349,7 +2350,7 @@ function renderCities(){
         return `<button type="button" class="tcity" data-city="${k}"><b>${v.ko}</b><span class="ticon">${wicon(c.weather_code)}</span><span class="tavg">${rnd(c.temperature_2m)}°</span><small class="tcond">${wmo(c.weather_code)}</small>${d.temperature_2m_max?`<small class="thl"><i>${rnd(d.temperature_2m_max[0])}°</i> / <u>${rnd(d.temperature_2m_min[0])}°</u></small>`:""}</button>`; }
       return `<button type="button" class="tcity" data-city="${k}"><b>${v.ko}</b><span class="tavg">${v.temp[M-1]}°</span></button>`;
     }).join("");
-    $("#brief").innerHTML = `
+    $("#brief").innerHTML = `${typeof hsBox==="function"&&hsOn()?`<div class="brec hsrec">${hsBox("")}</div><div class="brec hsrec">${mrtTours("home")}</div>`:""}
       <nav class="hmsel" aria-label="월 선택">${Array.from({length:12},(_,i)=>`<button type="button" data-hm="${i+1}"${i+1===M?' aria-pressed="true"':""}${i+1===NOW_M?' class="now"':""}>${i+1}월</button>`).join("")}</nav>
       <div class="bmonth"><dt>${live?`오늘 일본 날씨 <span class="jstclock">${(j=>`${j.md}(${j.dow}) ${j.hour}:${j.min}`)(jstParts())}</span>`:`${M}월 평년기온`}</dt>
         <dd class="tcities">${temps}</dd>
@@ -3606,6 +3607,38 @@ function itinAds(c){ if(!adOn()) return ""; const k=Object.keys(AD_ITIN).find(p=
   const h = /^(hakodate|takayama|ishigaki|miyako)/.test(c.key) ? "" : adHotel(ky?"osaka":c.city, ky?"교토":""); if(!ts.length&&!h) return "";
   return `<div class="gblk adblk"><h4><span class="gbi">${gsvg("list")}</span>이 일정에 필요한 투어·입장권</h4><div class="adrecs">${ts.map(adCard).join("")}${h}</div>${adNote}</div>`; }
 /*ADBANNER_END*/
+/*HSBOX_BEGIN*/
+/* 숙소 최저가 검색창 + 마이리얼트립 일본 인기 투어 배너 (한국어만, i18n_work/patch_hsbox.py) */
+const HS_CITIES = [["도쿄",228],["오사카",219],["교토",734],["후쿠오카",248],["삿포로",641],["오키나와(나하)",92573],["나고야",360],["히로시마",262],["마쓰야마",1698],["다카마쓰",5999]];
+const HS_OF = {tokyo:228,osaka:219,fukuoka:248,hokkaido:641,okinawa:92573,nagoya:360,hiroshima:262,shikoku:1698,kyotoeki:734,kawaramachi:734};
+const HS_Q = "Allianceid=11318805&SID=338752058&trip_sub1=gonihon_box";
+const hsOn = () => ((window.I18N&&window.I18N.lang)||"ko")==="ko";
+const hsYmd = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function hsBox(c, nb){
+  if(!hsOn()) return "";
+  const id = HS_OF[nb] || HS_OF[c] || 228, t = new Date(), a = new Date(+t+14*864e5), b = new Date(+t+17*864e5);
+  return `<form class="hsbox" data-hsbox><p class="hst"><b>숙소 최저가 검색</b><span>트립닷컴 실시간 요금 · 광고</span></p><div class="hsr">
+   <label class="hsf hsc"><span>도시</span><select name="city">${HS_CITIES.map(([n,v])=>`<option value="${v}"${v===id?" selected":""}>${n}</option>`).join("")}</select></label>
+   <label class="hsf"><span>체크인</span><input type="date" name="in" min="${hsYmd(t)}" value="${hsYmd(a)}" required></label>
+   <label class="hsf"><span>체크아웃</span><input type="date" name="out" min="${hsYmd(t)}" value="${hsYmd(b)}" required></label>
+   <label class="hsf hsg"><span>성인</span><select name="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+   <button type="submit">검색 ↗</button></div></form>`;
+}
+document.addEventListener("change", e=>{ const f=e.target.form; if(!f||!f.hasAttribute("data-hsbox")||e.target.name!=="in") return;
+  const o=f.elements.out; if(o.value<=e.target.value){ const d=new Date(e.target.value); d.setDate(d.getDate()+3); o.value=hsYmd(d); } });
+document.addEventListener("submit", e=>{ const f=e.target; if(!f.hasAttribute||!f.hasAttribute("data-hsbox")) return; e.preventDefault();
+  const v=n=>f.elements[n].value;
+  window.open(`https://kr.trip.com/hotels/list?city=${v("city")}&checkin=${v("in")}&checkout=${v("out")}&adult=${v("ad")}&crn=1&children=0&${HS_Q}`, "_blank", "noopener"); });
+const MRT_TOURS = "https://ads-partners.myrealtrip.com/widgets.html?id=927&trackingCode=MRTW-2b8d5cec2d30482bab7d9f9f56ead017&template=carousel&height=200&bordered=true";
+function mrtTours(sub){
+  if(!hsOn()) return "";
+  return `<div class="mrtt"><p class="hst"><b>일본 인기 투어</b><span>광고</span></p><iframe class="mrtb mrtc" data-src="${MRT_TOURS}&subId=${sub}" height="200" scrolling="no" referrerpolicy="origin" loading="lazy" title="마이리얼트립 일본 인기 투어"></iframe>${typeof mrtNote!=="undefined"?mrtNote:""}</div>`;
+}
+function mrtFit(){ document.querySelectorAll("iframe.mrtc[data-src]").forEach(f=>{ const p=f.parentNode; let w=Math.round(p&&p.clientWidth||0); if(!w) return;
+  w=Math.max(300,Math.min(1400,w)); f.width=String(w); f.src=f.dataset.src+"&width="+w; f.removeAttribute("data-src"); }); }
+new MutationObserver(()=>{ if(document.querySelector("iframe.mrtc[data-src]")) requestAnimationFrame(mrtFit); }).observe(document.documentElement,{childList:true,subtree:true});
+["click","popstate","resize"].forEach(ev=>window.addEventListener(ev,()=>setTimeout(()=>{ if(document.querySelector("iframe.mrtc[data-src]")) mrtFit(); },60)));
+/*HSBOX_END*/
 /*MRTBANNER_BEGIN*/
 /* 마이리얼트립 다이나믹 배너 (한국어만, i18n_work/patch_mrtbanner.py) */
 const MRT_SRC = "https://ads-partners.myrealtrip.com/widgets.html?id=633&trackingCode=MRTW-2b8d5cec2d30482bab7d9f9f56ead017&template=carousel&width=680&height=200&bordered=true";
@@ -4091,7 +4124,7 @@ function stayNbPage(c,o){
   const near = (items) => `<ul class="stnear">${items}</ul>`;
   return `<div class="wx stnb">
    <nav class="wxcrumb" itemscope itemtype="https://schema.org/BreadcrumbList"><span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">${stayA("all",'<span itemprop="name">일본 숙소 추천과 예약 방법</span>').replace("<a ",'<a itemprop="item" ')}<meta itemprop="position" content="1"></span> › <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">${stayA(c,`<span itemprop="name">${cn} 숙소 추천</span>`).replace("<a ",'<a itemprop="item" ')}<meta itemprop="position" content="2"></span></nav>
-   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(o.for)}</p></div>
+   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(o.for)}</p></div>${typeof hsBox==="function"?hsBox(c,o.key):""}
    <nav class="wxmon stjump">${a.opts.map(x=>stayA(c,esc(x.name),x.key===o.key?"on":"",x.key)).join("")}</nav>
    <article class="gblk starea"><dl><dt>장점</dt><dd>${esc(o.pros)}</dd><dt>단점</dt><dd>${esc(o.cons)}</dd><dt>이런 분께</dt><dd>${esc(o.for)}</dd></dl></article>${typeof stayNote==="function"?stayNote(c,o.key):""}
    ${apRows?`<section class="stsec"><h3 class="sgh"><span>공항에서 시내 가는 법</span></h3><ul class="apmini">${apRows}</ul></section>`:""}
@@ -4128,7 +4161,7 @@ V.stay = function(){
         <button type="button" class="stxbtn" data-sttog="${k}"><span class="o">장단점 펼쳐 보기</span><span class="c">장단점 접기</span></button>
         <p class="stmore">${stayA(k,`${esc(CITIES[k].ko)} 숙소 자세히 보기<i> →</i>`,"more")}</p></section>`; }).join("")}`;
     return `<div class="wx">
-     <div class="ghead"><h2>일본 숙소 추천과 예약 방법</h2><p>${esc(sec?sec.lead:"")}</p></div>
+     <div class="ghead"><h2>일본 숙소 추천과 예약 방법</h2><p>${esc(sec?sec.lead:"")}</p></div>${typeof hsBox==="function"?hsBox(""):""}
      ${subTabs(tabs,t)}
      ${body}
      ${note}
@@ -4142,7 +4175,7 @@ V.stay = function(){
   else { body = `<div class="stgrid">${a.opts.map(o=>stayAreaCard(o,c)).join("")}</div>`; faq = qa(`${n}에서는 어느 동네에 묵는 게 좋나요?`, a.opts.map(o=>`<span><b>${esc(o.name)}</b>: <span>${esc(o.for)}</span></span>`).join(" / ")); }
   return `<div class="wx">
    <nav class="wxcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">${bc(1,stayA("all","일본 숙소 추천과 예약 방법"))}</nav>
-   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(a.sub)}</p></div>
+   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(a.sub)}</p></div>${typeof hsBox==="function"?hsBox(c):""}
    ${stayChips(c,t)}
    ${subTabs(tabs,t)}
    ${t===""&&typeof stayNote==="function"?stayNote(c,""):""}
@@ -4485,7 +4518,7 @@ function dealStay(){
   const big = lang==="ko" && typeof TRIP_DEAL!=="undefined" && (typeof tripDealOn!=="function" || tripDealOn()) ? dealA(TRIP_DEAL, `<span class="dlk">Trip.com 호텔 특가</span><b>기간 한정 호텔 특가 – 최대 80% 할인</b><span class="dld">Trip.com이 모아 둔 호텔 할인 상품이에요. 할인 폭과 수량은 상품마다 달라요.</span><span class="dlgo">할인 특가 보러 가기 →</span>`, "dlc dlbig") : "";
   const city = dealTripCities().filter(x=>dealCy(x[0])).map(([c,n,u])=>dealA(u, `${dealK("숙소 · Trip.com", c)}<b>${esc(n)} 숙소</b><span class="dld">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="dlgo">할인가로 숙소 예약하기 ↗</span>`)).join("");
   const mrt = dealHotels().filter(h=>dealCy(h.city)).map(h=>dealA(h.url, `${dealK("추천 숙소 · 마이리얼트립", h.city)}<b>${esc(h.ko)}</b><span class="dld">${esc(h.st||h.area||"")}</span><span class="dlgo">마이리얼트립에서 가격 보기 →</span>`)).join("");
-  return `${big?`<div class="dlgrid one">${big}</div>`:""}
+  return `${typeof hsBox==="function"?hsBox(st.dcity||""):""}${big?`<div class="dlgrid one">${big}</div>`:""}
    ${city?`<h4 class="dlh">도시별 호텔 할인</h4><div class="dlgrid">${city}</div>`:""}
    ${mrt?`<h4 class="dlh">역 가까운 추천 숙소</h4><div class="dlgrid">${mrt}</div>`:""}
    ${!city&&!mrt?dealNone:""}
@@ -4520,7 +4553,7 @@ V.deals = function(){
   const S = {
     stay: () => sec("stay","숙소", dealStay()),
     attractions: () => sec("attractions","어트랙션·입장권", dealList(DEAL_ATTR, k=>DEAL_PASS.includes(k)?"교통·관광 패스":"입장권")),
-    tours: () => sec("tours","투어·체험", dealMrtCards() + (dealMrt().length?`<h4 class="dlh">Trip.com 투어·체험</h4>`:"") + dealList(DEAL_TOURS, k=>DEAL_EXP.includes(k)?"체험":"투어")),
+    tours: () => sec("tours","투어·체험", (typeof mrtTours==="function"&&!st.dcity?mrtTours("deals"):"") + dealMrtCards() + (dealMrt().length?`<h4 class="dlh">Trip.com 투어·체험</h4>`:"") + dealList(DEAL_TOURS, k=>DEAL_EXP.includes(k)?"체험":"투어")),
     pkg: () => sec("pkg","패키지 여행", dealPkg()),
     esim: () => sec("esim","eSIM", dealEsim()),
   };

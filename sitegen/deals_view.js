@@ -89,7 +89,7 @@ function dealStay(){
   const big = lang==="ko" && typeof TRIP_DEAL!=="undefined" && (typeof tripDealOn!=="function" || tripDealOn()) ? dealA(TRIP_DEAL, `<span class="dlk">Trip.com 호텔 특가</span><b>기간 한정 호텔 특가 – 최대 80% 할인</b><span class="dld">Trip.com이 모아 둔 호텔 할인 상품이에요. 할인 폭과 수량은 상품마다 달라요.</span><span class="dlgo">할인 특가 보러 가기 →</span>`, "dlc dlbig") : "";
   const city = dealTripCities().filter(x=>dealCy(x[0])).map(([c,n,u])=>dealA(u, `${dealK("숙소 · Trip.com", c)}<b>${esc(n)} 숙소</b><span class="dld">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="dlgo">할인가로 숙소 예약하기 ↗</span>`)).join("");
   const mrt = dealHotels().filter(h=>dealCy(h.city)).map(h=>dealA(h.url, `${dealK("추천 숙소 · 마이리얼트립", h.city)}<b>${esc(h.ko)}</b><span class="dld">${esc(h.st||h.area||"")}</span><span class="dlgo">마이리얼트립에서 가격 보기 →</span>`)).join("");
-  return `${big?`<div class="dlgrid one">${big}</div>`:""}
+  return `${typeof hsBox==="function"?hsBox(st.dcity||""):""}${big?`<div class="dlgrid one">${big}</div>`:""}
    ${city?`<h4 class="dlh">도시별 호텔 할인</h4><div class="dlgrid">${city}</div>`:""}
    ${mrt?`<h4 class="dlh">역 가까운 추천 숙소</h4><div class="dlgrid">${mrt}</div>`:""}
    ${!city&&!mrt?dealNone:""}
@@ -124,7 +124,7 @@ V.deals = function(){
   const S = {
     stay: () => sec("stay","숙소", dealStay()),
     attractions: () => sec("attractions","어트랙션·입장권", dealList(DEAL_ATTR, k=>DEAL_PASS.includes(k)?"교통·관광 패스":"입장권")),
-    tours: () => sec("tours","투어·체험", dealMrtCards() + (dealMrt().length?`<h4 class="dlh">Trip.com 투어·체험</h4>`:"") + dealList(DEAL_TOURS, k=>DEAL_EXP.includes(k)?"체험":"투어")),
+    tours: () => sec("tours","투어·체험", (typeof mrtTours==="function"&&!st.dcity?mrtTours("deals"):"") + dealMrtCards() + (dealMrt().length?`<h4 class="dlh">Trip.com 투어·체험</h4>`:"") + dealList(DEAL_TOURS, k=>DEAL_EXP.includes(k)?"체험":"투어")),
     pkg: () => sec("pkg","패키지 여행", dealPkg()),
     esim: () => sec("esim","eSIM", dealEsim()),
   };

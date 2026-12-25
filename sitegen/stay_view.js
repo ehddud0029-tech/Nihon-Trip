@@ -101,7 +101,7 @@ function stayNbPage(c,o){
   const near = (items) => `<ul class="stnear">${items}</ul>`;
   return `<div class="wx stnb">
    <nav class="wxcrumb" itemscope itemtype="https://schema.org/BreadcrumbList"><span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">${stayA("all",'<span itemprop="name">일본 숙소 추천과 예약 방법</span>').replace("<a ",'<a itemprop="item" ')}<meta itemprop="position" content="1"></span> › <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">${stayA(c,`<span itemprop="name">${cn} 숙소 추천</span>`).replace("<a ",'<a itemprop="item" ')}<meta itemprop="position" content="2"></span></nav>
-   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(o.for)}</p></div>
+   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(o.for)}</p></div>${typeof hsBox==="function"?hsBox(c,o.key):""}
    <nav class="wxmon stjump">${a.opts.map(x=>stayA(c,esc(x.name),x.key===o.key?"on":"",x.key)).join("")}</nav>
    <article class="gblk starea"><dl><dt>장점</dt><dd>${esc(o.pros)}</dd><dt>단점</dt><dd>${esc(o.cons)}</dd><dt>이런 분께</dt><dd>${esc(o.for)}</dd></dl></article>${typeof stayNote==="function"?stayNote(c,o.key):""}
    ${apRows?`<section class="stsec"><h3 class="sgh"><span>공항에서 시내 가는 법</span></h3><ul class="apmini">${apRows}</ul></section>`:""}
@@ -138,7 +138,7 @@ V.stay = function(){
         <button type="button" class="stxbtn" data-sttog="${k}"><span class="o">장단점 펼쳐 보기</span><span class="c">장단점 접기</span></button>
         <p class="stmore">${stayA(k,`${esc(CITIES[k].ko)} 숙소 자세히 보기<i> →</i>`,"more")}</p></section>`; }).join("")}`;
     return `<div class="wx">
-     <div class="ghead"><h2>일본 숙소 추천과 예약 방법</h2><p>${esc(sec?sec.lead:"")}</p></div>
+     <div class="ghead"><h2>일본 숙소 추천과 예약 방법</h2><p>${esc(sec?sec.lead:"")}</p></div>${typeof hsBox==="function"?hsBox(""):""}
      ${subTabs(tabs,t)}
      ${body}
      ${note}
@@ -152,7 +152,7 @@ V.stay = function(){
   else { body = `<div class="stgrid">${a.opts.map(o=>stayAreaCard(o,c)).join("")}</div>`; faq = qa(`${n}에서는 어느 동네에 묵는 게 좋나요?`, a.opts.map(o=>`<span><b>${esc(o.name)}</b>: <span>${esc(o.for)}</span></span>`).join(" / ")); }
   return `<div class="wx">
    <nav class="wxcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">${bc(1,stayA("all","일본 숙소 추천과 예약 방법"))}</nav>
-   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(a.sub)}</p></div>
+   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(a.sub)}</p></div>${typeof hsBox==="function"?hsBox(c):""}
    ${stayChips(c,t)}
    ${subTabs(tabs,t)}
    ${t===""&&typeof stayNote==="function"?stayNote(c,""):""}
