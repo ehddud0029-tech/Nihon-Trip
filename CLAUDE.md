@@ -146,3 +146,5 @@ python3 /home/claude/nihon-src/restore.py
   - 겹치는 투어 정리(2026-12-13 사용자 결정): 코스가 비슷한 Trip.com 투어는 한국어 할인 예약 투어 탭에서 숨김(DEAL_MRT의 dup: fuji·kamakura·arashiyama·yufuin·biei·otaru·kouri·snorkel·shirakawago), 코스가 다르면 두 카드 모두 차이 설명(DEAL_MRT diff, DEAL_TRIP_DIFF: 나라·고베 ↔ 교토·나라). 다른 화면(첫 화면 배너·일정 광고)의 AD_T는 그대로.
 
 - 네이버 여행 커넥트 패키지(2026-12-15): `sitegen/deals_view.js`의 DEAL_PKG(도시·naver.me 링크·상품 대표 사진 img·이름·설명). 할인 예약 '패키지 여행' 탭은 사진 카드, 추천 일정 상세에는 '이 지역 인기 패키지 여행'(itinPkg, 한국어만, 당일치기·이시가키·미야코·하코다테 제외)이 붙어요. 호출은 `i18n_work/patch_naverpkg.py`(html·pre·itin_view.js). 대가성 문구(DEAL_PKG_NOTE) 필수, 가격 숫자는 안 적어요. 투어·티켓 가이드 투어와 여기어때 패키지는 크리에이터 도구에서 '발급 대상 아님'. region_inject 뒤에는 patch_deals.py·patch_naverpkg.py도 다시 돌려 주세요.
+
+- 라이브재팬 비교 후 고침(2026-12-25, 사용자 결정 A안): `i18n_work/patch_arealink.py`(html·pre·itin_view.js·itin_city.js, 여러 번 돌려도 안전, 번역 tr_68·zh_68·th_68). ① 지역 버튼(.area, 첫 화면·일본 전체·도시 화면, 쇼핑 '지역별로 보기')을 실제 주소가 있는 `<a href>`로(areaA, 클릭 동작은 그대로). ② 추천 일정 첫 화면 '도시별 한눈에 비교' 표(AREACMP·itinCompare, 일수는 ICITY_INFO.first 일정). ③ 장소 상세·추천 일정(도시·상세) 이동 경로 BreadcrumbList(bcItem·itinCrumb, '← 전체 일정' 링크를 대신함). 사용자가 광고 위치는 그대로 두기로 함. region_inject 뒤에 맨 마지막으로 다시 돌려 주세요.

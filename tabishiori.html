@@ -1055,6 +1055,14 @@ body.is-itin .hero{display:none}
 /*VNCSS*/.vnote{margin:14px 0;padding:14px 16px;background:var(--surface,#fff);border:1px solid var(--line,#E3E6EC);border-left:4px solid #2E7D5B;border-radius:10px}.vnote h4{margin:0 0 6px;font-size:15px}.vnote p{margin:0 0 6px;line-height:1.8}.vnote small{color:var(--mute,#5A6272);font-size:12px}/*VNCSS_END*/
 /*ADCSS*/.brec{grid-column:1/-1}.adrecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:6px}.adrec{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line,#E3E6EC);border-radius:10px;background:var(--surface,#fff);color:inherit;text-decoration:none}.adrec:hover{border-color:#287DFA}.adrec b{font-size:15px;line-height:1.4}.adk{font-size:11px;font-weight:700;color:#287DFA}.add{font-size:13px;color:var(--mute,#5A6272);line-height:1.5}.adgo{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;color:#287DFA}.adrec.h .adk,.adrec.h .adgo{color:#B5452B}.adblk{margin-bottom:16px}.adnote{margin:8px 0 0;font-size:12px;color:var(--mute,#5A6272)}.adnote b{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--line,#E3E6EC);border-radius:4px;font-size:11px}/*ADCSS_END*/
 /*MRTCSS*/iframe.mrtb{display:block;border:0;max-width:100%;margin-top:6px}.mrtsec .adnote{margin-top:6px}/*MRTCSS_END*/
+/*ALCSS_BEGIN*/
+a.area{display:inline-block;text-decoration:none}
+a.area[aria-current="true"]{background:var(--shu);border-color:var(--shu);color:#fff;font-weight:600}
+.icmp{margin:22px 0 8px}
+.icmp .gtbl a{color:var(--shu);font-weight:700;text-decoration:none}
+.icmp .gtbl a:hover,.icmp .gtbl a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.itin>.wxcrumb{margin-bottom:12px}
+/*ALCSS_END*/
 /*MOBFIX_BEGIN*/
 .dcard dl{grid-template-columns:auto minmax(0,1fr)}
 .dcard dd{min-width:0;overflow-wrap:anywhere}
@@ -2182,7 +2190,7 @@ function renderCities(){
   cityScrollInit();
   const c = CITIES[st.city], apT = st.view==="transport" && ["times","airport","ic"].includes(st.sub), A = apT ? null : curArea();
   $("#areas").hidden = !c || apT;
-  if(c) $("#areas").innerHTML = (st.view==="festivals"?`<button class="area" type="button" data-area="all" aria-pressed="${st.area==="all"}">전체</button>`:"") + areasOf(st.city).filter(a=>(!tgOn()||tgRep(a.key)===a.key)&&vgRep(a.key)===a.key&&(st.view!=="festivals"||vgFestN(st.city,a.key))).map(a=>{ const g=tgOn()&&tgOf(a.key), v=vgOf(a.key); return `<button class="area" type="button" data-area="${a.key}" aria-pressed="${st.area===a.key}">${g?g.name:v?v.name:a.ko}</button>`; }).join("");
+  if(c) $("#areas").innerHTML = (st.view==="festivals"?areaA(st.city,"all",st.view,`data-area="all"`,"전체",st.area==="all"):"") + areasOf(st.city).filter(a=>(!tgOn()||tgRep(a.key)===a.key)&&vgRep(a.key)===a.key&&(st.view!=="festivals"||vgFestN(st.city,a.key))).map(a=>{ const g=tgOn()&&tgOf(a.key), v=vgOf(a.key); const nm=g?g.name:v?v.name:a.ko, on=st.area===a.key; return PAGE_LABEL[st.view] ? areaA(st.city,a.key,st.view,`data-area="${a.key}"`,nm,on) : `<button class="area" type="button" data-area="${a.key}" aria-pressed="${on}">${nm}</button>`; }).join("");
   $("#heroTitle").textContent = st.view==="home" ? "일본 여행, 어디로 갈까요?" : A ? (A.ko.startsWith(c.ko+" ") ? `${A.ko} 여행, 무엇부터 볼까요?` : `${c.ko} · ${A.ko}, 무엇부터 볼까요?`) : c ? `${c.ko} 여행, 무엇부터 볼까요?` : "어느 지역부터 둘러볼까요?";
   if(ROUTED&&["itin","guide","stay","weather","airport","drink"].includes(st.view)) $("#heroTitle").textContent = document.title.replace(/ \| Go Nihon Trip$/,"");   // 날씨를 받은 뒤 다시 그려도 h1 유지 (patch_seotitle.py)
   const w = c && WX && (st.view==="weather" ? (WX[st.city]||WX[A?.key]) : (WX[A?A.key:st.city] || WX[st.city]));
@@ -2392,7 +2400,7 @@ const gridOr = (items,msg) => items.length ? `<div class="grid">${items.map(card
 /* views */
 /* 전체 화면: 지역별 하위 지역 고르기 (관광지·맛집 공통). count(지역키) → 숫자를 주면 칩 옆에 표시 */
 const regionChooser = count => `<div class="regiongrid">${Object.entries(CITIES).map(([k,c])=>`<div class="regionbox"><h3>${c.ko} <span class="rjp">${c.jp}</span></h3>
-  <div class="areas">${vgAreas(k,st.view).map(a=>{const n=count?count(a.key):null; return `<button class="area" type="button" data-area="${a.key}" data-region="${k}">${a.ko}${n?` <span class="acount">${n}</span>`:""}</button>`;}).join("")}</div></div>`).join("")}</div>`;
+  <div class="areas">${vgAreas(k,st.view).map(a=>{const n=count?count(a.key):null; return areaA(k,a.key,st.view,`data-area="${a.key}" data-region="${k}"`,`${a.ko}${n?` <span class="acount">${n}</span>`:""}`);}).join("")}</div></div>`).join("")}</div>`;
 /* 이달 추천에서 넘어왔을 때 맨 위에 관련 항목 모아 보기 */
 function focusBox(){
   const f = st.focus; if(!f || (f.view && f.view!==st.view) || (st.city!=="all" && f.city!==st.city)) return "";
@@ -2431,7 +2439,7 @@ const V = {
   const to = st.homeTo;
   const pick = `<div class="hometo" role="group" aria-label="이동할 페이지">${Object.entries(PAGE_LABEL).map(([k,v])=>`<button type="button" class="chip" data-hometo="${k}" aria-pressed="${to===k}">${v}</button>`).join("")}</div>`;
   const boxes = Object.entries(CITIES).map(([k,c])=>`<div class="regionbox"><h3>${c.ko} <span class="rjp">${c.jp}</span></h3>
-    <div class="areas">${homeAreas(k,to).map(a=>{const n=a.n!=null?a.n:cnt[to]?cnt[to](a.key):0; return `<button class="area" type="button" data-goarea="${a.key}" data-region="${k}">${a.ko}${n?` <span class="acount">${n}</span>`:""}</button>`;}).join("")}</div></div>`).join("");
+    <div class="areas">${homeAreas(k,to).map(a=>{const n=a.n!=null?a.n:cnt[to]?cnt[to](a.key):0; return areaA(k,a.key,to,`data-goarea="${a.key}" data-region="${k}"`,`${a.ko}${n?` <span class="acount">${n}</span>`:""}`);}).join("")}</div></div>`).join("");
   return `<div class="sechead"><div><h2>지역 고르기</h2><p>보고 싶은 정보를 먼저 고르고, 궁금한 지역이나 도시를 누르면 그 페이지로 이동해요.</p></div></div>
     ${pick}<div class="regiongrid">${boxes}</div>`;
  },
@@ -2518,7 +2526,7 @@ const V = {
       const inR = list.filter(x=>x.city===k); if(!inR.length) return "";
       const order = areasOf(k).map(a=>a.key);
       inR.sort((a,b)=>order.indexOf(a.sub)-order.indexOf(b.sub));
-      return `<section class="shopgroup"><h3 class="sgh"><span>${esc(c.ko)}</span><small>${esc(c.jp)}</small><em>${inR.length}곳</em><button type="button" class="sgmore" data-goarea="${areasOf(k)[0]?.key}" data-region="${k}" data-to="shopping">지역별로 보기 →</button></h3>${order.map(ak=>{ const g=inR.filter(x=>x.sub===ak); return g.length?`<h4 class="sgsub">${esc(AREA[ak].ko)} <span>${g.length}</span></h4><div class="grid">${g.map(card).join("")}</div>`:""; }).join("")}</section>`;
+      return `<section class="shopgroup"><h3 class="sgh"><span>${esc(c.ko)}</span><small>${esc(c.jp)}</small><em>${inR.length}곳</em><a class="sgmore" href="${ROUTED?window.NT_BASE+LPRE+pathOf({...st,view:"shopping",city:k,area:areasOf(k)[0]?.key,sub:""}):"#"}" data-goarea="${areasOf(k)[0]?.key}" data-region="${k}" data-to="shopping">지역별로 보기 →</a></h3>${order.map(ak=>{ const g=inR.filter(x=>x.sub===ak); return g.length?`<h4 class="sgsub">${esc(AREA[ak].ko)} <span>${g.length}</span></h4><div class="grid">${g.map(card).join("")}</div>`:""; }).join("")}</section>`;
     }).join("");
   }
   function giftSection(){
@@ -3127,7 +3135,7 @@ function itinCityPage(k){
   const I = ICITY_INFO[k] || {}, g = ITIN.filter(x=>x.city===k).sort((a,b)=>a.n-b.n), n = esc(CITIES[k].ko), f = ITIN.find(x=>x.key===I.first);
   const qa=(q,a)=>`<div class="faqi" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><dt itemprop="name">${q}</dt><dd itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">${a}</div></dd></div>`;
   return `<div class="itin icity">
-   <a class="iback" href="${itinHref("")}" data-itin=""><i>← </i>전체 일정</a>
+   ${itinCrumb(k)}
    <div class="ghead"><h2>${n} 추천 일정</h2>${I.intro?`<p>${esc(I.intro)}</p>`:""}</div>
    <nav class="wxmon ijump">${ICITY_ORDER.filter(c=>ITIN.some(x=>x.city===c)).map(c=>`<a href="${itinHref(c)}" data-itin="${c}"${c===k?' class="on" aria-current="page"':""}>${esc(CITIES[c].ko)}</a>`).join("")}</nav>
    ${f?`<section class="ifirst"><h3 class="sgh"><span>처음이라면 이 일정</span></h3><p class="ifr">${esc(I.why)}</p><div class="igrid">${itinCard(f)}</div></section>`:""}
@@ -3142,6 +3150,29 @@ function itinCityPage(k){
   </div>`;
 }
 /*ICITY_END*/
+/*AREALINK_BEGIN*/
+/* 지역 버튼: 검색엔진도 따라갈 수 있게 실제 주소가 있는 링크로 (클릭 동작은 data-area·data-goarea 그대로) */
+const areaA = (city,key,view,data,body,cur) => `<a class="area" href="${ROUTED?window.NT_BASE+LPRE+pathOf({...st,view,city,area:key,sub:""}):"#"}" ${data}${cur?' aria-current="true"':""}>${body}</a>`;
+/* 이동 경로 한 칸 (BreadcrumbList). 마지막 칸은 링크 없이 이름만 */
+const bcItem = (i,name,attrs) => `<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">${attrs?`<a itemprop="item"${attrs}><span itemprop="name">${name}</span></a>`:`<span itemprop="name">${name}</span>`}<meta itemprop="position" content="${i}"></span>`;
+const itinCrumb = (city,title) => { const a=k=>` href="${itinHref(k)}" data-itin="${k}"`, n=esc(CITIES[city].ko);
+  return `<nav class="wxcrumb" aria-label="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">${bcItem(1,"추천 일정",a(""))} <i>›</i> ${title?`${bcItem(2,n,a(city))} <i>›</i> ${bcItem(3,esc(title))}`:bcItem(2,n)}</nav>`; };
+/* 추천 일정 첫 화면: 도시별 비교 [잘 맞는 여행, 좋은 때] */
+const AREACMP = {
+ tokyo:["첫 일본 여행, 쇼핑과 전망대","3월 말~4월 초, 11월 말~12월 초"],
+ osaka:["먹거리, 교토·나라의 절과 옛 거리","4월 초, 11월 중순~12월 초"],
+ fukuoka:["짧은 여행, 라멘과 포장마차, 온천","봄과 가을"],
+ hokkaido:["눈 축제와 라벤더, 넓은 자연","2월(눈축제), 7월(라벤더)"],
+ okinawa:["바다와 섬, 렌터카 드라이브","4~10월 (7~9월은 태풍 확인)"],
+ nagoya:["성과 박물관, 산속 옛 마을","10월 하순(다카야마 단풍), 1~2월(시라카와고 설경)"],
+ hiroshima:["평화기념공원과 바다 위 도리이","3월 말~4월 초, 11월 중순~하순"],
+ shikoku:["예술 섬과 온천, 느긋한 여행","3월 말~4월 초, 11월 중순~하순"]
+};
+function itinCompare(){
+  const cols=["지역","잘 맞는 여행","처음이라면","좋은 때"], td=(i,h)=>`<td><span class="tl">${cols[i]}</span><span>${h}</span></td>`;
+  return `<section class="icmp"><h3 class="sgh"><span>도시별 한눈에 비교</span></h3><div class="gtbl"><table><thead><tr>${cols.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${ICITY_ORDER.filter(k=>AREACMP[k]).map(k=>{ const f=ITIN.find(x=>x.key===(ICITY_INFO[k]||{}).first); return `<tr><th scope="row"><a href="${itinHref(k)}" data-itin="${k}">${esc(CITIES[k].ko)}</a></th>${td(1,esc(AREACMP[k][0]))}${td(2,f?`<a href="${itinHref(f.key)}" data-itin="${f.key}">${esc(nightsLabel(f.n))}</a>`:"")}${td(3,esc(AREACMP[k][1]))}</tr>`; }).join("")}</tbody></table></div></section>`;
+}
+/*AREALINK_END*/
 V.itin = function(){
   if(ICITY_ORDER.includes(st.itin)) return itinCityPage(st.itin);
   const c = ITIN.find(x=>x.key===st.itin);
@@ -3149,12 +3180,13 @@ V.itin = function(){
     return `<div class="itin">
      <div class="ghead"><h2>추천 일정</h2><p>사이트에 소개된 장소들로 짠 일정이에요. 장소를 누르면 입장료와 가는 길을 볼 수 있어요.</p></div>
      <nav class="wxmon ijump">${ICITY_ORDER.filter(k=>ITIN.some(x=>x.city===k)).map(k=>`<a href="${itinHref(k)}" data-itin="${k}">${esc(CITIES[k].ko)}</a>`).join("")}</nav>
+     ${itinCompare()}
      ${ICITY_ORDER.map(k=>{ const g=ITIN.filter(x=>x.city===k); return g.length?`<section class="igrp" id="st-${k}"><h3 class="sgh"><span><a href="${itinHref(k)}" data-itin="${k}">${esc(CITIES[k].ko)}</a></span><small>${esc(CITIES[k].jp)}</small></h3><div class="igrid">${g.map(itinCard).join("")}</div><p class="imore"><a href="${itinHref(k)}" data-itin="${k}">${esc(CITIES[k].ko)} 일정 안내 보기<i> →</i></a></p></section>`:""; }).join("")}
     </div>`;
   }
   const others = ITIN.filter(x=>x.city===c.city && x.key!==c.key);
   return `<div class="itin" itemscope itemtype="https://schema.org/TouristTrip">
-   <a class="iback" href="${itinHref("")}" data-itin=""><i>← </i>전체 일정</a> <a class="iback" href="${itinHref(c.city)}" data-itin="${c.city}">${esc(CITIES[c.city].ko)} 일정 안내</a>
+   ${itinCrumb(c.city,c.title)}
    <div class="ghead"><div class="ich"><span class="inb${c.n===0?" day":""}">${esc(nightsLabel(c.n))}</span><span class="ist">${esc(CITIES[c.city].ko)}</span></div><h2 itemprop="name">${esc(c.title)}</h2><p itemprop="description">${esc(c.sum)}</p></div>
    ${itinWhy(c)}${(ieSeen=new Set(),"")}<ol class="idays" itemprop="itinerary" itemscope itemtype="https://schema.org/ItemList">${c.plan.map((d,i)=>`<li class="iday" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><meta itemprop="position" content="${i+1}"><div class="idh"><span class="idn">${esc(dayLabel(i+1))}</span><h3 itemprop="name">${esc(d.t)}</h3></div><ol class="istops">${d.s.map(itinStop).join("")}</ol>${itinEat(d,i,c.city,ieSeen)}</li>`).join("")}</ol>
    ${typeof itinAds==="function"?itinAds(c):""}${typeof itinPkg==="function"?itinPkg(c):""}${c.tips.length?`<div class="gblk"><h4><span class="gbi">${gsvg("list")}</span>일정 팁</h4><ul class="gul">${c.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
@@ -4592,7 +4624,7 @@ V.place = function(){
   const hv = v => ROUTED ? ` href="${window.NT_BASE + LPRE + pathOf({...st, view:v, city:v==="home"?"all":st.city})}"` : ` href="#"`;
   const near = [...new Set([...pool.filter(x=>x.sub===it.sub && x.type===it.type), ...pool.filter(x=>x.sub===it.sub && x.type!==it.type), ...pool.filter(x=>x.type===it.type)])].slice(0,8);
   return `<article class="place">
-   <nav class="crumb" aria-label="breadcrumb"><a${hv("home")} data-view="home">Go Nihon Trip</a><i>›</i><a${hv(view)} data-view="${view}"><span>${esc(c.ko)}</span>${A?`<i>·</i><span>${esc(A.ko)}</span>`:""}</a><i>›</i><a${hv(view)} data-view="${view}">${esc(PAGE_LABEL[view])}</a></nav>
+   <nav class="crumb" aria-label="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">${bcItem(1,"Go Nihon Trip",hv("home")+' data-view="home"')}<i>›</i>${bcItem(2,`<span>${esc(c.ko)}</span>${A?`<i> · </i><span>${esc(A.ko)}</span>`:""}<i> · </i><span>${esc(PAGE_LABEL[view])}</span>`,`${hv(view)} data-view="${view}"`)}<i>›</i>${bcItem(3,`<span>${esc(it.name)}</span>`)}</nav>
    <div class="pl-grid">${plateHTML(it)}<div class="pl-main">${detailHTML(it,"h1")}</div></div>
    ${near.length?`<section class="pl-more"><h2>같은 지역의 다른 곳</h2><div class="grid">${near.map(card).join("")}</div></section>`:""}
    <div class="pl-all"><a class="btn"${hv(view)} data-view="${view}">목록 전체 보기<i> →</i></a></div>
@@ -4635,12 +4667,13 @@ document.addEventListener("click",e=>{
   if(v){ e.preventDefault(); if(!v.classList.contains("brand")) Object.assign(st, {month:NOW_M, city:v.dataset.view==="weather"?"tokyo":"all", area:"all", itin:null, gsec:null, ap:"", apk:"", wm:0, sub:""}); if(v.dataset.view==="itin") st.itin=""; go(v.dataset.view); return; }
   const hmb = e.target.closest("[data-hm]"); if(hmb){ st.hm=+hmb.dataset.hm; renderCities(); return; }
   const ht = e.target.closest("[data-hometo]"); if(ht){ st.homeTo=ht.dataset.hometo; render(); return; }
+  if((e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) && e.target.closest("a.area,a.sgmore")) return;
   const ga = e.target.closest("[data-goarea]");
-  if(ga){ st.city=ga.dataset.region; st.area=ga.dataset.goarea; st.focus=null; st.more=false; if(ga.dataset.menu) st.menu=ga.dataset.menu; go(ga.dataset.to||st.homeTo); return; }
+  if(ga){ e.preventDefault(); st.city=ga.dataset.region; st.area=ga.dataset.goarea; st.focus=null; st.more=false; if(ga.dataset.menu) st.menu=ga.dataset.menu; go(ga.dataset.to||st.homeTo); return; }
   const hc = e.target.closest("[data-city]");
   if(hc && st.view==="home" && hc.dataset.city!=="all"){ st.city=hc.dataset.city; st.area="all"; st.focus=null; go(st.homeTo); return; }
   const c = e.target.closest("[data-city]"); if(c){ st.city=c.dataset.city; st.area="all"; st.more=false; render(); return; }
-  const ar = e.target.closest("[data-area]"); if(ar){ if(ar.dataset.region) st.city=ar.dataset.region; st.area=ar.dataset.area; st.more=false; render(); if(ar.dataset.region || st.view==="food") window.scrollTo({top:0}); return; }
+  const ar = e.target.closest("[data-area]"); if(ar){ e.preventDefault(); if(ar.dataset.region) st.city=ar.dataset.region; st.area=ar.dataset.area; st.more=false; render(); if(ar.dataset.region || st.view==="food") window.scrollTo({top:0}); return; }
   if(e.target.closest("#moreBtn")){ st.more=!st.more; render(); return; }
   const wt = e.target.closest("[data-wxtab]"); if(wt){ st.wxTab = wt.dataset.wxtab; renderCities(); return; }
   const ch = e.target.closest("[data-chip]"); if(ch){ st[ch.dataset.chip]=ch.dataset.v; render(); return; }

@@ -60,7 +60,7 @@ function itinCityPage(k){
   const I = ICITY_INFO[k] || {}, g = ITIN.filter(x=>x.city===k).sort((a,b)=>a.n-b.n), n = esc(CITIES[k].ko), f = ITIN.find(x=>x.key===I.first);
   const qa=(q,a)=>`<div class="faqi" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><dt itemprop="name">${q}</dt><dd itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">${a}</div></dd></div>`;
   return `<div class="itin icity">
-   <a class="iback" href="${itinHref("")}" data-itin=""><i>← </i>전체 일정</a>
+   ${itinCrumb(k)}
    <div class="ghead"><h2>${n} 추천 일정</h2>${I.intro?`<p>${esc(I.intro)}</p>`:""}</div>
    <nav class="wxmon ijump">${ICITY_ORDER.filter(c=>ITIN.some(x=>x.city===c)).map(c=>`<a href="${itinHref(c)}" data-itin="${c}"${c===k?' class="on" aria-current="page"':""}>${esc(CITIES[c].ko)}</a>`).join("")}</nav>
    ${f?`<section class="ifirst"><h3 class="sgh"><span>처음이라면 이 일정</span></h3><p class="ifr">${esc(I.why)}</p><div class="igrid">${itinCard(f)}</div></section>`:""}

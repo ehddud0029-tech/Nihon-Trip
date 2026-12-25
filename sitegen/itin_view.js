@@ -85,7 +85,7 @@ function itinCityPage(k){
   const I = ICITY_INFO[k] || {}, g = ITIN.filter(x=>x.city===k).sort((a,b)=>a.n-b.n), n = esc(CITIES[k].ko), f = ITIN.find(x=>x.key===I.first);
   const qa=(q,a)=>`<div class="faqi" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><dt itemprop="name">${q}</dt><dd itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">${a}</div></dd></div>`;
   return `<div class="itin icity">
-   <a class="iback" href="${itinHref("")}" data-itin=""><i>← </i>전체 일정</a>
+   ${itinCrumb(k)}
    <div class="ghead"><h2>${n} 추천 일정</h2>${I.intro?`<p>${esc(I.intro)}</p>`:""}</div>
    <nav class="wxmon ijump">${ICITY_ORDER.filter(c=>ITIN.some(x=>x.city===c)).map(c=>`<a href="${itinHref(c)}" data-itin="${c}"${c===k?' class="on" aria-current="page"':""}>${esc(CITIES[c].ko)}</a>`).join("")}</nav>
    ${f?`<section class="ifirst"><h3 class="sgh"><span>처음이라면 이 일정</span></h3><p class="ifr">${esc(I.why)}</p><div class="igrid">${itinCard(f)}</div></section>`:""}
@@ -107,12 +107,13 @@ V.itin = function(){
     return `<div class="itin">
      <div class="ghead"><h2>추천 일정</h2><p>사이트에 소개된 장소들로 짠 일정이에요. 장소를 누르면 입장료와 가는 길을 볼 수 있어요.</p></div>
      <nav class="wxmon ijump">${ICITY_ORDER.filter(k=>ITIN.some(x=>x.city===k)).map(k=>`<a href="${itinHref(k)}" data-itin="${k}">${esc(CITIES[k].ko)}</a>`).join("")}</nav>
+     ${itinCompare()}
      ${ICITY_ORDER.map(k=>{ const g=ITIN.filter(x=>x.city===k); return g.length?`<section class="igrp" id="st-${k}"><h3 class="sgh"><span><a href="${itinHref(k)}" data-itin="${k}">${esc(CITIES[k].ko)}</a></span><small>${esc(CITIES[k].jp)}</small></h3><div class="igrid">${g.map(itinCard).join("")}</div><p class="imore"><a href="${itinHref(k)}" data-itin="${k}">${esc(CITIES[k].ko)} 일정 안내 보기<i> →</i></a></p></section>`:""; }).join("")}
     </div>`;
   }
   const others = ITIN.filter(x=>x.city===c.city && x.key!==c.key);
   return `<div class="itin" itemscope itemtype="https://schema.org/TouristTrip">
-   <a class="iback" href="${itinHref("")}" data-itin=""><i>← </i>전체 일정</a> <a class="iback" href="${itinHref(c.city)}" data-itin="${c.city}">${esc(CITIES[c.city].ko)} 일정 안내</a>
+   ${itinCrumb(c.city,c.title)}
    <div class="ghead"><div class="ich"><span class="inb${c.n===0?" day":""}">${esc(nightsLabel(c.n))}</span><span class="ist">${esc(CITIES[c.city].ko)}</span></div><h2 itemprop="name">${esc(c.title)}</h2><p itemprop="description">${esc(c.sum)}</p></div>
    ${itinWhy(c)}${(ieSeen=new Set(),"")}<ol class="idays" itemprop="itinerary" itemscope itemtype="https://schema.org/ItemList">${c.plan.map((d,i)=>`<li class="iday" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><meta itemprop="position" content="${i+1}"><div class="idh"><span class="idn">${esc(dayLabel(i+1))}</span><h3 itemprop="name">${esc(d.t)}</h3></div><ol class="istops">${d.s.map(itinStop).join("")}</ol>${itinEat(d,i,c.city,ieSeen)}</li>`).join("")}</ol>
    ${typeof itinAds==="function"?itinAds(c):""}${typeof itinPkg==="function"?itinPkg(c):""}${c.tips.length?`<div class="gblk"><h4><span class="gbi">${gsvg("list")}</span>일정 팁</h4><ul class="gul">${c.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
