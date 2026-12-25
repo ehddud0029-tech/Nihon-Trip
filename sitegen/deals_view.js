@@ -123,8 +123,8 @@ V.deals = function(){
   const sec = (k, h, body) => `<section class="dlsec" id="dl-${k}"><h3 class="sgh"><span>${h}</span></h3>${body}</section>`;
   const S = {
     stay: () => sec("stay","숙소", dealStay()),
-    attractions: () => sec("attractions","어트랙션·입장권", dealList(DEAL_ATTR, k=>DEAL_PASS.includes(k)?"교통·관광 패스":"입장권")),
-    tours: () => sec("tours","투어·체험", (typeof mrtTours==="function"&&!st.dcity?mrtTours("deals"):"") + dealMrtCards() + (dealMrt().length?`<h4 class="dlh">Trip.com 투어·체험</h4>`:"") + dealList(DEAL_TOURS, k=>DEAL_EXP.includes(k)?"체험":"투어")),
+    attractions: () => sec("attractions","어트랙션·입장권", (typeof mrtHotDeals==="function"?mrtHotDeals(MRT_HOT_ATTR,"마이리얼트립 인기 입장권·교통 패스"):"") + dealList(DEAL_ATTR, k=>DEAL_PASS.includes(k)?"교통·관광 패스":"입장권")),
+    tours: () => sec("tours","투어·체험", (typeof mrtTours==="function"&&!st.dcity?mrtTours("deals"):"") + dealMrtCards() + (typeof mrtHotDeals==="function"?mrtHotDeals(MRT_HOT_TOUR,"마이리얼트립 인기 투어 더 보기"):"") + (dealMrt().length?`<h4 class="dlh">Trip.com 투어·체험</h4>`:"") + dealList(DEAL_TOURS, k=>DEAL_EXP.includes(k)?"체험":"투어")),
     pkg: () => sec("pkg","패키지 여행", dealPkg()),
     esim: () => sec("esim","eSIM", dealEsim()),
   };

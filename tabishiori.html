@@ -1091,6 +1091,7 @@ a.area[aria-current="true"]{background:var(--shu);border-color:var(--shu);color:
 }
 /*MOBFIX_END*/
 /*HSCSS*/.hsbox{margin:14px 0 10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.04)}.hst{margin:0 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.hst b{font-size:15.5px;color:var(--ink)}.hst span{font-size:12.5px;font-weight:400;color:var(--ink-2)}.hsr{display:grid;grid-template-columns:1.2fr 1fr 1fr .6fr auto;gap:8px;align-items:end}.hsf{display:flex;flex-direction:column;gap:3px;min-width:0}.hsf span{font-size:11.5px;font-weight:600;color:var(--ink-2)}.hsf select,.hsf input{width:100%;min-width:0;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14.5px;font-weight:400;color:var(--ink)}.hsbox button{height:42px;padding:0 18px;border:0;border-radius:10px;background:#287dfa;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}.hsbox button:hover{background:#1f6ad8}.mrtt{margin:14px 0 10px;min-width:0}.mrtt .hst{margin-bottom:6px}iframe.mrtc{display:block;border:0;width:100%;max-width:100%;border-radius:12px;background:var(--surface)}.brief .hsrec{padding:12px 16px}.brief .hsrec div{padding:0;background:none}.brief .hsrec .hsbox,.brief .hsrec .mrtt{margin:0}.brief .hsrec .hsbox{border:0;box-shadow:none;padding:0}@media(max-width:700px){.hsbox{padding:12px}.hst{margin-bottom:8px}.hsr{grid-template-columns:1fr 1fr 68px;gap:6px}.hsc{grid-column:1/3;grid-row:1}.hsg{grid-column:3;grid-row:1}.hsr>label:nth-child(2){grid-column:1;grid-row:2}.hsr>label:nth-child(3){grid-column:2;grid-row:2}.hsbox button{grid-column:3;grid-row:2;height:40px;padding:0 6px;font-size:14px}.hsf select,.hsf input{height:40px;padding:0 6px;font-size:13.5px}}/*HSCSS_END*/
+.ihot .ieh::before{content:"🎟️ "}.ihot .ieatc em{font-style:normal;font-size:12px;color:var(--accent,#c0392b)}.ihot .ihotn{font-size:11.5px;color:var(--ink-2)}
 </style>
 
 <header class="top">
@@ -3191,7 +3192,7 @@ V.itin = function(){
   return `<div class="itin" itemscope itemtype="https://schema.org/TouristTrip">
    ${itinCrumb(c.city,c.title)}
    <div class="ghead"><div class="ich"><span class="inb${c.n===0?" day":""}">${esc(nightsLabel(c.n))}</span><span class="ist">${esc(CITIES[c.city].ko)}</span></div><h2 itemprop="name">${esc(c.title)}</h2><p itemprop="description">${esc(c.sum)}</p></div>
-   ${itinWhy(c)}${(ieSeen=new Set(),"")}<ol class="idays" itemprop="itinerary" itemscope itemtype="https://schema.org/ItemList">${c.plan.map((d,i)=>`<li class="iday" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><meta itemprop="position" content="${i+1}"><div class="idh"><span class="idn">${esc(dayLabel(i+1))}</span><h3 itemprop="name">${esc(d.t)}</h3></div><ol class="istops">${d.s.map(itinStop).join("")}</ol>${itinEat(d,i,c.city,ieSeen)}</li>`).join("")}</ol>
+   ${itinWhy(c)}${(ieSeen=new Set(),"")}<ol class="idays" itemprop="itinerary" itemscope itemtype="https://schema.org/ItemList">${c.plan.map((d,i)=>`<li class="iday" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><meta itemprop="position" content="${i+1}"><div class="idh"><span class="idn">${esc(dayLabel(i+1))}</span><h3 itemprop="name">${esc(d.t)}</h3></div><ol class="istops">${d.s.map(itinStop).join("")}</ol>${typeof itinHot==="function"?itinHot(c,d,i):""}${itinEat(d,i,c.city,ieSeen)}</li>`).join("")}</ol>
    ${typeof itinAds==="function"?itinAds(c):""}${typeof itinPkg==="function"?itinPkg(c):""}${c.tips.length?`<div class="gblk"><h4><span class="gbi">${gsvg("list")}</span>일정 팁</h4><ul class="gul">${c.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
    <p class="sisrc">2026년 10월 기준 · 요금과 시간은 바뀔 수 있으니 방문 전에 공식 사이트에서 확인하세요.</p>
    ${others.length?`<div class="gmore"><h4>다른 일정</h4><div>${others.map(o=>`<a href="${itinHref(o.key)}" data-itin="${o.key}"><span>${esc(o.title)}</span> →</a>`).join("")}</div></div>`:""}
@@ -3607,6 +3608,48 @@ function itinAds(c){ if(!adOn()) return ""; const k=Object.keys(AD_ITIN).find(p=
   const h = /^(hakodate|takayama|ishigaki|miyako)/.test(c.key) ? "" : adHotel(ky?"osaka":c.city, ky?"교토":""); if(!ts.length&&!h) return "";
   return `<div class="gblk adblk"><h4><span class="gbi">${gsvg("list")}</span>이 일정에 필요한 투어·입장권</h4><div class="adrecs">${ts.map(adCard).join("")}${h}</div>${adNote}</div>`; }
 /*ADBANNER_END*/
+/*MRTHOT_BEGIN*/
+/* 마이리얼트립 인기 티켓·패스·투어 (한국어만, i18n_work/patch_mrthot.py, 2026-12-25 판매순) */
+const MRT_HOT = {
+  usj:{city:"osaka", u:"https://myrealt.rip/1LDaNa2", k:"입장권", n:"유니버설 스튜디오 재팬(USJ) 1일 입장권", d:"USJ에 하루 동안 들어가는 1일권이에요."},
+  usjx:{city:"osaka", u:"https://myrealt.rip/1I1Jt2e", k:"입장권", n:"USJ 익스프레스 패스 4", d:"인기 어트랙션 4개를 짧은 줄로 타는 패스예요. 입장권은 따로 필요해요."},
+  amazing:{city:"osaka", u:"https://myrealt.rip/1LDbjd7", k:"교통·관광 패스", n:"오사카 주유패스 1일권·2일권", d:"오사카 지하철·버스를 타고 오사카성 천수각·도톤보리 크루즈 등 시설에 들어가는 패스예요."},
+  rapit:{city:"osaka", u:"https://myrealt.rip/1LDak01", k:"공항 열차", n:"난카이 라피트 편도 E-티켓 (간사이공항↔난바)", d:"간사이공항에서 난바까지 지정석 특급으로 바로 가요."},
+  haruka:{city:"osaka", u:"https://myrealt.rip/1LDbA15", k:"공항 열차", n:"하루카 특급열차 티켓 (간사이공항↔덴노지·오사카·교토)", d:"간사이공항에서 오사카역·교토역으로 가는 JR 특급이에요. QR로 바로 타요."},
+  skyliner:{city:"tokyo", u:"https://myrealt.rip/1LDbR24", k:"공항 열차", n:"나리타공항 스카이라이너 티켓", d:"나리타공항에서 우에노·닛포리까지 가장 빠른 특급이에요."},
+  skymetro:{city:"tokyo", u:"https://myrealt.rip/1I1Fkb6", k:"공항 열차+패스", n:"스카이라이너 왕복 + 도쿄 지하철 패스 콤보", d:"공항 왕복과 도쿄 지하철 무제한 패스를 한 번에 사요."},
+  metro:{city:"tokyo", u:"https://myrealt.rip/1LDc75d", k:"교통 패스", n:"도쿄 메트로 패스 (24·48·72시간)", d:"도쿄 메트로·도에이 지하철을 정해진 시간 동안 마음껏 타요."},
+  musky:{city:"nagoya", u:"https://myrealt.rip/1LDcGcb", k:"공항 열차", n:"나고야 뮤스카이 메이테츠 공항철도 편도", d:"주부공항에서 나고야역까지 메이테츠 특급 뮤스카이로 가요."},
+  junpei:{city:"hokkaido", u:"https://myrealt.rip/1LDbpb5", k:"투어", n:"쥰페이 식사 포함 삿포로 비에이·후라노 버스투어", d:"삿포로에서 출발해 비에이·후라노를 돌고 쥰페이에서 식사해요. DSLR 사진 촬영 포함."},
+  churaumi:{city:"okinawa", u:"https://myrealt.rip/1I1PAab", k:"입장권", n:"츄라우미 수족관 입장권", d:"북부 모토부의 츄라우미 수족관 입장권을 미리 사 둘 수 있어요."},
+  kerama:{city:"okinawa", u:"https://myrealt.rip/1I1O2f5", k:"체험", n:"케라마 제도 1일 투어 (스노클링)", d:"케라마 제도에서 스노클링을 하는 1일 투어예요."},
+  hita:{city:"fukuoka", u:"https://myrealt.rip/1I1PD55", k:"투어", n:"히타·유후인·유후다케·벳푸 버스투어", d:"후쿠오카에서 출발해 히타 옛 거리·유후인·벳푸를 하루에 돌아요."},
+  irori:{city:"nagoya", u:"https://myrealt.rip/1I1PJ53", k:"투어", n:"나고야 출발 시라카와고·다카야마 버스투어 (이로리 식사)", d:"나고야에서 출발해 시라카와고 합장촌과 다카야마 옛 거리를 돌아요."},
+  osakyo:{city:"osaka", u:"https://myrealt.rip/1I1Iu88", k:"투어", n:"오사카 출발 교토 1일 버스투어", d:"오사카에서 출발해 교토 명소를 하루에 도는 버스투어예요."},
+};
+const MRT_HOT_ATTR = ["usj","usjx","amazing","churaumi","rapit","haruka","skyliner","skymetro","metro","musky"];
+const MRT_HOT_TOUR = ["junpei","hita","irori","osakyo","kerama"];
+/* 그날 일정의 장소 → 상품 */
+const MRT_HOT_SPOT = {s_universal:["usj","usjx"], osakajo:["amazing"], dotonbori:["amazing"], s_aoiike:["junpei"], s_patchwork:["junpei"], churaumi:["churaumi"], s_yunotsubo:["hita"], n_shirakawa:["irori"], s_kinkakuji:["osakyo"], fushimi:["osakyo"]};
+/* 첫날(공항 도착) → 공항 열차, 도쿄는 지하철 패스까지 */
+const MRT_HOT_ARR = {tokyo:["skyliner","skymetro","metro"], osaka:["rapit","haruka"], kyoto:["haruka"], nagoya:["musky"], okinawa:["kerama"]};
+const mrtHotOn = () => ((window.I18N&&window.I18N.lang)||"ko")==="ko";
+function mrtHotCard(id){ const p = MRT_HOT[id]; if(!p) return "";
+  return dealA(p.u, `${dealK(p.k+" · 마이리얼트립", p.city)}<b>${esc(p.n)}</b><span class="dld">${esc(p.d)}</span><span class="dlgo">마이리얼트립에서 보기 →</span>`); }
+function mrtHotDeals(ids, h){
+  if(!mrtHotOn()) return "";
+  const l = ids.filter(k=>MRT_HOT[k]&&dealCy(MRT_HOT[k].city)).map(mrtHotCard).join("");
+  return l ? `<h4 class="dlh">${h}</h4><div class="dlgrid">${l}</div>${mrtNote}` : "";
+}
+function itinHot(c, d, i){
+  if(!mrtHotOn() || typeof adOn==="function" && !adOn()) return "";
+  const ids = [];
+  if(i===0 && c.n>0){ const a = c.key.startsWith("kyoto") ? "kyoto" : /^(hakone|kobe|nara|fuji|itoshima|hakodate|furano|ishigaki|miyako|takayama)/.test(c.key) ? "" : c.city; (MRT_HOT_ARR[a]||[]).forEach(k=>ids.push(k)); }
+  d.s.forEach(s=>(MRT_HOT_SPOT[s]||[]).forEach(k=>{ if(!(k==="osakyo"&&c.key==="kyoto-2n3d")) ids.push(k); }));   // 교토에 묵는 일정엔 오사카 출발 투어 안 붙임
+  const u = [...new Set(ids)].slice(0,3); if(!u.length) return "";
+  return `<div class="ieat ihot"><span class="ieh">이날 쓰기 좋은 티켓·투어 · 광고</span>${u.map(k=>{const p=MRT_HOT[k];return `<a class="ieatc" href="${p.u}" target="_blank" rel="sponsored noopener"><b>${esc(p.n)}</b><em>${esc(p.k)}</em><span>마이리얼트립</span><i>›</i></a>`;}).join("")}<small class="ihotn">마이리얼트립 마케팅 파트너십으로 구매 시 일정 비율의 수수료를 받아요.</small></div>`;
+}
+/*MRTHOT_END*/
 /*HSBOX_BEGIN*/
 /* 숙소 최저가 검색창 + 마이리얼트립 일본 인기 투어 배너 (한국어만, i18n_work/patch_hsbox.py) */
 const HS_CITIES = [["도쿄",228],["오사카",219],["교토",734],["후쿠오카",248],["삿포로",641],["오키나와(나하)",92573],["나고야",360],["히로시마",262],["마쓰야마",1698],["다카마쓰",5999]];
@@ -4554,8 +4597,8 @@ V.deals = function(){
   const sec = (k, h, body) => `<section class="dlsec" id="dl-${k}"><h3 class="sgh"><span>${h}</span></h3>${body}</section>`;
   const S = {
     stay: () => sec("stay","숙소", dealStay()),
-    attractions: () => sec("attractions","어트랙션·입장권", dealList(DEAL_ATTR, k=>DEAL_PASS.includes(k)?"교통·관광 패스":"입장권")),
-    tours: () => sec("tours","투어·체험", (typeof mrtTours==="function"&&!st.dcity?mrtTours("deals"):"") + dealMrtCards() + (dealMrt().length?`<h4 class="dlh">Trip.com 투어·체험</h4>`:"") + dealList(DEAL_TOURS, k=>DEAL_EXP.includes(k)?"체험":"투어")),
+    attractions: () => sec("attractions","어트랙션·입장권", (typeof mrtHotDeals==="function"?mrtHotDeals(MRT_HOT_ATTR,"마이리얼트립 인기 입장권·교통 패스"):"") + dealList(DEAL_ATTR, k=>DEAL_PASS.includes(k)?"교통·관광 패스":"입장권")),
+    tours: () => sec("tours","투어·체험", (typeof mrtTours==="function"&&!st.dcity?mrtTours("deals"):"") + dealMrtCards() + (typeof mrtHotDeals==="function"?mrtHotDeals(MRT_HOT_TOUR,"마이리얼트립 인기 투어 더 보기"):"") + (dealMrt().length?`<h4 class="dlh">Trip.com 투어·체험</h4>`:"") + dealList(DEAL_TOURS, k=>DEAL_EXP.includes(k)?"체험":"투어")),
     pkg: () => sec("pkg","패키지 여행", dealPkg()),
     esim: () => sec("esim","eSIM", dealEsim()),
   };
