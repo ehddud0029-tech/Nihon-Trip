@@ -1,6 +1,8 @@
 /* 여행 준비 (입국·돈·통신·에티켓) */
+if(((window.I18N&&window.I18N.lang)||"ko")!=="ko") GUIDE.secs = GUIDE.secs.filter(s=>s.only!=="ko");   // 한국어만 있는 페이지 (patch_medicine.py)
 const GKEYS = GUIDE.secs.map(s=>s.key);
 const GICON = {
+  med:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
   passport:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
   yen:'<circle cx="12" cy="12" r="9"/><path d="M8.5 7.5 12 12l3.5-4.5M12 12v5M9 13h6M9 15.5h6"/>',
   signal:'<path d="M4 20v-3M9 20v-6M14 20v-9M19 20V5"/>',
@@ -21,7 +23,7 @@ const gsvg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const gsecHref = k => ROUTED ? window.NT_BASE + LPRE + `guide/${k}/` : "#guide";
 function gBlock(b){
   const h = `<h4><span class="gbi">${gsvg(b.icon||(b.type==="warn"?"warn":b.type==="steps"?"steps":b.type))}</span>${esc(b.h)}</h4>${b.sub?`<p class="gsub">${esc(b.sub)}</p>`:""}`;
-  if(b.type==="steps") return `<div class="gblk">${h}<ol class="gsteps">${b.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>${(b.tips||[]).map(t=>`<p class="gtip">${esc(t)}</p>`).join("")}</div>`;
+  if(b.type==="steps") return `<div class="gblk">${h}<ol class="gsteps">${b.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>${(b.tips||[]).map(t=>`<p class="gtip">${esc(t)}</p>`).join("")}${b.link?`<p class="gfoot"><a href="${esc(b.link[0])}" target="_blank" rel="noopener">${esc(b.link[1])} ↗</a></p>`:""}</div>`;
   if(b.type==="ratio") return `<div class="gblk">${h}<div class="gratio">${b.bars.map(([l,v])=>`<div class="grow"><span class="gl">${esc(l)}</span><div class="gbar"><span class="gcard" style="width:${v}%"><b>${esc(b.cardL)}</b> <i>${v}%</i></span><span class="gcash" style="width:${100-v}%"><b>${esc(b.cashL)}</b> <i>${100-v}%</i></span></div></div>`).join("")}</div><ul class="gul">${b.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;
   if(b.type==="cards") return `<div class="gblk">${h}<div class="gcards">${b.cards.map(c=>`<article class="gc"><b>${esc(c.name)}</b><div class="gtags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><p>${esc(c.desc)}</p></article>`).join("")}</div>${b.foot?`<p class="gfoot">${esc(b.foot)}</p>`:""}</div>`;
   if(b.type==="compare"){ const adL=(window.I18N&&window.I18N.lang)||"ko", ad=adL==="ko"||adL==="en", anyL=ad&&b.opts.some(o=>o.link); return `<div class="gblk">${h}<div class="gopts">${b.opts.map(o=>`<article class="go go-${o.key}"><h5>${esc(o.name)}</h5><dl><dt>${esc(b.pros)}</dt><dd>${esc(o.pros)}</dd><dt>${esc(b.cons)}</dt><dd>${esc(o.cons)}</dd><dt>${esc(b.for)}</dt><dd>${esc(o.for)}</dd></dl>${ad&&o.link?`<a class="gbuy" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${esc(b.buy)} ↗</a>`:""}</article>`).join("")}</div>${anyL?`<p class="sisrc">이 링크로 구매하면 Go Nihon Trip이 제휴 수수료를 받을 수 있어요. 가격은 같아요.</p>`:""}</div>`; }
@@ -37,7 +39,7 @@ V.guide = function(){
    <nav class="gtabs" aria-label="${esc(GUIDE.page.title)}">${tabs}</nav>
    <section class="gsec"><div class="gsech"><span class="gsi">${gsvg(sec.icon)}</span><div><h3>${esc(sec.name)}</h3><p>${esc(sec.lead)}</p></div></div>
     ${blocks.map(gBlock).join("")}
-    <p class="gupd">${esc(GUIDE.page.upd)}</p></section>
+    <p class="gupd">${esc(sec.upd||GUIDE.page.upd)}</p></section>
    <div class="gmore"><h4>다른 준비 정보</h4><div>${GUIDE.secs.filter(s=>s.key!==sec.key&&s.key!=="stay").map(s=>`<a href="${gsecHref(s.key)}" data-gsec="${s.key}">${gsvg(s.icon)}<span>${esc(s.name)}</span> →</a>`).join("")}</div></div>
   </div>`;
 };
