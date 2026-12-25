@@ -23,10 +23,17 @@ CSS = '''/*POPCSS_BEGIN*/
 .popheat thead th.now{color:var(--shu);font-weight:800}
 .popheat th:first-child{width:104px;text-align:left}
 .popheat tbody th{font-size:14.5px;line-height:1.3;white-space:nowrap}
-.popheat tbody th small{display:block;font-size:12px;font-weight:500;color:var(--ink-2)}
-.popheat td{position:relative;height:42px;text-align:center;border-radius:4px;background:color-mix(in srgb,var(--shu) var(--a),var(--surface));color:var(--ink)}
-.popheat td.hi{color:#fff}
-.popheat td.top{font-weight:800}
+.popheat td{position:relative;height:38px;text-align:center;border-radius:4px;font-weight:600}
+.poplv{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px;padding:0;font-size:13.5px;color:var(--ink-2)}
+.poplv li{display:flex;align-items:center;gap:6px}
+.poplv b{color:var(--ink)}
+.poplv i{width:18px;height:18px;border-radius:4px}
+.lv-hi{background:#C4452C;color:#fff}
+.lv-mid{background:#F3D58A;color:#4A3500}
+.lv-lo{background:#DCEBDD;color:#2F5A3A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lv-mid{background:#8A6A1E;color:#fff}:root:not([data-theme="light"]) .lv-lo{background:#24382B;color:#A9CDB1}}
+:root[data-theme="dark"] .lv-mid{background:#8A6A1E;color:#fff}
+:root[data-theme="dark"] .lv-lo{background:#24382B;color:#A9CDB1}
 .popareas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
 .popareas article{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:14px}
 .popareas article>b{font-size:17px}
@@ -46,14 +53,14 @@ CSS = '''/*POPCSS_BEGIN*/
 .popmon{margin:10px 0 0;font-size:13.5px;color:var(--ink-2)}
 .popmon a{display:inline-block;margin-left:6px;padding:4px 8px;color:var(--shu);font-weight:700;text-decoration:none}
 @media (max-width:640px){
-.pconly{display:none}
 .poptabs button{font-size:14px;padding:10px 8px}
 .popseas{gap:6px}.popseas small{font-size:11px}
+.popheat td{height:34px;border-radius:3px}.popheat td span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.poplv{flex-direction:column;gap:5px}
 .popheat{border-spacing:1px}
 .popheat th:first-child{width:70px}
 .popheat thead th{font-size:11.5px}.popheat thead th i{display:none}
-.popheat tbody th{font-size:13px}.popheat tbody th small{font-size:11px}
-.popheat td{height:36px;border-radius:3px}.popheat td span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.popheat tbody th{font-size:13px}
 .popfests a{grid-template-columns:1fr;gap:1px}
 }
 @media (max-width:360px){.poptabs{gap:0}.poptabs button{font-size:13px;padding:10px 5px}.popheat thead th{font-size:10px}.popheat th:first-child{width:60px}}

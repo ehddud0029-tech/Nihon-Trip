@@ -53,6 +53,8 @@ const POP = {
 /* 고른 버튼: s=계절(null이면 위에서 고른 달의 계절), t=내용 */
 const popUI = {s:null,t:"area"};
 const POPT = [["area","인기 지역·관광지"],["fest","축제"],["heat","붐비는 달"]];
+/* 붐비는 달 단계: [클래스, 이름, 한 달 평균=100일 때 이 값 이상, 설명] */
+const POPLV = [["hi","혼잡",110,"평균보다 10% 이상 많음"],["mid","보통",90,"평균과 비슷함"],["lo","원활",0,"평균보다 10% 넘게 적음"]];
 const popMonths = s => `${s.m[0]}~${s.m[2]}월`;
 const popFest = r => { const x=byId(r[0]), on=r[1]&&new Date()<=new Date(r[2]+"T23:59:59+09:00"); return x&&{x,when:on?r[1]:x.when,note:r[3]||""}; };
 const popWhere = x => { const q=placeOf(x), p=q.includes("(")?CITIES[x.city].ko:q, a=x.area||""; return !a||p.includes(a) ? p : a.includes(p) ? a : `${p} · ${a}`; };
@@ -66,11 +68,12 @@ function popShow(box){
 function popularBox(M){
   if(!popOn()||st.view!=="home") return "";   // 다른 화면의 숨은 첫 화면 칸에는 넣지 않아요 (중복 글 방지)
   const cur=popUI.s||POP.seasons.find(s=>s.m.includes(M)).k, hid=(t,k)=>t===popUI.t&&(!k||k===cur)?"":" hidden";
-  const heat=`<div data-poppane="heat"${hid("heat")}><p class="popnote">색이 진할수록 그 지역에 외국인이 많이 묵은 달이에요. 지역 이름 아래는 가장 많은 세 달이에요.<span class="pconly"> 칸 안의 숫자는 그 지역의 한 달 평균을 100으로 놓은 값이에요.</span></p>
+  const heat=`<div data-poppane="heat"${hid("heat")}><p class="popnote">그 지역의 한 달 평균과 비교해 외국인이 얼마나 많이 묵었는지를 세 단계로 나눴어요.</p>
+   <ul class="poplv">${POPLV.map(([k,n,,d])=>`<li><i class="lv-${k}"></i><b>${n}</b> ${d}</li>`).join("")}</ul>
    <table class="popheat"><thead><tr><th scope="col">지역</th>${Array.from({length:12},(_,i)=>`<th scope="col"${i+1===M?' class="now"':""}>${i+1}<i>월</i></th>`).join("")}</tr></thead><tbody>${POP.nights.map(([n,c,v])=>{
-     const avg=v.reduce((a,b)=>a+b,0)/12, top=v.map((x,i)=>[x,i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
-     return `<tr><th scope="row">${n}<small>${[...top].sort((a,b)=>a-b).map(i=>i+1).join("·")}월</small></th>${v.map((x,i)=>{ const p=Math.round(x/avg*100), a=Math.max(4,Math.min(82,Math.round((p-55)*.75))); return `<td class="${a>=64?"hi":""}${top.includes(i)?" top":""}" style="--a:${a}%"><span>${p}</span></td>`; }).join("")}</tr>`; }).join("")}</tbody></table>
-   <p class="popnote">지역끼리의 크기가 아니라 한 지역 안에서 언제 몰리는지를 보여줘요. 한국인만이 아니라 외국인 전체 기준이에요. 나고야는 아이치현, 시코쿠는 4개 현을 더한 값이에요.<br>자료: ${POP.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join(", ")}</p></div>`;
+     const avg=v.reduce((a,b)=>a+b,0)/12;
+     return `<tr><th scope="row">${n}</th>${v.map(x=>{ const r=Math.round(x/avg*100), l=POPLV.find(q=>r>=q[2]); return `<td class="lv-${l[0]}"><span>${l[1]}</span></td>`; }).join("")}</tr>`; }).join("")}</tbody></table>
+   <p class="popnote">같은 지역 안에서 달끼리 비교한 값이라, '원활'이어도 도쿄처럼 원래 사람이 많은 곳은 붐빌 수 있어요. 한국인만이 아니라 외국인 전체 기준이고, 일본인까지 더하면 홋카이도는 8월과 7월에 가장 많이 묵어요. 나고야는 아이치현, 시코쿠는 4개 현을 더한 값이에요.<br>자료: ${POP.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join(", ")}</p></div>`;
   const panes=POP.seasons.map(s=>`<div data-poppane="area:${s.k}" style="--c:var(${s.c})"${hid("area",s.k)}><div class="popareas">${s.areas.map(([n,c,why,tip,ids])=>`<article><b>${esc(n)}</b><p>${esc(why)}</p><p>${esc(tip)}</p><div class="popchips">${ids.map(byId).filter(Boolean).map(x=>`<a href="${placeHref(x.id)}" data-open="${x.id}">${esc(x.name)}</a>`).join("")}</div><a class="popgo" href="${itinHref(c)}" data-itin="${c}">${c==="osaka"?"오사카·교토":esc(CITIES[c].ko)} 추천 일정 →</a></article>`).join("")}</div></div>
     <div data-poppane="fest:${s.k}" style="--c:var(${s.c})"${hid("fest",s.k)}><ul class="popfests">${s.fests.map(popFest).filter(Boolean).map(f=>`<li><a href="${placeHref(f.x.id)}" data-open="${f.x.id}"><span class="pfw">${esc(f.when)}</span><span class="pfn"><b>${esc(f.x.name)}</b> <small>${esc(popWhere(f.x))}</small>${f.note?`<em>${esc(f.note)}</em>`:""}</span></a></li>`).join("")}</ul>
      <p class="popmon">월별 축제 전체 보기 ${s.m.map(m=>`<a href="${ROUTED?`${window.NT_BASE+LPRE}festivals/${m}/`:"#"}">${m}월</a>`).join("")}</p>
