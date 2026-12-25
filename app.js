@@ -2595,11 +2595,12 @@ function itinHotels(c){
   if(!((window.I18N&&window.I18N.lang)||"ko").startsWith("ko")) return "";
   const k = /^kyoto/.test(c.key) ? "kyoto" : /^(sapporo)/.test(c.key) ? "hokkaido" : /^okinawa/.test(c.key) ? "okinawa" : /^nagoya/.test(c.key) ? "nagoya" : /^(osaka|kansai)/.test(c.key) ? "osaka" : /^(tokyo)/.test(c.key) ? "tokyo" : /^(fukuoka|kyushu)/.test(c.key) ? "fukuoka" : "";
   const hs = (TRIP_HOT[k]||[]); if(!hs.length || !c.n) return "";
-  return `<div class="ieat ihot ihtl"><span class="ieh">이 일정에 묵기 좋은 ${TRIP_HOT_NM[k]} 인기 호텔 · 광고</span>${hs.map(h=>`<a class="ieatc" href="${tripHotU(h[1])}" target="_blank" rel="sponsored noopener"><b>${esc(h[0])}</b><em>${esc(h[2])}</em><span>트립닷컴</span><i>›</i></a>`).join("")}<small class="ihotn">트립닷컴 '가장 인기 있는 호텔' 기준 · 제휴 링크로 예약하면 수수료를 받을 수 있어요.</small></div>`;
+  return `<div class="ieat ihot ihtl"><span class="ieh">이 일정에 묵기 좋은 ${TRIP_HOT_NM[k]} 인기 호텔 · 광고</span>${hs.map(h=>`<a class="ieatc" href="${tripHotU(h[1])}" target="_blank" rel="sponsored noopener"><b>${esc(h[0])}</b><em>${esc(h[2])}</em><span>트립닷컴</span><i>예약가기</i></a>`).join("")}<small class="ihotn">트립닷컴 '가장 인기 있는 호텔' 기준 · 제휴 링크로 예약하면 수수료를 받을 수 있어요.</small></div>`;
 }
 /*TRIPHOT_END*/
 /*KLOOK_BEGIN*/
 /* 클룩 인기 상품 (한국어만, i18n_work/patch_klook.py) */
+const adGo = k => /투어|체험/.test(k) ? "예약가기" : "구매하기";   // 일정 광고 칸 버튼 문구
 const KLOOK_AID = "150228";   // 클룩 웹사이트 "Go Nihon Trip"(gonihontrip.com)
 const KLOOK = {
   tokyopass:{city:"tokyo", p:"74574-klook-pass-greater-tokyo", k:"관광 패스", n:"클룩 도쿄 패스", d:"도쿄 명소 30여 곳 중 2~7곳을 골라 묶어 사는 패스예요. 명소마다 예약이 필요해요."},
@@ -2638,7 +2639,7 @@ function klookDeals(ids, h){
 function itinKlook(d){
   if(!klookOn() || typeof adOn==="function" && !adOn()) return "";
   const u = [...new Set(d.s.flatMap(s=>KLOOK_SPOT[s]||[]))].slice(0,2); if(!u.length) return "";
-  return `<div class="ieat ihot"><span class="ieh">근처에서 할 만한 것 · 광고</span>${u.map(k=>{const p=KLOOK[k];return `<a class="ieatc" href="${klookU(p.p)}" target="_blank" rel="sponsored noopener"><b>${esc(p.n)}</b><em>${esc(p.k)}</em><span>클룩</span><i>›</i></a>`;}).join("")}<small class="ihotn">${KLOOK_NOTE}</small></div>`;
+  return `<div class="ieat ihot"><span class="ieh">근처에서 할 만한 것 · 광고</span>${u.map(k=>{const p=KLOOK[k];return `<a class="ieatc" href="${klookU(p.p)}" target="_blank" rel="sponsored noopener"><b>${esc(p.n)}</b><em>${esc(p.k)}</em><span>클룩</span><i>${adGo(p.k)}</i></a>`;}).join("")}<small class="ihotn">${KLOOK_NOTE}</small></div>`;
 }
 /*KLOOK_END*/
 /*MRTHOT_BEGIN*/
@@ -2680,7 +2681,7 @@ function itinHot(c, d, i){
   if(i===0 && c.n>0){ const a = c.key.startsWith("kyoto") ? "kyoto" : /^(hakone|kobe|nara|fuji|itoshima|hakodate|furano|ishigaki|miyako|takayama)/.test(c.key) ? "" : c.city; (MRT_HOT_ARR[a]||[]).forEach(k=>ids.push(k)); }
   d.s.forEach(s=>(MRT_HOT_SPOT[s]||[]).forEach(k=>{ if(!(k==="osakyo"&&c.key==="kyoto-2n3d")) ids.push(k); }));   // 교토에 묵는 일정엔 오사카 출발 투어 안 붙임
   const u = [...new Set(ids)].slice(0,3); if(!u.length) return "";
-  return `<div class="ieat ihot"><span class="ieh">이날 쓰기 좋은 티켓·투어 · 광고</span>${u.map(k=>{const p=MRT_HOT[k];return `<a class="ieatc" href="${p.u}" target="_blank" rel="sponsored noopener"><b>${esc(p.n)}</b><em>${esc(p.k)}</em><span>마이리얼트립</span><i>›</i></a>`;}).join("")}<small class="ihotn">마이리얼트립 마케팅 파트너십으로 구매 시 일정 비율의 수수료를 받아요.</small></div>`;
+  return `<div class="ieat ihot"><span class="ieh">이날 쓰기 좋은 티켓·투어 · 광고</span>${u.map(k=>{const p=MRT_HOT[k];return `<a class="ieatc" href="${p.u}" target="_blank" rel="sponsored noopener"><b>${esc(p.n)}</b><em>${esc(p.k)}</em><span>마이리얼트립</span><i>${adGo(p.k)}</i></a>`;}).join("")}<small class="ihotn">마이리얼트립 마케팅 파트너십으로 구매 시 일정 비율의 수수료를 받아요.</small></div>`;
 }
 /*MRTHOT_END*/
 /*HKWTOUR_BEGIN*/
