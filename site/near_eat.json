@@ -1,5 +1,5 @@
 {
-"_note": "관광지 id → [가게, 메뉴, 걸어서 몇 분(0=관광지 안)]. 가게: 숫자=AR_SHOPS, g:=GOOGLE_PICKS(지역:메뉴:순서), n:=near_eat.py. 좌표: AutoReserve 가게 페이지, 나머지는 Overture Maps 장소(2026-12-16). 분=직선거리×1.3÷80m",
+"_note": "near=식당, cafe=카페. 관광지 id → [가게, 메뉴, 걸어서 몇 분(0=관광지 안)]. 가게: 숫자=AR_SHOPS, g:=GOOGLE_PICKS(지역:메뉴:순서), n:=near_eat.py, c:=near_cafe.py. -1=같은 호텔 안. 좌표: AutoReserve 가게 페이지, 나머지는 Overture Maps 장소(2026-12-16). 분=직선거리×1.3÷80m",
 "near": {
 "sensoji": [
 [
@@ -16,11 +16,6 @@
 "96",
 "washoku",
 8
-],
-[
-"126",
-"cafe",
-6
 ]
 ],
 "s_asakusajinja": [
@@ -38,11 +33,6 @@
 "96",
 "washoku",
 9
-],
-[
-"126",
-"cafe",
-6
 ]
 ],
 "s_kappabashi": [
@@ -60,11 +50,6 @@
 "111",
 "washoku",
 11
-],
-[
-"126",
-"cafe",
-12
 ]
 ],
 "skytree": [
@@ -240,21 +225,6 @@
 "212",
 "ramen",
 12
-],
-[
-"228",
-"cafe",
-8
-],
-[
-"230",
-"cafe",
-8
-],
-[
-"229",
-"cafe",
-10
 ]
 ],
 "s_komachi": [
@@ -269,24 +239,9 @@
 5
 ],
 [
-"228",
-"cafe",
-1
-],
-[
 "199",
 "local",
 7
-],
-[
-"230",
-"cafe",
-1
-],
-[
-"229",
-"cafe",
-3
 ],
 [
 "216",
@@ -322,29 +277,10 @@
 3
 ]
 ],
-"s_sankeien": [
-[
-"n:karigane",
-"cafe",
-0
-]
-],
-"s_yamashita": [
-[
-"189",
-"cafe",
-2
-]
-],
 "s_chinatown": [
 [
 "186",
 "meat",
-7
-],
-[
-"189",
-"cafe",
 7
 ],
 [
@@ -407,11 +343,6 @@
 "142",
 "washoku",
 6
-],
-[
-"155",
-"cafe",
-13
 ]
 ],
 "s_marunouchi": [
@@ -492,19 +423,9 @@
 "n:shinsho",
 "local",
 7
-],
-[
-"n:bakery",
-"cafe",
-7
 ]
 ],
 "s_hakonejinja": [
-[
-"n:bakery",
-"cafe",
-10
-],
 [
 "n:shinsho",
 "local",
@@ -795,21 +716,6 @@
 3
 ],
 [
-"g:gp/arashiyama:cafe:1",
-"cafe",
-3
-],
-[
-"g:gp/arashiyama:cafe:0",
-"cafe",
-3
-],
-[
-"g:gp/arashiyama:cafe:2",
-"cafe",
-5
-],
-[
 "g:gp/arashiyama:local:0",
 "local",
 8
@@ -830,21 +736,6 @@
 "g:gp/arashiyama:local:0",
 "local",
 5
-],
-[
-"g:gp/arashiyama:cafe:1",
-"cafe",
-7
-],
-[
-"g:gp/arashiyama:cafe:0",
-"cafe",
-9
-],
-[
-"g:gp/arashiyama:cafe:2",
-"cafe",
-11
 ]
 ],
 "s_togetsukyo": [
@@ -857,21 +748,6 @@
 "g:gp/arashiyama:local:2",
 "local",
 5
-],
-[
-"g:gp/arashiyama:cafe:2",
-"cafe",
-2
-],
-[
-"g:gp/arashiyama:cafe:0",
-"cafe",
-4
-],
-[
-"g:gp/arashiyama:cafe:1",
-"cafe",
-8
 ],
 [
 "g:gp/arashiyama:local:0",
@@ -948,11 +824,6 @@
 "301",
 "meat",
 10
-],
-[
-"294",
-"cafe",
-8
 ]
 ],
 "umeda": [
@@ -960,22 +831,12 @@
 "303",
 "local",
 8
-],
-[
-"328",
-"cafe",
-9
 ]
 ],
 "s_umedasky_plaza": [
 [
 "303",
 "local",
-1
-],
-[
-"328",
-"cafe",
 1
 ],
 [
@@ -1093,11 +954,6 @@
 7
 ],
 [
-"470",
-"cafe",
-2
-],
-[
 "453",
 "ramen",
 10
@@ -1126,12 +982,10 @@
 "449",
 "local",
 13
-]
 ],
-"s_meriken": [
 [
-"470",
-"cafe",
+"445",
+"meat",
 12
 ]
 ],
@@ -1174,14 +1028,14 @@
 8
 ],
 [
-"536",
-"cafe",
-7
-],
-[
 "482",
 "local",
 10
+],
+[
+"478",
+"local",
+13
 ]
 ],
 "s_tochoji": [
@@ -1233,11 +1087,6 @@
 6
 ],
 [
-"536",
-"cafe",
-5
-],
-[
 "479",
 "local",
 8
@@ -1251,6 +1100,11 @@
 "532",
 "meat",
 13
+],
+[
+"483",
+"local",
+11
 ]
 ],
 "s_nakasu": [
@@ -1290,9 +1144,9 @@
 7
 ],
 [
-"536",
-"cafe",
-7
+"532",
+"meat",
+13
 ]
 ],
 "dazaifu": [
@@ -1448,11 +1302,6 @@
 10
 ],
 [
-"537",
-"cafe",
-7
-],
-[
 "509",
 "local",
 9
@@ -1460,6 +1309,11 @@
 [
 "529",
 "izakaya",
+13
+],
+[
+"474",
+"meat",
 13
 ]
 ],
@@ -1532,48 +1386,28 @@
 "613",
 "local",
 5
-],
-[
-"638",
-"cafe",
-5
-],
-[
-"640",
-"cafe",
-6
 ]
 ],
 "s_floral": [
 [
-"619",
-"meat",
-3
-],
-[
 "620",
 "local",
-6
+2
+],
+[
+"619",
+"meat",
+2
 ],
 [
 "613",
 "local",
-2
-],
-[
-"640",
-"cafe",
-2
+4
 ],
 [
 "617",
 "local",
-8
-],
-[
-"638",
-"cafe",
-9
+5
 ]
 ],
 "s_kinrinko": [
@@ -1588,11 +1422,6 @@
 8
 ],
 [
-"640",
-"cafe",
-1
-],
-[
 "613",
 "local",
 3
@@ -1601,11 +1430,6 @@
 "617",
 "local",
 10
-],
-[
-"638",
-"cafe",
-11
 ]
 ],
 "s_jigoku": [
@@ -1703,11 +1527,6 @@
 "685",
 "ramen",
 13
-],
-[
-"706",
-"cafe",
-12
 ]
 ],
 "clock": [
@@ -1735,11 +1554,6 @@
 "698",
 "izakaya",
 11
-],
-[
-"706",
-"cafe",
-11
 ]
 ],
 "s_tvtower": [
@@ -1762,11 +1576,6 @@
 "690",
 "washoku",
 13
-],
-[
-"706",
-"cafe",
-9
 ]
 ],
 "s_tanukikoji": [
@@ -1796,11 +1605,6 @@
 4
 ],
 [
-"706",
-"cafe",
-1
-],
-[
 "702",
 "meat",
 6
@@ -1809,6 +1613,11 @@
 "677",
 "local",
 12
+],
+[
+"701",
+"meat",
+10
 ]
 ],
 "s_susukino": [
@@ -1843,14 +1652,14 @@
 6
 ],
 [
-"706",
-"cafe",
-2
-],
-[
 "677",
 "local",
 12
+],
+[
+"701",
+"meat",
+10
 ]
 ],
 "otaru": [
@@ -1858,11 +1667,6 @@
 "758",
 "ramen",
 5
-],
-[
-"749",
-"cafe",
-1
 ],
 [
 "773",
@@ -1931,11 +1735,6 @@
 5
 ],
 [
-"749",
-"cafe",
-1
-],
-[
 "773",
 "meat",
 9
@@ -1956,11 +1755,6 @@
 "n:beergarden",
 "local",
 3
-],
-[
-"708",
-"cafe",
-12
 ]
 ],
 "moiwa": [
@@ -2000,11 +1794,6 @@
 "711",
 "local",
 12
-],
-[
-"706",
-"cafe",
-7
 ],
 [
 "703",
@@ -2114,12 +1903,7 @@
 [
 "n:luckybay",
 "local",
-6
-],
-[
-"809",
-"cafe",
-4
+2
 ]
 ],
 "s_kanemori": [
@@ -2127,11 +1911,6 @@
 "n:luckybay",
 "local",
 4
-],
-[
-"809",
-"cafe",
-9
 ]
 ],
 "s_asaichi": [
@@ -2168,48 +1947,6 @@
 "n:baikoken",
 "ramen",
 0
-]
-],
-"s_furanowine": [
-[
-"860",
-"ramen",
-6
-],
-[
-"854",
-"local",
-9
-],
-[
-"867",
-"izakaya",
-9
-],
-[
-"852",
-"local",
-12
-],
-[
-"856",
-"washoku",
-9
-],
-[
-"849",
-"izakaya",
-9
-],
-[
-"853",
-"izakaya",
-10
-],
-[
-"857",
-"meat",
-11
 ]
 ],
 "shuri": [
@@ -2362,19 +2099,9 @@
 7
 ],
 [
-"920",
-"cafe",
-2
-],
-[
 "933",
 "izakaya",
 7
-],
-[
-"917",
-"cafe",
-5
 ],
 [
 "915",
@@ -2415,11 +2142,6 @@
 7
 ],
 [
-"1079",
-"cafe",
-3
-],
-[
 "1060",
 "meat",
 7
@@ -2448,6 +2170,11 @@
 "1046",
 "ramen",
 12
+],
+[
+"1069",
+"washoku",
+10
 ]
 ],
 "n_atsuta": [
@@ -2467,11 +2194,6 @@
 "1059",
 "local",
 4
-],
-[
-"1082",
-"cafe",
-3
 ]
 ],
 "n_meijimura": [
@@ -2495,16 +2217,6 @@
 [
 "1099",
 "washoku",
-11
-],
-[
-"1088",
-"cafe",
-10
-],
-[
-"1090",
-"cafe",
 11
 ]
 ],
@@ -2696,26 +2408,6 @@
 "1141",
 "local",
 6
-],
-[
-"1179",
-"cafe",
-2
-],
-[
-"1177",
-"cafe",
-2
-],
-[
-"1180",
-"cafe",
-3
-],
-[
-"1178",
-"cafe",
-7
 ]
 ],
 "n_wada": [
@@ -2745,19 +2437,9 @@
 9
 ],
 [
-"1178",
-"cafe",
-3
-],
-[
-"1179",
-"cafe",
-5
-],
-[
-"1181",
-"cafe",
-5
+"1151",
+"izakaya",
+10
 ]
 ],
 "h_dome": [
@@ -2787,18 +2469,18 @@
 9
 ],
 [
-"1185",
-"cafe",
-6
-],
-[
-"1184",
-"cafe",
-6
-],
-[
 "1168",
 "ramen",
+12
+],
+[
+"1205",
+"meat",
+10
+],
+[
+"1201",
+"meat",
 12
 ]
 ],
@@ -2819,11 +2501,6 @@
 10
 ],
 [
-"1154",
-"cafe",
-4
-],
-[
 "1153",
 "local",
 11
@@ -2839,9 +2516,14 @@
 10
 ],
 [
-"1185",
-"cafe",
-8
+"1161",
+"local",
+10
+],
+[
+"1201",
+"meat",
+13
 ]
 ],
 "h_museum": [
@@ -2864,11 +2546,6 @@
 "1160",
 "local",
 12
-],
-[
-"1154",
-"cafe",
-6
 ],
 [
 "1205",
@@ -2903,19 +2580,9 @@
 7
 ],
 [
-"1184",
-"cafe",
-4
-],
-[
 "1156",
 "izakaya",
 9
-],
-[
-"1185",
-"cafe",
-5
 ],
 [
 "1168",
@@ -2926,6 +2593,16 @@
 "1205",
 "meat",
 10
+],
+[
+"1201",
+"meat",
+11
+],
+[
+"1166",
+"izakaya",
+12
 ]
 ],
 "h_itsukushima": [
@@ -2943,48 +2620,18 @@
 "1192",
 "local",
 9
-],
-[
-"1212",
-"cafe",
-3
-],
-[
-"1214",
-"cafe",
-3
-],
-[
-"1213",
-"cafe",
-5
 ]
 ],
 "h_daishoin": [
 [
 "n:fujitaya",
 "local",
-5
+3
 ],
 [
 "1220",
 "washoku",
-7
-],
-[
-"1214",
-"cafe",
-7
-],
-[
-"1212",
-"cafe",
-7
-],
-[
-"1213",
-"cafe",
-9
+4
 ]
 ],
 "h_shukkeien": [
@@ -3016,16 +2663,6 @@
 9
 ],
 [
-"1250",
-"cafe",
-3
-],
-[
-"1249",
-"cafe",
-3
-],
-[
 "1227",
 "ramen",
 10
@@ -3049,48 +2686,58 @@
 "1240",
 "washoku",
 9
+],
+[
+"1238",
+"washoku",
+10
+],
+[
+"1242",
+"washoku",
+10
 ]
 ],
 "h_nekonohosomichi": [
 [
 "1223",
 "ramen",
-7
-],
-[
-"1249",
-"cafe",
-1
+5
 ],
 [
 "1229",
 "izakaya",
-6
-],
-[
-"1236",
-"meat",
-7
-],
-[
-"1227",
-"ramen",
-9
+4
 ],
 [
 "1238",
 "washoku",
-7
+5
 ],
 [
-"1228",
-"izakaya",
-7
+"1236",
+"meat",
+6
 ],
 [
 "1242",
 "washoku",
+6
+],
+[
+"1227",
+"ramen",
+10
+],
+[
+"1228",
+"izakaya",
 8
+],
+[
+"1240",
+"washoku",
+9
 ]
 ],
 "h_bikan": [
@@ -3103,11 +2750,6 @@
 "1269",
 "local",
 8
-],
-[
-"1280",
-"cafe",
-2
 ],
 [
 "1268",
@@ -3133,6 +2775,11 @@
 "1276",
 "izakaya",
 9
+],
+[
+"1266",
+"meat",
+10
 ]
 ],
 "h_ohara": [
@@ -3152,11 +2799,6 @@
 8
 ],
 [
-"1280",
-"cafe",
-3
-],
-[
 "1261",
 "washoku",
 7
@@ -3175,6 +2817,11 @@
 "1276",
 "izakaya",
 9
+],
+[
+"1266",
+"meat",
+9
 ]
 ],
 "h_ivy": [
@@ -3187,11 +2834,6 @@
 "1269",
 "local",
 10
-],
-[
-"1280",
-"cafe",
-5
 ],
 [
 "1286",
@@ -3217,6 +2859,11 @@
 "1262",
 "washoku",
 12
+],
+[
+"1276",
+"izakaya",
+12
 ]
 ],
 "k_dogo": [
@@ -3236,11 +2883,6 @@
 "1339",
 "ramen",
 9
-],
-[
-"1369",
-"cafe",
-5
 ],
 [
 "1350",
@@ -3312,14 +2954,9 @@
 6
 ],
 [
-"1379",
-"cafe",
-2
-],
-[
-"1359",
-"cafe",
-2
+"1371",
+"ramen",
+12
 ]
 ],
 "k_benesse": [
@@ -3331,29 +2968,19 @@
 ],
 "k_iloveyu": [
 [
-"1360",
+"1372",
 "local",
 1
+],
+[
+"1360",
+"local",
+2
 ],
 [
 "1383",
 "meat",
-1
-],
-[
-"1372",
-"local",
 4
-],
-[
-"1381",
-"cafe",
-1
-],
-[
-"1380",
-"cafe",
-7
 ]
 ],
 "k_kanamaruza": [
@@ -3383,19 +3010,19 @@
 7
 ],
 [
-"1405",
-"cafe",
-4
-],
-[
 "1389",
 "local",
 6
 ],
 [
-"1385",
-"cafe",
-5
+"1374",
+"ramen",
+12
+],
+[
+"1375",
+"ramen",
+12
 ]
 ],
 "s_akihabara": [
@@ -3432,11 +3059,6 @@
 5
 ],
 [
-"126",
-"cafe",
-3
-],
-[
 "111",
 "washoku",
 9
@@ -3453,14 +3075,14 @@
 [
 "n:fudoeki",
 "local",
-5
+10
 ]
 ],
 "s_fujisengen": [
 [
-"g:gp/fuji:local:4",
+"g:gp/fuji:local:2",
 "local",
-9
+1
 ]
 ],
 "s_oshinohakkai": [
@@ -3507,9 +3129,9 @@
 8
 ],
 [
-"292",
-"cafe",
-5
+"287",
+"izakaya",
+13
 ]
 ],
 "s_kodaiji": [
@@ -3628,11 +3250,6 @@
 "710",
 "local",
 13
-],
-[
-"706",
-"cafe",
-12
 ]
 ],
 "yukiakari": [
@@ -3640,11 +3257,6 @@
 "758",
 "ramen",
 5
-],
-[
-"749",
-"cafe",
-1
 ],
 [
 "773",
@@ -3734,21 +3346,6 @@
 "g:gp/arashiyama:local:2",
 "local",
 8
-],
-[
-"g:gp/arashiyama:cafe:1",
-"cafe",
-7
-],
-[
-"g:gp/arashiyama:cafe:0",
-"cafe",
-9
-],
-[
-"g:gp/arashiyama:cafe:2",
-"cafe",
-10
 ]
 ],
 "s_kamado": [
@@ -3762,6 +3359,1044 @@
 [
 "n:kochan",
 "local",
+0
+]
+]
+},
+"cafe": {
+"sensoji": [
+[
+"c:tengoku",
+"cafe",
+5
+]
+],
+"s_asakusajinja": [
+[
+"c:tengoku",
+"cafe",
+5
+]
+],
+"s_kappabashi": [
+[
+"c:tengoku",
+"cafe",
+8
+],
+[
+"c:pelican",
+"cafe",
+14
+]
+],
+"s_sumidariver": [
+[
+"c:tengoku",
+"cafe",
+1
+],
+[
+"c:pelican",
+"cafe",
+11
+]
+],
+"s_omotesando": [
+[
+"c:sakurai",
+"cafe",
+3
+]
+],
+"shibuya": [
+[
+"c:hatou",
+"cafe",
+4
+]
+],
+"s_shibuyasky": [
+[
+"c:hatou",
+"cafe",
+4
+]
+],
+"s_omoide": [
+[
+"c:tajimaya",
+"cafe",
+1
+]
+],
+"s_toyosu": [
+[
+"c:senriken",
+"cafe",
+3
+]
+],
+"s_hamarikyu": [
+[
+"c:nakajima",
+"cafe",
+0
+]
+],
+"s_tokyostation": [
+[
+"c:toraya",
+"cafe",
+1
+]
+],
+"s_kitte": [
+[
+"c:toraya",
+"cafe",
+3
+]
+],
+"s_marunouchi": [
+[
+"c:toraya",
+"cafe",
+3
+]
+],
+"s_uenopark": [
+[
+"c:ojo",
+"cafe",
+8
+]
+],
+"s_ameyoko": [
+[
+"c:ojo",
+"cafe",
+2
+]
+],
+"s_yanaka": [
+[
+"c:kayaba",
+"cafe",
+14
+]
+],
+"s_akihabara": [
+[
+"c:takemura",
+"cafe",
+7
+]
+],
+"s_tsurugaoka": [
+[
+"c:iwata",
+"cafe",
+14
+]
+],
+"s_komachi": [
+[
+"c:iwata",
+"cafe",
+6
+]
+],
+"s_hasedera": [
+[
+"c:kannon",
+"cafe",
+3
+]
+],
+"s_daibutsu": [
+[
+"c:kannon",
+"cafe",
+7
+]
+],
+"s_enoshima": [
+[
+"c:loncafe",
+"cafe",
+1
+]
+],
+"s_yamashita": [
+[
+"c:newgrand",
+"cafe",
+2
+]
+],
+"s_chinatown": [
+[
+"c:newgrand",
+"cafe",
+7
+]
+],
+"s_hakoneyumoto": [
+[
+"c:chimoto",
+"cafe",
+6
+]
+],
+"s_ashinoko": [
+[
+"n:bakery",
+"cafe",
+7
+],
+[
+"c:rosage",
+"cafe",
+8
+]
+],
+"s_hakonejinja": [
+[
+"c:rosage",
+"cafe",
+5
+],
+[
+"n:bakery",
+"cafe",
+10
+]
+],
+"s_nakameguro": [
+[
+"c:onibus",
+"cafe",
+2
+]
+],
+"s_kuromon": [
+[
+"c:ibuki",
+"cafe",
+2
+],
+[
+"c:marufuku",
+"cafe",
+6
+],
+[
+"c:american",
+"cafe",
+8
+]
+],
+"s_hozenji": [
+[
+"c:american",
+"cafe",
+1
+],
+[
+"c:marufuku",
+"cafe",
+2
+],
+[
+"c:ibuki",
+"cafe",
+8
+]
+],
+"dotonbori": [
+[
+"c:american",
+"cafe",
+1
+],
+[
+"c:marufuku",
+"cafe",
+2
+],
+[
+"c:ibuki",
+"cafe",
+7
+]
+],
+"s_shinsaibashi": [
+[
+"c:american",
+"cafe",
+7
+],
+[
+"c:marufuku",
+"cafe",
+10
+]
+],
+"shinsekai": [
+[
+"c:doremi",
+"cafe",
+1
+]
+],
+"fushimi": [
+[
+"c:inari",
+"cafe",
+2
+]
+],
+"kiyomizu": [
+[
+"c:kasagiya",
+"cafe",
+9
+]
+],
+"s_ninenzaka": [
+[
+"c:kasagiya",
+"cafe",
+3
+]
+],
+"s_yasakajinja": [
+[
+"c:kagizen",
+"cafe",
+6
+],
+[
+"c:kasagiya",
+"cafe",
+10
+]
+],
+"s_kodaiji": [
+[
+"c:kasagiya",
+"cafe",
+4
+],
+[
+"c:kagizen",
+"cafe",
+11
+]
+],
+"gion": [
+[
+"c:kagizen",
+"cafe",
+1
+],
+[
+"c:francois",
+"cafe",
+7
+]
+],
+"s_ponto": [
+[
+"c:kagizen",
+"cafe",
+9
+],
+[
+"c:francois",
+"cafe",
+9
+]
+],
+"s_ryoanji": [
+[
+"c:yamaneko",
+"cafe",
+6
+]
+],
+"s_tenryuji": [
+[
+"c:espresso",
+"cafe",
+2
+],
+[
+"c:kotokiki",
+"cafe",
+5
+]
+],
+"arashiyama": [
+[
+"c:espresso",
+"cafe",
+6
+],
+[
+"c:kotokiki",
+"cafe",
+11
+]
+],
+"s_togetsukyo": [
+[
+"c:kotokiki",
+"cafe",
+2
+],
+[
+"c:espresso",
+"cafe",
+6
+]
+],
+"s_torokko": [
+[
+"c:kotokiki",
+"cafe",
+10
+],
+[
+"c:espresso",
+"cafe",
+11
+]
+],
+"s_heian": [
+[
+"c:voiture",
+"cafe",
+3
+]
+],
+"s_narapark": [
+[
+"c:mizuya",
+"cafe",
+6
+]
+],
+"s_kasuga": [
+[
+"c:mizuya",
+"cafe",
+5
+]
+],
+"s_kofukuji": [
+[
+"c:kashiya",
+"cafe",
+8
+]
+],
+"s_naramachi": [
+[
+"c:kashiya",
+"cafe",
+1
+]
+],
+"s_kitano": [
+[
+"c:nishimura",
+"cafe",
+6
+]
+],
+"s_nankin": [
+[
+"c:santos",
+"cafe",
+1
+]
+],
+"s_meriken": [
+[
+"c:santos",
+"cafe",
+12
+]
+],
+"s_arima": [
+[
+"c:debeau",
+"cafe",
+2
+]
+],
+"ohori": [
+[
+"c:ohoriterrace",
+"cafe",
+0
+],
+[
+"c:bimi",
+"cafe",
+11
+]
+],
+"s_fukuokajo": [
+[
+"c:bimi",
+"cafe",
+3
+]
+],
+"dazaifu": [
+[
+"c:kasanoya",
+"cafe",
+4
+]
+],
+"s_komyozenji": [
+[
+"c:kasanoya",
+"cafe",
+2
+]
+],
+"s_kyuhaku": [
+[
+"c:kasanoya",
+"cafe",
+8
+]
+],
+"kushida": [
+[
+"c:suzukake",
+"cafe",
+7
+]
+],
+"s_tochoji": [
+[
+"c:suzukake",
+"cafe",
+11
+]
+],
+"s_canal": [
+[
+"c:suzukake",
+"cafe",
+9
+]
+],
+"s_nakasu": [
+[
+"c:suzukake",
+"cafe",
+3
+]
+],
+"s_tenjinchika": [
+[
+"c:manu",
+"cafe",
+8
+]
+],
+"s_daimyo": [
+[
+"c:manu",
+"cafe",
+4
+]
+],
+"s_yunotsubo": [
+[
+"c:tenjosajiki",
+"cafe",
+5
+],
+[
+"640",
+"cafe",
+6
+]
+],
+"s_floral": [
+[
+"c:tenjosajiki",
+"cafe",
+5
+],
+[
+"640",
+"cafe",
+5
+]
+],
+"s_kinrinko": [
+[
+"640",
+"cafe",
+1
+],
+[
+"c:tenjosajiki",
+"cafe",
+2
+]
+],
+"s_jigoku": [
+[
+"c:musubino",
+"cafe",
+13
+]
+],
+"s_kannawa": [
+[
+"c:musubino",
+"cafe",
+3
+]
+],
+"s_futamigaura": [
+[
+"c:sunset",
+"cafe",
+8
+]
+],
+"odori": [
+[
+"c:kitakaro",
+"cafe",
+5
+],
+[
+"c:kahisakan",
+"cafe",
+13
+]
+],
+"clock": [
+[
+"c:kahisakan",
+"cafe",
+5
+],
+[
+"c:kitakaro",
+"cafe",
+6
+]
+],
+"s_tvtower": [
+[
+"c:kahisakan",
+"cafe",
+1
+],
+[
+"c:kitakaro",
+"cafe",
+10
+]
+],
+"s_tanukikoji": [
+[
+"c:kahisakan",
+"cafe",
+9
+]
+],
+"s_susukino": [
+[
+"c:kahisakan",
+"cafe",
+10
+]
+],
+"s_nijo_market": [
+[
+"c:kahisakan",
+"cafe",
+5
+]
+],
+"s_akarenga_sp": [
+[
+"c:kitakaro",
+"cafe",
+4
+]
+],
+"snowfes": [
+[
+"c:kitakaro",
+"cafe",
+5
+]
+],
+"s_sakaimachi": [
+[
+"c:kitaichihall",
+"cafe",
+6
+]
+],
+"s_kitaichi": [
+[
+"c:kitaichihall",
+"cafe",
+1
+]
+],
+"otaru": [
+[
+"c:amato",
+"cafe",
+9
+]
+],
+"s_otarucanal_night": [
+[
+"c:amato",
+"cafe",
+9
+]
+],
+"yukiakari": [
+[
+"c:amato",
+"cafe",
+8
+]
+],
+"s_hokudai": [
+[
+"c:hokudai",
+"cafe",
+8
+]
+],
+"s_jrtower": [
+[
+"c:hokudai",
+"cafe",
+10
+]
+],
+"s_goryokaku": [
+[
+"c:rokkatei",
+"cafe",
+5
+]
+],
+"s_motomachi": [
+[
+"c:kyuchaya",
+"cafe",
+5
+]
+],
+"s_kanemori": [
+[
+"c:kyuchaya",
+"cafe",
+1
+]
+],
+"s_yunokawa": [
+[
+"c:kikuchi",
+"cafe",
+11
+]
+],
+"s_ningle": [
+[
+"c:tokei",
+"cafe",
+-1
+]
+],
+"shuri": [
+[
+"c:kari",
+"cafe",
+8
+]
+],
+"s_shurijo_stone": [
+[
+"c:kari",
+"cafe",
+8
+]
+],
+"s_tsuboya": [
+[
+"c:uchina",
+"cafe",
+1
+]
+],
+"s_makishi": [
+[
+"c:uchina",
+"cafe",
+7
+]
+],
+"kokusai": [
+[
+"c:uchina",
+"cafe",
+10
+]
+],
+"s_kourijima": [
+[
+"c:fukurubi",
+"cafe",
+6
+]
+],
+"s_taketomi": [
+[
+"c:haaya",
+"cafe",
+3
+]
+],
+"n_osu": [
+[
+"c:konparu",
+"cafe",
+4
+]
+],
+"n_mirai": [
+[
+"c:kato",
+"cafe",
+4
+]
+],
+"n_tokugawa": [
+[
+"c:sozanso",
+"cafe",
+1
+]
+],
+"n_shirakawa": [
+[
+"c:ochudo",
+"cafe",
+2
+]
+],
+"n_wada": [
+[
+"c:ochudo",
+"cafe",
+5
+]
+],
+"h_dome": [
+[
+"c:andersen",
+"cafe",
+9
+]
+],
+"h_peacepark": [
+[
+"c:andersen",
+"cafe",
+9
+]
+],
+"h_museum": [
+[
+"c:andersen",
+"cafe",
+10
+]
+],
+"h_orizuru": [
+[
+"c:andersen",
+"cafe",
+8
+]
+],
+"h_itsukushima": [
+[
+"c:itsuki",
+"cafe",
+2
+]
+],
+"h_daishoin": [
+[
+"c:itsuki",
+"cafe",
+7
+]
+],
+"h_senkoji": [
+[
+"c:hanutei",
+"cafe",
+4
+]
+],
+"h_nekonohosomichi": [
+[
+"c:hanutei",
+"cafe",
+2
+]
+],
+"h_bikan": [
+[
+"c:kurashikicoffee",
+"cafe",
+1
+],
+[
+"c:miyake",
+"cafe",
+1
+],
+[
+"c:elgreco",
+"cafe",
+2
+],
+[
+"1280",
+"cafe",
+2
+]
+],
+"h_ohara": [
+[
+"c:elgreco",
+"cafe",
+1
+],
+[
+"c:kurashikicoffee",
+"cafe",
+2
+],
+[
+"c:miyake",
+"cafe",
+3
+],
+[
+"1280",
+"cafe",
+3
+]
+],
+"h_ivy": [
+[
+"c:kurashikicoffee",
+"cafe",
+3
+],
+[
+"c:miyake",
+"cafe",
+4
+],
+[
+"1280",
+"cafe",
+5
+],
+[
+"c:elgreco",
+"cafe",
+6
+]
+],
+"k_ritsurin": [
+[
+"c:kikugetsu",
+"cafe",
+0
+]
+],
+"k_yashima": [
+[
+"c:reigan",
+"cafe",
+4
+]
+],
+"n_jinya": [
+[
+"1138",
+"cafe",
+4
+]
+],
+"n_sanmachi": [
+[
+"1138",
+"cafe",
+2
+]
+],
+"n_asaichi": [
+[
+"1138",
+"cafe",
+3
+]
+],
+"n_inuyamajo": [
+[
+"1088",
+"cafe",
+10
+]
+],
+"n_jokamachi": [
+[
+"1088",
+"cafe",
+4
+]
+],
+"k_iepro": [
+[
+"1356",
+"cafe",
+4
+]
+],
+"s_sankeien": [
+[
+"n:karigane",
+"cafe",
 0
 ]
 ]

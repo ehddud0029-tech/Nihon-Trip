@@ -1,4 +1,7 @@
 들르는 곳 주변 맛집	ร้านอาหารใกล้จุดที่แวะวันนี้
+들르는 곳 주변 맛집·카페	ร้านอาหารและคาเฟ่ใกล้จุดที่แวะวันนี้
+들르는 곳 주변 카페	คาเฟ่ใกล้จุดที่แวะวันนี้
+같은 호텔 부지	ในบริเวณโรงแรมเดียวกัน
 관광지 안	ในสถานที่
 도보 시간은 직선거리로 어림한 값이에요. 쉬는 날과 영업시간은 가기 전에 확인하세요.	เวลาเดินเป็นค่าประมาณจากระยะเส้นตรง โปรดตรวจสอบวันหยุดและเวลาเปิดก่อนไป
 도보 1분	เดิน 1 นาที
@@ -10,6 +13,8 @@
 도보 11분	เดิน 11 นาที
 도보 12분	เดิน 12 นาที
 도보 13분	เดิน 13 นาที
+도보 14분	เดิน 14 นาที
+도보 16분	เดิน 16 นาที
 로쿠린샤 도쿄 소라마치점	Rokurinsha Tokyo Solamachi
 아후리 하라주쿠	AFURI Harajuku
 아후리 나카메구로	AFURI Nakameguro
@@ -58,6 +63,74 @@
 니쿠노 스즈키	Niku no Suzuki
 야마모토 멘조	Yamamoto Menzo
 고짱 우동	Ko-chan Udon
+커피 덴고쿠	Coffee Tengoku
+펠리컨 카페	Pelican Cafe
+사쿠라이 호지차 연구소	Sakurai Japanese Tea Experience
+차테이 하토	Chatei Hatou
+다지마야 커피점 본점	Tajimaya Coffee Main Shop
+센리켄	Senriken
+나카지마노오차야	Nakajima-no-ochaya
+도라야 도쿄	Toraya Tokyo
+커피 오조	Coffee Oujou
+가야바 커피	Kayaba Coffee
+다케무라	Takemura
+이와타 커피점	Iwata Coffee
+칸논 커피 가마쿠라	Kannon Coffee Kamakura
+론카페 에노시마 본점	LONCAFE Enoshima
+커피하우스 더 카페 (호텔 뉴그랜드)	Coffee House The Cafe (Hotel New Grand)
+차노 지모토	Cha no Chimoto
+살롱 드 테 로자주	Salon de thé Rosage
+오니버스 커피 나카메구로	Onibus Coffee Nakameguro
+이부키 커피점 구로몬 본점	Ibuki Coffee
+준킷사 아메리칸	Kissa American
+마루후쿠 커피점 센니치마에 본점	Marufuku Coffee Sennichimae
+킷사 도레미	Kissa Doremi
+이나리 사료	Inari Saryo
+가사기야	Kasagiya
+가기젠 요시후사 시조 본점	Kagizen Yoshifusa
+프랑수아 킷사시쓰	Salon de thé François
+카페 야마네코켄	Cafe Yamaneko
+빵과 에스프레소와 아라시야마 정원	Bread, Espresso & Arashiyama Garden
+고토키키 차야	Kotokiki Chaya
+라 부아튀르	La Voiture
+미즈야 차야	Mizuya Chaya
+가시야	Kashiya
+기타노자카 니시무라 커피점	Kitanozaka Nishimura Coffee
+모토마치 산토스	Motomachi Santos
+카페 드 보	Café de Beau
+오호리 테라스	Ohori Terrace
+커피 비미	Coffee Bimi
+가사노야	Kasanoya
+스즈카케 본점	Suzukake Main Shop
+마누 커피 다이묘점	Manu Coffee Daimyo
+사보 덴조사지키	Tenjosajiki
+고코치 카페 무스비노	Kokochi Cafe Musubino
+비치 카페 선셋	Beach Cafe SUNSET
+고히사칸 오도리점	Kohi Sakan Odori
+기타카로 삿포로 본관	Kitakaro Sapporo Honkan
+기타이치 홀	Kitaichi Hall
+아마토	Amato
+홋카이도대학 마르쉐 카페	Hokudai Marche Café & Labo
+롯카테이 고료카쿠점	Rokkatei Goryokaku
+사보 규차야테이	Kyu-Chayatei
+커피룸 기쿠치	Coffee Room Kikuchi
+커피 모리노토케이	Mori no Tokei
+부쿠부쿠차 가리	Bukubuku-cha Kari
+우치나 차야 부쿠부쿠	Uchina Chaya Bukubuku
+카페 후쿠루비	Cafe Fukurubi
+하야 나고미 카페	HaaYa Nagomi Cafe
+콤파루 오스 본점	Konparu Osu
+가토 커피점	Kato Coffee
+소잔소	Sozanso
+킷사 오치우도	Ochudo
+히로시마 안데르센	Hiroshima Andersen
+이쓰키 커피 미야지마	Itsuki Coffee Miyajima
+한우테이	Hanutei
+엘 그레코	El Greco
+구라시키 커피관	Kurashiki Coffee-kan
+미야케 상점	Miyake Shoten
+기쿠게쓰테이	Kikugetsu-tei
+레이간 차야	Reigan Chaya
 유자 시오 라멘	ราเม็งเกลือยูซุ
 비건 라멘	ราเม็งวีแกน
 라멘 가게 6곳이 모인 곳	รวมร้านราเม็ง 6 ร้าน
@@ -82,3 +155,46 @@
 붕장어 덮밥	ข้าวหน้าปลาไหลทะเล
 멘치카츠	เมนจิคัตสึ
 노코 우동	โนโกะอุด้ง
+숯불 토스트	ขนมปังปิ้งเตาถ่าน
+일본차 코스	คอร์สชาญี่ปุ่น
+옛날식 다방 커피	กาแฟร้านคิสสะแบบดั้งเดิม
+양갱 등 화과자	โยคังและขนมวากาชิ
+달걀 샌드위치	แซนด์วิชไข่
+프렌치토스트	เฟรนช์โทสต์
+나폴리탄 스파게티	สปาเกตตีนาโปลิตัน
+호숫가 케이크와 홍차	เค้กและชาริมทะเลสาบ
+직접 볶은 커피	กาแฟคั่วเอง
+과일을 올린 수제 푸딩	พุดดิ้งโฮมเมดราดผลไม้
+이나리 파르페	พาร์เฟต์อินาริ
+오하기와 단팥죽	โอฮากิและซุปถั่วแดง
+구즈키리 (칡 국수 디저트)	คุซึคิริ (เส้นแป้งคุซึ)
+와플과 수제 푸딩	วาฟเฟิลและพุดดิ้งโฮมเมด
+구즈야키 (칡 전분 화과자)	คุซึยากิ (ขนมแป้งคุซึ)
+초가지붕 고택의 빵과 커피	ขนมปังและกาแฟในบ้านโบราณ
+타르트 타탱	ทาร์ตตาแต็ง
+초가지붕 찻집	โรงน้ำชาหลังคามุงจาก
+아리마 롤케이크	โรลเค้กอาริมะ
+야메차와 정원 풍경	ชายาเมะและวิวสวน
+대불 쿠키를 올린 크레페	เครปคุกกี้พระใหญ่
+화과자점의 파르페	พาร์เฟต์ร้านขนมวากาชิ
+다락방 찻집의 커피	กาแฟในห้องใต้หลังคา
+오래된 건물의 카페 식사	อาหารคาเฟ่ในอาคารเก่า
+바다가 보이는 카페	คาเฟ่วิวทะเล
+옛 도서관 건물의 케이크	เค้กในอาคารหอสมุดเก่า
+석유램프 불빛 카페	คาเฟ่แสงตะเกียงน้ำมัน
+크림 젠자이	ครีมเซ็นไซ
+홋카이도 유제품 카페	คาเฟ่ผลิตภัณฑ์นมฮอกไกโด
+홋카이도 과자와 커피	ขนมฮอกไกโดและกาแฟ
+모카 소프트아이스크림	ซอฟต์เสิร์ฟมอคค่า
+원두를 직접 갈아 마시는 커피	กาแฟที่บดเมล็ดเอง
+부쿠부쿠차 (거품 차)	บุกุบุกุฉะ (ชาฟอง)
+붉은 기와 마을 전망 카페	คาเฟ่วิวหมู่บ้านหลังคาแดง
+새우튀김 샌드위치	แซนด์วิชกุ้งทอด
+나고야식 모닝 세트	ชุดอาหารเช้าสไตล์นาโกย่า
+정원 옆 고택 카페	คาเฟ่ในบ้านเก่าข้างสวน
+화롯가 단팥죽	ซุปถั่วแดงข้างเตาอิโรริ
+노포 빵집의 카페	คาเฟ่ในร้านเบเกอรี่เก่าแก่
+전통 상가 주택 카페	คาเฟ่ในบ้านมาจิยะ
+호수가 보이는 카페	คาเฟ่วิวทะเลสาบ
+고이코마치 당고	โคอิโคมาจิดังโงะ
+행복 푸딩	พุดดิ้งแห่งความสุข

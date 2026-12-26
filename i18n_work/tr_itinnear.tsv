@@ -1,4 +1,7 @@
 들르는 곳 주변 맛집	Where to eat near today's stops	立ち寄り先周辺のおすすめ店	Dónde comer cerca de las visitas del día	Où manger près des visites du jour
+들르는 곳 주변 맛집·카페	Restaurants and cafés near today's stops	立ち寄り先周辺のお店・カフェ	Restaurantes y cafés cerca de las visitas del día	Restaurants et cafés près des visites du jour
+들르는 곳 주변 카페	Cafés near today's stops	立ち寄り先周辺のカフェ	Cafés cerca de las visitas del día	Cafés près des visites du jour
+같은 호텔 부지	Same hotel grounds	同じホテルの敷地内	En el mismo hotel	Même domaine hôtelier
 관광지 안	On site	施設内	En el recinto	Sur place
 도보 시간은 직선거리로 어림한 값이에요. 쉬는 날과 영업시간은 가기 전에 확인하세요.	Walking times are estimates based on straight-line distance. Check closing days and hours before you go.	徒歩時間は直線距離からの目安です。定休日と営業時間は行く前にご確認ください。	Los tiempos a pie son estimaciones según la distancia en línea recta. Consulta los días de cierre y el horario antes de ir.	Les temps à pied sont estimés à vol d'oiseau. Vérifiez les jours de fermeture et les horaires avant d'y aller.
 도보 1분	1 min walk	徒歩1分	1 min a pie	1 min à pied
@@ -10,6 +13,8 @@
 도보 11분	11 min walk	徒歩11分	11 min a pie	11 min à pied
 도보 12분	12 min walk	徒歩12分	12 min a pie	12 min à pied
 도보 13분	13 min walk	徒歩13分	13 min a pie	13 min à pied
+도보 14분	14 min walk	徒歩14分	14 min a pie	14 min à pied
+도보 16분	16 min walk	徒歩16分	16 min a pie	16 min à pied
 로쿠린샤 도쿄 소라마치점	Rokurinsha Tokyo Solamachi	六厘舎 東京ソラマチ店	Rokurinsha Tokyo Solamachi	Rokurinsha Tokyo Solamachi
 아후리 하라주쿠	AFURI Harajuku	AFURI 原宿	AFURI Harajuku	AFURI Harajuku
 아후리 나카메구로	AFURI Nakameguro	AFURI 中目黒	AFURI Nakameguro	AFURI Nakameguro
@@ -58,6 +63,74 @@
 니쿠노 스즈키	Niku no Suzuki	肉のすずき	Niku no Suzuki	Niku no Suzuki
 야마모토 멘조	Yamamoto Menzo	山元麺蔵	Yamamoto Menzo	Yamamoto Menzo
 고짱 우동	Ko-chan Udon	耕ちゃんうどん	Ko-chan Udon	Ko-chan Udon
+커피 덴고쿠	Coffee Tengoku	珈琲 天国	Coffee Tengoku	Coffee Tengoku
+펠리컨 카페	Pelican Cafe	ペリカンカフェ	Pelican Cafe	Pelican Cafe
+사쿠라이 호지차 연구소	Sakurai Japanese Tea Experience	櫻井焙茶研究所	Sakurai Japanese Tea Experience	Sakurai Japanese Tea Experience
+차테이 하토	Chatei Hatou	茶亭 羽當	Chatei Hatou	Chatei Hatou
+다지마야 커피점 본점	Tajimaya Coffee Main Shop	但馬屋珈琲店 本店	Tajimaya Coffee Main Shop	Tajimaya Coffee Main Shop
+센리켄	Senriken	センリ軒	Senriken	Senriken
+나카지마노오차야	Nakajima-no-ochaya	中島の御茶屋	Nakajima-no-ochaya	Nakajima-no-ochaya
+도라야 도쿄	Toraya Tokyo	TORAYA TOKYO	Toraya Tokyo	Toraya Tokyo
+커피 오조	Coffee Oujou	珈琲 王城	Coffee Oujou	Coffee Oujou
+가야바 커피	Kayaba Coffee	カヤバ珈琲	Kayaba Coffee	Kayaba Coffee
+다케무라	Takemura	竹むら	Takemura	Takemura
+이와타 커피점	Iwata Coffee	イワタコーヒー店	Iwata Coffee	Iwata Coffee
+칸논 커피 가마쿠라	Kannon Coffee Kamakura	KANNON COFFEE kamakura	Kannon Coffee Kamakura	Kannon Coffee Kamakura
+론카페 에노시마 본점	LONCAFE Enoshima	LONCAFE 湘南江の島本店	LONCAFE Enoshima	LONCAFE Enoshima
+커피하우스 더 카페 (호텔 뉴그랜드)	Coffee House The Cafe (Hotel New Grand)	コーヒーハウス ザ・カフェ	Coffee House The Cafe (Hotel New Grand)	Coffee House The Cafe (Hotel New Grand)
+차노 지모토	Cha no Chimoto	茶のちもと	Cha no Chimoto	Cha no Chimoto
+살롱 드 테 로자주	Salon de thé Rosage	サロン・ド・テ ロザージュ	Salon de thé Rosage	Salon de thé Rosage
+오니버스 커피 나카메구로	Onibus Coffee Nakameguro	ONIBUS COFFEE 中目黒	Onibus Coffee Nakameguro	Onibus Coffee Nakameguro
+이부키 커피점 구로몬 본점	Ibuki Coffee	伊吹珈琲店 黒門本店	Ibuki Coffee	Ibuki Coffee
+준킷사 아메리칸	Kissa American	純喫茶 アメリカン	Kissa American	Kissa American
+마루후쿠 커피점 센니치마에 본점	Marufuku Coffee Sennichimae	丸福珈琲店 千日前本店	Marufuku Coffee Sennichimae	Marufuku Coffee Sennichimae
+킷사 도레미	Kissa Doremi	喫茶ドレミ	Kissa Doremi	Kissa Doremi
+이나리 사료	Inari Saryo	稲荷茶寮	Inari Saryo	Inari Saryo
+가사기야	Kasagiya	かさぎ屋	Kasagiya	Kasagiya
+가기젠 요시후사 시조 본점	Kagizen Yoshifusa	鍵善良房 四条本店	Kagizen Yoshifusa	Kagizen Yoshifusa
+프랑수아 킷사시쓰	Salon de thé François	フランソア喫茶室	Salon de thé François	Salon de thé François
+카페 야마네코켄	Cafe Yamaneko	カフェ山猫軒	Cafe Yamaneko	Cafe Yamaneko
+빵과 에스프레소와 아라시야마 정원	Bread, Espresso & Arashiyama Garden	パンとエスプレッソと嵐山庭園	Bread, Espresso & Arashiyama Garden	Bread, Espresso & Arashiyama Garden
+고토키키 차야	Kotokiki Chaya	琴きき茶屋	Kotokiki Chaya	Kotokiki Chaya
+라 부아튀르	La Voiture	ラ・ヴァチュール	La Voiture	La Voiture
+미즈야 차야	Mizuya Chaya	水谷茶屋	Mizuya Chaya	Mizuya Chaya
+가시야	Kashiya	樫舎	Kashiya	Kashiya
+기타노자카 니시무라 커피점	Kitanozaka Nishimura Coffee	北野坂にしむら珈琲店	Kitanozaka Nishimura Coffee	Kitanozaka Nishimura Coffee
+모토마치 산토스	Motomachi Santos	元町サントス	Motomachi Santos	Motomachi Santos
+카페 드 보	Café de Beau	カフェ・ド・ボウ	Café de Beau	Café de Beau
+오호리 테라스	Ohori Terrace	大濠テラス	Ohori Terrace	Ohori Terrace
+커피 비미	Coffee Bimi	珈琲美美	Coffee Bimi	Coffee Bimi
+가사노야	Kasanoya	かさの家	Kasanoya	Kasanoya
+스즈카케 본점	Suzukake Main Shop	鈴懸 本店	Suzukake Main Shop	Suzukake Main Shop
+마누 커피 다이묘점	Manu Coffee Daimyo	マヌコーヒー 大名店	Manu Coffee Daimyo	Manu Coffee Daimyo
+사보 덴조사지키	Tenjosajiki	茶房 天井棧敷	Tenjosajiki	Tenjosajiki
+고코치 카페 무스비노	Kokochi Cafe Musubino	ここちカフェ むすびの	Kokochi Cafe Musubino	Kokochi Cafe Musubino
+비치 카페 선셋	Beach Cafe SUNSET	Beach Cafe SUNSET	Beach Cafe SUNSET	Beach Cafe SUNSET
+고히사칸 오도리점	Kohi Sakan Odori	可否茶館 大通店	Kohi Sakan Odori	Kohi Sakan Odori
+기타카로 삿포로 본관	Kitakaro Sapporo Honkan	北菓楼 札幌本館	Kitakaro Sapporo Honkan	Kitakaro Sapporo Honkan
+기타이치 홀	Kitaichi Hall	北一ホール	Kitaichi Hall	Kitaichi Hall
+아마토	Amato	あまとう	Amato	Amato
+홋카이도대학 마르쉐 카페	Hokudai Marche Café & Labo	北大マルシェ Café&Labo	Hokudai Marche Café & Labo	Hokudai Marche Café & Labo
+롯카테이 고료카쿠점	Rokkatei Goryokaku	六花亭 五稜郭店	Rokkatei Goryokaku	Rokkatei Goryokaku
+사보 규차야테이	Kyu-Chayatei	茶房 旧茶屋亭	Kyu-Chayatei	Kyu-Chayatei
+커피룸 기쿠치	Coffee Room Kikuchi	コーヒールームきくち	Coffee Room Kikuchi	Coffee Room Kikuchi
+커피 모리노토케이	Mori no Tokei	珈琲 森の時計	Mori no Tokei	Mori no Tokei
+부쿠부쿠차 가리	Bukubuku-cha Kari	ぶくぶく茶 嘉例	Bukubuku-cha Kari	Bukubuku-cha Kari
+우치나 차야 부쿠부쿠	Uchina Chaya Bukubuku	うちなー茶屋 ぶくぶく	Uchina Chaya Bukubuku	Uchina Chaya Bukubuku
+카페 후쿠루비	Cafe Fukurubi	CAFE フクルビ	Cafe Fukurubi	Cafe Fukurubi
+하야 나고미 카페	HaaYa Nagomi Cafe	HaaYa nagomi-cafe	HaaYa Nagomi Cafe	HaaYa Nagomi Cafe
+콤파루 오스 본점	Konparu Osu	コンパル 大須本店	Konparu Osu	Konparu Osu
+가토 커피점	Kato Coffee	加藤珈琲店	Kato Coffee	Kato Coffee
+소잔소	Sozanso	蘇山荘	Sozanso	Sozanso
+킷사 오치우도	Ochudo	喫茶 落人	Ochudo	Ochudo
+히로시마 안데르센	Hiroshima Andersen	広島アンデルセン	Hiroshima Andersen	Hiroshima Andersen
+이쓰키 커피 미야지마	Itsuki Coffee Miyajima	伊都岐珈琲 宮島	Itsuki Coffee Miyajima	Itsuki Coffee Miyajima
+한우테이	Hanutei	帆雨亭	Hanutei	Hanutei
+엘 그레코	El Greco	エル・グレコ	El Greco	El Greco
+구라시키 커피관	Kurashiki Coffee-kan	倉敷珈琲館	Kurashiki Coffee-kan	Kurashiki Coffee-kan
+미야케 상점	Miyake Shoten	三宅商店	Miyake Shoten	Miyake Shoten
+기쿠게쓰테이	Kikugetsu-tei	掬月亭	Kikugetsu-tei	Kikugetsu-tei
+레이간 차야	Reigan Chaya	れいがん茶屋	Reigan Chaya	Reigan Chaya
 유자 시오 라멘	Yuzu salt ramen	柚子塩らーめん	Ramen de sal y yuzu	Ramen au sel et yuzu
 비건 라멘	Vegan ramen	ヴィーガンラーメン	Ramen vegano	Ramen végan
 라멘 가게 6곳이 모인 곳	Six ramen shops in one hall	ラーメン店6軒の集合施設	Seis locales de ramen juntos	Six restaurants de ramen réunis
@@ -82,3 +155,46 @@
 붕장어 덮밥	Conger eel rice (anago-meshi)	あなごめし	Arroz con congrio (anago-meshi)	Riz au congre (anago-meshi)
 멘치카츠	Menchi-katsu (fried minced meat)	メンチカツ	Menchi-katsu (carne picada frita)	Menchi-katsu (viande hachée panée)
 노코 우동	Noko udon	能古うどん	Noko udon	Noko udon
+숯불 토스트	Charcoal-grilled toast	炭火焼きトースト	Tostada a la brasa	Toast grillé au charbon
+일본차 코스	Japanese tea course	日本茶のコース	Degustación de té japonés	Dégustation de thés japonais
+옛날식 다방 커피	Classic kissaten coffee	昔ながらの喫茶店コーヒー	Café de cafetería clásica	Café de kissaten à l'ancienne
+양갱 등 화과자	Yokan and other wagashi	羊羹などの和菓子	Yokan y otros wagashi	Yokan et autres wagashi
+달걀 샌드위치	Egg sandwich	たまごサンド	Sándwich de huevo	Sandwich aux œufs
+프렌치토스트	French toast	フレンチトースト	Tostadas francesas	Pain perdu
+나폴리탄 스파게티	Napolitan spaghetti	ナポリタン	Espaguetis napolitan	Spaghetti napolitan
+호숫가 케이크와 홍차	Lakeside cake and tea	湖畔のケーキと紅茶	Pasteles y té junto al lago	Gâteaux et thé au bord du lac
+직접 볶은 커피	House-roasted coffee	自家焙煎コーヒー	Café de tueste propio	Café torréfié maison
+과일을 올린 수제 푸딩	Homemade pudding topped with fruit	プリンローヤル	Flan casero con frutas	Flan maison garni de fruits
+이나리 파르페	Inari parfait	稲荷パフェ	Parfait Inari	Parfait Inari
+오하기와 단팥죽	Ohagi and sweet bean soup	おはぎとぜんざい	Ohagi y sopa dulce de judías	Ohagi et soupe de haricots sucrée
+구즈키리 (칡 국수 디저트)	Kuzukiri (kudzu noodles)	くずきり	Kuzukiri (fideos dulces de kudzu)	Kuzukiri (nouilles de kudzu)
+와플과 수제 푸딩	Waffles and homemade pudding	ワッフルと手作りプリン	Gofres y flan casero	Gaufres et flan maison
+구즈야키 (칡 전분 화과자)	Kuzuyaki (kudzu starch wagashi)	葛焼き	Kuzuyaki (wagashi de kudzu)	Kuzuyaki (wagashi au kudzu)
+초가지붕 고택의 빵과 커피	Bakery café in a historic thatched house	茅葺き古民家のパンとコーヒー	Pan y café en una casa histórica	Pain et café dans une maison ancienne
+타르트 타탱	Tarte Tatin	タルトタタン	Tarta Tatin	Tarte Tatin
+초가지붕 찻집	Thatched-roof teahouse	茅葺き屋根の茶屋	Casa de té con techo de paja	Maison de thé au toit de chaume
+아리마 롤케이크	Arima roll cake	有馬ロール	Rollo de bizcocho Arima	Roulé d'Arima
+야메차와 정원 풍경	Yame tea with a garden view	八女茶と庭園の眺め	Té de Yame con vistas al jardín	Thé de Yame avec vue sur le jardin
+대불 쿠키를 올린 크레페	Crepe topped with a Great Buddha cookie	大仏ビスケットのクレープ	Crepe con galleta del Gran Buda	Crêpe au biscuit Grand Bouddha
+화과자점의 파르페	Parfait by a wagashi maker	和菓子店のパフェ	Parfait de pastelería japonesa	Parfait d'un maître wagashi
+다락방 찻집의 커피	Coffee in an attic tearoom	屋根裏の喫茶室のコーヒー	Café en un salón abuhardillado	Café dans un salon sous les combles
+오래된 건물의 카페 식사	Café meals in an old building	古い建物のカフェごはん	Comida de café en un edificio antiguo	Repas de café dans un bâtiment ancien
+바다가 보이는 카페	Café with a sea view	海が見えるカフェ	Café con vistas al mar	Café avec vue sur la mer
+옛 도서관 건물의 케이크	Cakes in a former library	旧図書館の建物でケーキ	Pasteles en una antigua biblioteca	Gâteaux dans une ancienne bibliothèque
+석유램프 불빛 카페	Oil-lamp-lit café	石油ランプの灯るカフェ	Café iluminado con lámparas de aceite	Café éclairé aux lampes à pétrole
+크림 젠자이	Cream zenzai	クリームぜんざい	Zenzai con helado	Zenzai à la crème glacée
+홋카이도 유제품 카페	Hokkaido dairy café	北海道の乳製品カフェ	Café de lácteos de Hokkaido	Café aux produits laitiers de Hokkaido
+홋카이도 과자와 커피	Hokkaido sweets and coffee	北海道のお菓子とコーヒー	Dulces de Hokkaido y café	Douceurs de Hokkaido et café
+모카 소프트아이스크림	Mocha soft serve	モカソフト	Helado suave de moca	Glace à l'italienne au moka
+원두를 직접 갈아 마시는 커피	Coffee you grind yourself	自分で豆を挽くコーヒー	Café que mueles tú mismo	Café à moudre soi-même
+부쿠부쿠차 (거품 차)	Bukubuku-cha (foam-topped tea)	ぶくぶく茶	Bukubuku-cha (té con espuma)	Bukubuku-cha (thé à la mousse)
+붉은 기와 마을 전망 카페	Café overlooking red-tiled roofs	赤瓦の集落を望むカフェ	Café con vistas a tejados rojos	Café avec vue sur les toits rouges
+새우튀김 샌드위치	Fried shrimp sandwich	エビフライサンド	Sándwich de langostino frito	Sandwich aux crevettes frites
+나고야식 모닝 세트	Nagoya-style breakfast set	名古屋モーニング	Desayuno al estilo de Nagoya	Petit-déjeuner façon Nagoya
+정원 옆 고택 카페	Café in a historic house by the garden	庭園そばの邸宅カフェ	Café en una mansión junto al jardín	Café dans une demeure près du jardin
+화롯가 단팥죽	Sweet bean soup by the hearth	囲炉裏端のぜんざい	Sopa dulce de judías junto al hogar	Soupe de haricots sucrée au coin de l'âtre
+노포 빵집의 카페	Café in a landmark bakery	老舗ベーカリーのカフェ	Café de una panadería histórica	Café d'une boulangerie historique
+전통 상가 주택 카페	Café in a traditional townhouse	町家カフェ	Café en una casa tradicional	Café dans une maison de ville traditionnelle
+호수가 보이는 카페	Café with a lake view	湖が見えるカフェ	Café con vistas al lago	Café avec vue sur le lac
+고이코마치 당고	Koikomachi dango	恋小町だんご	Dango Koikomachi	Dango Koikomachi
+행복 푸딩	Happy pudding	しあわせプリン	Flan de la felicidad	Flan du bonheur
