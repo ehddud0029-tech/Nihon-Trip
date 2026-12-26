@@ -71,6 +71,7 @@ MONTH = {
 # 추천 일정: 일정 key(앞부분) 또는 도시 → 투어 목록
 ITIN = {
  "hakone": ["hakone", "fuji"], "tokyo-fuji": ["fuji", "hakone", "disney"], "fuji-day": ["fuji", "hakone"],
+ "tokyo-sakura": ["skytree", "shibuyasky", "fuji"], "osaka-kyoto-sakura": ["kimono", "umedasky", "amazing"], "fukuoka-sakura": ["fukuokatower"],
  "kyoto": ["kimono", "kyotonara"], "nara": ["kyotonara", "amazing"], "kobe": ["amazing", "usj"],
  "takamatsu": ["naoshima"], "matsuyama": ["matsuyama"], "takayama": ["shirakawago", "nagoya"],
  "sapporo-winter": ["bieiwinter", "sapporoski", "otaru"], "sapporo-snowfes": ["shikotsu", "otaru", "bieiwinter"],
