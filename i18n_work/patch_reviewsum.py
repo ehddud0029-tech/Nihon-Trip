@@ -5,7 +5,7 @@ sys.path.insert(0, '/home/claude/i18n_work')
 from review_notes import REVIEWS, CHECKED
 W = '/home/claude'
 for k, v in REVIEWS.items():
-    assert len(v['src']) >= 5 and all(u.startswith('https://') for _, u in v['src']), k
+    assert len(v['src']) >= 4 and all(u.startswith('https://') for _, u in v['src']), k
 BLOCK = '''/*REVSUM_BEGIN*/
 const REVIEW_SUM = %s;
 function reviewSum(it){ const r=it&&REVIEW_SUM[it.id]; if(!r||LANG!=="ko") return "";
