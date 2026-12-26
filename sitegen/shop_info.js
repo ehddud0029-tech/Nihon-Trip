@@ -31,13 +31,14 @@ const SHOP_INFO = {
  stellar:{tf:1,u:"https://www.stellarplace.net/",f:1},
  grandfront:{tf:1,u:"https://www.grandfront-osaka.jp/",f:1},
  p_meieki:{tf:1,u:"https://www.jr-takashimaya.co.jp/",f:1},
- marinoa:{tf:1,u:"https://www.marinoacity.com/",f:1},
+ marinoa:{u:"https://www.mitsui-shopping-park.com/mop/fukuoka/"},
  p_ekie:{tf:1,u:"https://www.ekie.jp/",f:1},
  tomita_shop:{u:"https://www.farm-tomita.co.jp/"},
  kyotostation:{tf:1}
 };
 /* 노출이 많은 장소의 추가 정보 (공식 사이트 기준, 2026년 11월). a=주소(일본어), w=가는 길 보충, fl=층별 구성, m=추가 소개 */
 const PLACE_PLUS = {
+ marinoa:{a:"福岡県福岡市西区小戸2-12ほか",w:"메이노하마역에서 버스로 약 10분 걸릴 예정이에요. 하카타역과 텐진역에서도 버스가 다닐 예정이에요.",m:"2024년 8월 18일에 문을 닫은 마리노아 시티 후쿠오카 자리에 새로 생기는 아웃렛이에요. 매장 약 220곳과 약 1,080석 푸드코트가 들어올 예정이에요."},
  yodobashi_umeda:{a:"大阪府大阪市北区大深町1-1",w:"JR 오사카역 미도스지 출구에서 걸어서 약 1분이에요."},
  yodobashi_shinjuku:{a:"東京都新宿区西新宿1-11-1",w:"JR 신주쿠역 서쪽 출구에서 걸어서 약 2분이에요."},
  iwataya:{a:"福岡県福岡市中央区天神2-5-35",w:"본관과 신관 두 건물로 나뉘어 있어요."},
