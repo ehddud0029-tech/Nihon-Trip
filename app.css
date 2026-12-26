@@ -1000,6 +1000,9 @@ a.area[aria-current="true"]{background:var(--shu);border-color:var(--shu);color:
 .ieat .ieatc em{grid-column:1;grid-row:2}.ieat .ieatc span{grid-column:2;grid-row:2}
 .ihot .ieatc span{grid-column:1;white-space:nowrap}.ihot .ieatc em{grid-column:2}
 .ieat .ieatc i,.ihot .ieatc i{grid-column:3;grid-row:1/span 2}}/*ADCOL_END*/
+/*INCSS*/.inear{gap:0}.inear .ieh{margin-bottom:4px}.inear .ineg{display:grid;gap:6px;padding:9px 0;border-top:1px solid var(--line)}.inear .inep{font-size:13px;font-weight:700;color:var(--ink-2)}
+.inear .ieatc i{font-size:12.5px;white-space:nowrap}.inear .inen{padding-top:8px;border-top:1px solid var(--line);color:var(--ink-2);font-size:11.5px;line-height:1.5}
+@media (max-width:640px){.inear .ineg{gap:10px}}/*INCSS_END*/
 /*ADNAME*/.ihot .ieatc em{grid-column:2/4}@media (max-width:640px){.ihot .ieatc em{grid-column:1/3}}
 /*POPCSS_BEGIN*/
 .brief.ball .popbox div{padding:0}
