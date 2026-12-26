@@ -1064,3 +1064,4 @@ a.area[aria-current="true"]{background:var(--shu);border-color:var(--shu);color:
 }
 @media (max-width:360px){.poptabs{gap:0}.poptabs button{font-size:13px;padding:10px 5px}.popheat thead th{font-size:10px}.popheat th:first-child{width:60px}}
 /*POPCSS_END*/
+/*RVCSS*/.rvsum{margin:18px 0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}.rvsum h4{margin:0;font-size:15px}.rvsum .rvby{margin:2px 0 10px;color:var(--ink-2);font-size:12.5px}.rvsum dl{display:grid;grid-template-columns:72px minmax(0,1fr);margin:0}.rvsum dt,.rvsum dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}.rvsum dt{font-weight:600;font-size:13.5px;line-height:1.7}.rvsum ul{margin:0;padding-left:16px}.rvsum li{line-height:1.7;font-size:14px}.rvsum .rvsrc{margin:0;padding-top:8px;border-top:1px solid var(--line);color:var(--ink-2);font-size:12px;overflow-wrap:anywhere}/*RVCSS_END*/
