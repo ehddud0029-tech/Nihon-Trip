@@ -3,6 +3,9 @@ if(((window.I18N&&window.I18N.lang)||"ko")!=="ko") GUIDE.secs = GUIDE.secs.filte
 const GKEYS = GUIDE.secs.map(s=>s.key);
 const GICON = {
   med:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
+  plane:'<path d="M21 3 3 10.5l6.5 3L12.5 20 21 3z"/><path d="M9.5 13.5 21 3"/>',
+  ship:'<path d="M4 15h16l-2.5 5h-11z"/><path d="M7 15V9h10v6M12 9V4"/>',
+  car:'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/>',
   passport:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
   yen:'<circle cx="12" cy="12" r="9"/><path d="M8.5 7.5 12 12l3.5-4.5M12 12v5M9 13h6M9 15.5h6"/>',
   signal:'<path d="M4 20v-3M9 20v-6M14 20v-9M19 20V5"/>',
@@ -21,7 +24,24 @@ const GICON = {
 };
 const gsvg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GICON[k]||GICON.list}</svg>`;
 const gsecHref = k => ROUTED ? window.NT_BASE + LPRE + `guide/${k}/` : "#guide";
+/*KWADS_BEGIN*/
+/* 항공권·배편 상품 (한국어만, i18n_work/patch_keywords.py). Trip.com 항공권 페이지 5곳은 2026-12-27 열리는 것 확인. 가격은 안 적음. */
+const FLIGHT_ADS = [["osaka","서울 → 오사카","seoul-to-osaka/airfares-sel-osa"],["tokyo","서울 → 도쿄","seoul-to-tokyo/airfares-sel-tyo"],["fukuoka","서울 → 후쿠오카","seoul-to-fukuoka/airfares-sel-fuk"],["hokkaido","서울 → 삿포로","seoul-to-sapporo/airfares-sel-spk"],["okinawa","서울 → 오키나와","seoul-to-okinawa/airfares-sel-oka"]];
+const flightU = p => "https://kr.trip.com/flights/"+p+"/?Allianceid=11318805&SID=338752058&trip_sub1=gonihon_flight";
+function flightCards(all){
+  return FLIGHT_ADS.filter(f=>all||dealCy(f[0])).map(f=>dealA(flightU(f[2]), `<span class="dlk"><span>항공권 · Trip.com</span></span><b>${esc(f[1])} 항공권</b><span class="dld">날짜를 고르면 항공사별 요금을 비교할 수 있어요.</span><span class="dlgo">Trip.com에서 보기 →</span>`)).join("");
+}
+function gAds(b){
+  if(((window.I18N&&window.I18N.lang)||"ko")!=="ko") return "";
+  const h = `<h4><span class="gbi">${gsvg(b.icon)}</span>${esc(b.h)}</h4>`;
+  if(b.k==="flight") return `<div class="gblk">${h}<div class="dlgrid">${flightCards(true)}</div><p class="adnote"><b>광고</b> Trip.com 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받아요.</p></div>`;
+  const p = typeof KLOOK!=="undefined" && klookOn() && KLOOK.camellia; if(!p) return "";
+  return `<div class="gblk">${h}<div class="dlgrid">${dealA(klookU(p.p), `<span class="dlk"><span>${esc(p.k)} · 클룩</span></span><b>${esc(p.n)}</b><span class="dld">${esc(p.d)}</span><span class="dlgo">클룩에서 보기 →</span>`)}</div><p class="adnote"><b>광고</b> ${KLOOK_NOTE}</p></div>`;
+}
+const gLinks = b => `<div class="gblk"><h4><span class="gbi">${gsvg(b.icon)}</span>${esc(b.h)}</h4><p class="kwl">${b.links.map(l=>`<a href="${ROUTED?window.NT_BASE+LPRE+l[0]:"#"}">${esc(l[1])} →</a>`).join("")}</p></div>`;
+/*KWADS_END*/
 function gBlock(b){
+  if(b.type==="links") return gLinks(b); if(b.type==="ads") return gAds(b);
   const h = `<h4><span class="gbi">${gsvg(b.icon||(b.type==="warn"?"warn":b.type==="steps"?"steps":b.type))}</span>${esc(b.h)}</h4>${b.sub?`<p class="gsub">${esc(b.sub)}</p>`:""}`;
   if(b.type==="steps") return `<div class="gblk">${h}<ol class="gsteps">${b.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>${(b.tips||[]).map(t=>`<p class="gtip">${esc(t)}</p>`).join("")}${b.link?`<p class="gfoot"><a href="${esc(b.link[0])}" target="_blank" rel="noopener">${esc(b.link[1])} ↗</a></p>`:""}</div>`;
   if(b.type==="ratio") return `<div class="gblk">${h}<div class="gratio">${b.bars.map(([l,v])=>`<div class="grow"><span class="gl">${esc(l)}</span><div class="gbar"><span class="gcard" style="width:${v}%"><b>${esc(b.cardL)}</b> <i>${v}%</i></span><span class="gcash" style="width:${100-v}%"><b>${esc(b.cashL)}</b> <i>${100-v}%</i></span></div></div>`).join("")}</div><ul class="gul">${b.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;

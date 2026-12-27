@@ -15,6 +15,8 @@ const KLOOK = {
   tokyopass:{city:"tokyo", p:"74574-klook-pass-greater-tokyo", k:"관광 패스", n:"클룩 도쿄 패스", d:"도쿄 명소 30여 곳 중 2~7곳을 골라 묶어 사는 패스예요. 명소마다 예약이 필요해요."},
   chiikawa:{city:"tokyo", p:"171099-chiikawa-park", k:"입장권", n:"치이카와 파크 티켓", d:"이케부쿠로에 있는 치이카와 실내 테마파크예요. 1~2시간이면 둘러봐요."},
   nex:{city:"tokyo", p:"173165-narita-express-n-ex-round-trip-train-ticket-narita-airport-tokyo", k:"공항 열차", n:"나리타 익스프레스(N'EX) 왕복 티켓", d:"나리타공항과 도쿄 시내를 지정석으로 오가는 JR 특급 왕복권이에요."},
+  tokyotower:{city:"tokyo", p:"4911-tokyo-tower-main-observatory-ticket-tokyo", k:"입장권", n:"도쿄 타워 전망대 티켓", d:"도쿄 시내를 내려다보는 붉은 탑의 전망대 입장권이에요."},
+  camellia:{city:"fukuoka", p:"92564-camellia-line-fukuoka-busan", k:"배편", n:"부산–후쿠오카 뉴카멜리아 편도 승선권", d:"출발지를 부산이나 후쿠오카로 고를 수 있어요. 객실 등급마다 값이 달라요."},
   joypass:{city:"osaka", p:"80315-have-fun-in-kansai-pass-one-week-free-pass-haruka", k:"관광 패스", n:"간사이 조이 패스", d:"오사카·교토 등 간사이 시설 중 3곳이나 6곳을 골라 들어가는 패스예요."},
   naniwa:{city:"osaka", p:"176566-osaka-dotonbori-river-cruise", k:"유람선", n:"도톤보리 나니와 관광선", d:"도톤보리강을 약 20분 동안 도는 배예요. 글리코 간판을 물 위에서 볼 수 있어요."},
   biovortex:{city:"kyoto", p:"167098-teamlab-kyoto", k:"입장권", n:"팀랩 바이오보텍스 교토 티켓", d:"교토역 남쪽에 있는 팀랩 전시관이에요. 1~2시간쯤 걸려요."},
@@ -32,10 +34,10 @@ const KLOOK = {
   safari:{city:"fukuoka", p:"214760-fukuoka-african-safari-yufuin-beppu-scenic-day-bus-tour", k:"투어", n:"아프리칸 사파리·유후인·벳푸 버스투어", d:"후쿠오카에서 출발하는 한국어 가이드 하루 투어예요. 사파리와 가마도 지옥 입장권이 들어 있어요."},
   kitakyu:{city:"fukuoka", p:"136535-all-seats-charged-wi-fi-karato-mojiko-kokura-fukuoka-bus-wakuwaku", k:"투어", n:"가라토 시장·모지코·고쿠라성 버스투어", d:"후쿠오카에서 출발해 시모노세키와 기타큐슈를 도는 한국어 가이드 투어예요."},
 };
-const KLOOK_ATTR = ["tokyopass","chiikawa","nex","joypass","naniwa","biovortex","torokko","marine","nakasu","goryokaku","jrhok","nagoyaaqua","junglia","okipass","pineapple"];
+const KLOOK_ATTR = ["tokyopass","tokyotower","chiikawa","nex","joypass","naniwa","biovortex","torokko","marine","nakasu","goryokaku","jrhok","nagoyaaqua","junglia","okipass","pineapple"];
 const KLOOK_TOUR = ["safari","kitakyu","hozu","yanagawa"];
 /* 그날 일정의 장소 → 상품 (걸어가거나 바로 옆에 있는 것만) */
-const KLOOK_SPOT = {arashiyama:["torokko","hozu"], dotonbori:["naniwa"], s_kyototower:["biovortex"], s_nakasu:["nakasu"], s_goryokaku:["goryokaku"]};
+const KLOOK_SPOT = {s_tokyotower:["tokyotower"], arashiyama:["torokko","hozu"], dotonbori:["naniwa"], s_kyototower:["biovortex"], s_nakasu:["nakasu"], s_goryokaku:["goryokaku"]};
 const KLOOK_CY = {kyoto:"osaka"}, KLOOK_NM = {kyoto:"교토"};   // 교토는 할인 예약에서 오사카 지역에 묶여 있음
 const KLOOK_NOTE = "클룩 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받아요.";
 const klookOn = () => !!KLOOK_AID && ((window.I18N&&window.I18N.lang)||"ko")==="ko";

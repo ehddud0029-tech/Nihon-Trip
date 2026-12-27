@@ -33,6 +33,7 @@ function dealsMeta(L){
     attractions:["일본 어트랙션 입장권 – 디즈니·USJ·팀랩·시부야 스카이","도쿄 디즈니 리조트, 유니버설 스튜디오 재팬, 팀랩, 시부야 스카이, 추라우미 수족관 입장권과 교통 패스."],
     tours:["일본 근교 투어·체험 – 후지산·교토·비에이·유후인","후지산 당일 투어, 교토·나라 투어, 기모노 체험, 비에이·후라노, 유후인·벳푸, 미야지마 투어 예약 링크."],
     pkg:["일본 패키지 여행 – 도쿄·오사카·후쿠오카·삿포로·오키나와·나고야","네이버 여행에서 고른 도쿄·후지산, 오사카·교토, 후쿠오카·규슈, 삿포로·홋카이도, 오키나와, 나고야 한국 출발 인기 패키지 여행 상품."],
+    air:["일본 항공권·부산 후쿠오카 배편 예약","서울에서 오사카·도쿄·후쿠오카·삿포로·오키나와로 가는 항공권과 부산–후쿠오카 배편 예약 링크."],
     esim:["일본 eSIM 특가 – 바로 개통되는 데이터 eSIM","QR로 바로 개통되는 일본 eSIM 특가와 eSIM·포켓와이파이·유심 비교."]},
    en:{"":["Japan Travel Deals – Hotels, Attraction Tickets, Tours & eSIM","Hotel deals in Tokyo, Osaka, Kyoto, Sapporo and Fukuoka, Disney, USJ and teamLab tickets, day tours from Tokyo and Kyoto, and Japan eSIM offers in one place."],
     stay:["Japan Hotel Deals – Discounted Stays by City","Hotel deals in Tokyo, Osaka, Kyoto, Nagoya, Sapporo and Fukuoka, plus recommended hotels near stations."],
@@ -48,8 +49,8 @@ R = [
  ('  if(seg[0]==="drink"){', '  if(seg[0]==="deals"){ st.view="deals"; st.city="all"; return; }\n  if(seg[0]==="drink"){'),
  ('||st.view==="drink");', '||st.view==="drink"||st.view==="deals");'),
  ('  if(st.view==="drink") return drinkMeta(L,T);', '  if(st.view==="drink") return drinkMeta(L,T);\n  if(st.view==="deals") return dealsMeta(L);'),
- ('  if(s.view==="drink") return !DRINK_CITIES', '  if(s.view==="deals") return ["stay","attractions","tours","esim",...(dealKo()?["pkg"]:[])].includes(t)?t:"";\n  if(s.view==="drink") return !DRINK_CITIES'),
- ('  if(seg[0]==="drink"&&n===2&&', '  if(seg[0]==="deals"&&n===2&&["stay","attractions","tours","esim",...(dealKo()?["pkg"]:[])].includes(l)) return l;\n  if(seg[0]==="drink"&&n===2&&'),
+ ('  if(s.view==="drink") return !DRINK_CITIES', '  if(s.view==="deals") return ["stay","attractions","tours","esim",...(dealKo()?["pkg","air"]:[])].includes(t)?t:"";\n  if(s.view==="drink") return !DRINK_CITIES'),
+ ('  if(seg[0]==="drink"&&n===2&&', '  if(seg[0]==="deals"&&n===2&&["stay","attractions","tours","esim",...(dealKo()?["pkg","air"]:[])].includes(l)) return l;\n  if(seg[0]==="drink"&&n===2&&'),
  ('<a href="#guide" data-view="guide"><svg', NAV + '<a href="#guide" data-view="guide"><svg'),
  ('  <a href="#guide" data-view="guide"><i>', MTAB + '  <a href="#guide" data-view="guide"><i>'),
 ]

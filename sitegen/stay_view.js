@@ -77,6 +77,8 @@ const STAY_SITES = ["아고다: 아시아 숙소가 많고 한국어로 예약�
 const STAY_CHECK = ["무료 취소 기한: 일본 시간 기준인지, 며칠 전까지인지 확인하세요.","표시된 금액이 1인 요금인지 1실 요금인지 확인하세요. 일본 사이트는 1인 요금으로 보여 주는 경우가 많아요.",
  "숙박세: 도쿄·오사카·교토·후쿠오카·삿포로 등은 1인 1박마다 숙박세가 붙고, 현장에서 따로 내는 경우도 있어요.","체크인은 보통 15시, 체크아웃은 10~11시예요. 일찍 도착하면 프런트에 짐을 맡길 수 있는지 확인하세요.",
  "침대 크기: '세미더블'은 1인용에 가까운 크기라 둘이 쓰기엔 좁아요."];
+/* 캡슐호텔 (한국어만, 2026-12-27, 근거 gotokyo.org 캡슐호텔 안내) */
+const STAY_CAPSULE = ["값: 도쿄 관광 공식 안내 기준 1박 2,000~5,000엔 정도예요. 성수기엔 더 올라요.","크기: 폭 약 1.2m, 길이 2m, 높이 1m예요. 누워서 쉬는 공간이라고 보면 돼요.","남녀 구분: 남성 전용이 많고, 여성 전용이나 층을 나눈 곳도 있어요. 둘이 가면 따로 자는 곳이 많으니 먼저 확인하세요.","짐: 사물함에 넣어요. 큰 캐리어를 맡길 수 있는지 예약 전에 확인하세요.","캡슐 문은 잠기지 않아요. 여권과 지갑은 사물함에 넣어 두세요."];
 const STAY_TYPES = ["비즈니스호텔: 방은 작지만 역 가깝고 깔끔해요. 짧은 일정에 가장 무난해요.","료칸: 다다미방과 온천, 저녁·아침 2식이 포함된 경우가 많아요. 저녁 시간에 맞춰 도착하세요.",
  "캡슐호텔: 가장 저렴하지만 짐 둘 곳이 작고 남녀 층이 나뉘어요.","민박(민파쿠): 가족 여행에 넓은 방이 좋지만, 허가 번호가 있는 숙소인지 확인하세요."];
 const stayAreaCard = (o,c) => `<article class="gblk starea"><h4>${c?stayA(c,esc(o.name),"",o.key):esc(o.name)}</h4>
@@ -125,7 +127,7 @@ V.stay = function(){
   const nb0 = stayNb(c, st.sub); if(nb0) return stayNbPage(c, nb0);
   const bc=(i,h)=>`<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">${h.replace("<a ",'<a itemprop="item" ').replace(/>([^<]*)<\/a>$/,'><span itemprop="name">$1</span></a>')}<meta itemprop="position" content="${i}"></span>`;
   const note = `<p class="sisrc">숙소 정보와 요금은 바뀔 수 있어요. 예약 전에 숙소 페이지에서 다시 확인하세요.</p>`;
-  const booking = `<section id="booking">${tripDeal()}${stayList("예약 사이트 고르기", STAY_SITES)}</section>${stayList("예약할 때 꼭 확인할 것", STAY_CHECK)}${stayList("숙소 종류", STAY_TYPES)}`;
+  const booking = `<section id="booking">${tripDeal()}${stayList("예약 사이트 고르기", STAY_SITES)}</section>${stayList("예약할 때 꼭 확인할 것", STAY_CHECK)}${stayList("숙소 종류", STAY_TYPES)}${((window.I18N&&window.I18N.lang)||"ko")==="ko"?stayList("캡슐호텔 예약 전에 알아 둘 점", STAY_CAPSULE):""}`;
   if(!c){
     const sec = (GUIDE.secs||[]).find(x=>x.key==="stay");
     let body;

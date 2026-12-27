@@ -1,10 +1,10 @@
 /* 할인·예약 모음: deals/ (전체) · deals/stay/ · deals/attractions/ · deals/tours/ · deals/esim/ (i18n_work/patch_deals.py)
    제휴 링크만 모은 페이지라 한국어·영어에서만 보여요(메뉴도 숨김). 검색에서는 뺌(index_rules.py).
    '할인' 문구는 2026-12-05 링크 페이지에서 할인 표시를 확인한 곳에만: Trip.com 호텔 목록(특별 할인 N%)·호텔 특가 페이지(최대 80%)·마이리얼트립 eSIM(전 상품 특가). 투어·입장권은 '최저가 보기'. */
-const DEAL_TABS = [["","전체"],["stay","숙소"],["attractions","어트랙션·입장권"],["tours","투어·체험"],["pkg","패키지 여행"],["esim","eSIM"]];
+const DEAL_TABS = [["","전체"],["stay","숙소"],["attractions","어트랙션·입장권"],["tours","투어·체험"],["air","항공권·배편"],["pkg","패키지 여행"],["esim","eSIM"]];
 /* 패키지 여행(네이버 여행 커넥트, 2026-12-12 사용자 요청): 한국 출발 상품이라 한국어에서만 탭·경로가 생겨요. */
 const dealKo = () => ((window.I18N&&window.I18N.lang)||"ko")==="ko";
-const dealTabs = () => dealKo() ? DEAL_TABS : DEAL_TABS.filter(x=>x[0]!=="pkg");
+const dealTabs = () => dealKo() ? DEAL_TABS : DEAL_TABS.filter(x=>x[0]!=="pkg"&&x[0]!=="air");
 /* 품목 탭 안에서 지역(도시)별로 걸러 보기: st.dcity (2026-12-05, 사용자 요청). 지역 버튼은 그 탭에 상품이 있는 도시만. */
 const DEAL_ATTR = ["disney","usj","teamlab","shibuyasky","skytree","harrypotter","sanrio","kaiyukan","harukas","umedasky","churaumi","okinawaworld","fukuokatower","huistenbosch","asahiyama","legoland","amazing","jrkansai","subway","skyliner","rapit","hakone"];
 const DEAL_PASS = ["amazing","jrkansai","subway","skyliner","rapit","hakone"];
@@ -70,10 +70,11 @@ const dealTripCities = () => typeof TRIP_LINKS!=="undefined" ? DEAL_CITIES.filte
 const dealHotels = () => typeof HOTELS!=="undefined" ? HOTELS : [];
 /* 탭별로 상품이 있는 도시 */
 function dealCitiesOf(t){
-  const ks = t==="attractions" ? DEAL_ATTR : t==="tours" ? DEAL_TOURS : t==="stay"||t==="pkg" ? [] : t==="esim" ? null : DEAL_ATTR.concat(DEAL_TOURS);
+  const ks = t==="attractions" ? DEAL_ATTR : t==="tours" ? DEAL_TOURS : t==="stay"||t==="pkg"||t==="air" ? [] : t==="esim" ? null : DEAL_ATTR.concat(DEAL_TOURS);
   if(ks===null) return [];
   const set = new Set(ks.map(k=>DEAL_CITY[k]));
   if(t==="stay"||!t){ dealTripCities().forEach(x=>set.add(x[0])); dealHotels().forEach(h=>set.add(h.city)); }
+  if(t==="air") FLIGHT_ADS.forEach(f=>set.add(f[0]));
   if((t==="pkg"||!t)&&dealKo()) DEAL_PKG.forEach(p=>set.add(p.city));
   if((t==="tours"||!t)&&dealKo()) DEAL_MRT.forEach(p=>set.add(p.city));
   return DEAL_CITIES.filter(c=>set.has(c));
@@ -125,10 +126,11 @@ V.deals = function(){
     stay: () => sec("stay","숙소", dealStay() + (typeof tripHotDeals==="function"?tripHotDeals():"")),
     attractions: () => sec("attractions","어트랙션·입장권", (typeof mrtHotDeals==="function"?mrtHotDeals(MRT_HOT_ATTR,"마이리얼트립 인기 입장권·교통 패스"):"") + (typeof klookDeals==="function"?klookDeals(KLOOK_ATTR,"클룩 인기 입장권·패스")+(klookOn()?'<h4 class="dlh">Trip.com 입장권·패스</h4>':""):"") + dealList(DEAL_ATTR, k=>DEAL_PASS.includes(k)?"교통·관광 패스":"입장권")),
     tours: () => sec("tours","투어·체험", (typeof mrtTours==="function"&&!st.dcity?mrtTours("deals"):"") + dealMrtCards() + (typeof mrtHotDeals==="function"?mrtHotDeals(MRT_HOT_TOUR,"마이리얼트립 인기 투어 더 보기"):"") + (typeof klookDeals==="function"?klookDeals(KLOOK_TOUR,"클룩 인기 투어·체험"):"") + (dealMrt().length?`<h4 class="dlh">Trip.com 투어·체험</h4>`:"") + dealList(DEAL_TOURS, k=>DEAL_EXP.includes(k)?"체험":"투어")),
+    air: () => sec("air","항공권·배편", (flightCards()?`<h4 class="dlh">서울 출발 항공권</h4><div class="dlgrid">${flightCards()}</div>`:"") + (typeof klookDeals==="function"?klookDeals(["camellia"],"부산–후쿠오카 배편"):"") + `<p class="dlmore"><a href="${ROUTED?window.NT_BASE+LPRE+"guide/flight/":"#guide"}">일본 직항 도시와 예약 전에 볼 것 →</a></p>`),
     pkg: () => sec("pkg","패키지 여행", dealPkg()),
     esim: () => sec("esim","eSIM", dealEsim()),
   };
-  const body = t ? S[t]() : ["stay","attractions","tours",...(dealKo()?["pkg"]:[]),"esim"].map(k=>S[k]()).join("");
+  const body = t ? S[t]() : ["stay","attractions","tours",...(dealKo()?["air","pkg"]:[]),"esim"].map(k=>S[k]()).join("");
   return `<div class="wx deals">
    <div class="ghead"><h2>할인·예약 모음 – 숙소·입장권·투어·${dealKo()?"패키지·":""}eSIM</h2><p>일본 여행에서 미리 예약하면 좋은 숙소, 테마파크·전망대 입장권, 근교 투어, ${dealKo()?"패키지 여행, ":""}eSIM을 한곳에 모았어요. 가격과 할인은 예약 날짜와 상품마다 달라서 링크한 페이지에서 꼭 확인하세요.</p></div>
    <p class="adnote dltop"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받고, 가격은 같아요.</p>

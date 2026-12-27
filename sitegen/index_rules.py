@@ -45,5 +45,6 @@ def rule_ok(path):
 def idx_ok(lang, path):
     if lang in NOINDEX_LANGS: return False
     if path == 'guide/medicine/' and lang != 'ko': return False   # 한국어만 있는 페이지 (patch_medicine.py)
+    if lang != 'ko' and path in {'guide/flight/', 'guide/ferry/', 'guide/budget/', 'guide/onsen/', 'guide/rentcar/'}: return False   # 한국어만 (patch_keywords.py)
     if (lang, path) in _keep(): return True
     return rule_ok(path)
