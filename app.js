@@ -2198,7 +2198,7 @@ V.itin = function(){
   return `<div class="itin" itemscope itemtype="https://schema.org/TouristTrip">
    ${itinCrumb(c.city,c.title)}
    <div class="ghead"><div class="ich"><span class="inb${c.n===0?" day":""}">${esc(nightsLabel(c.n))}</span><span class="ist">${esc(CITIES[c.city].ko)}</span></div><h2 itemprop="name">${esc(c.title)}</h2><p itemprop="description">${esc(c.sum)}</p></div>
-   ${itinWhy(c)}${(ieSeen=new Set(),"")}<ol class="idays" itemprop="itinerary" itemscope itemtype="https://schema.org/ItemList">${c.plan.map((d,i)=>`<li class="iday" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><meta itemprop="position" content="${i+1}"><div class="idh"><span class="idn">${esc(dayLabel(i+1))}</span><h3 itemprop="name">${esc(d.t)}</h3></div><ol class="istops">${d.s.map(itinStop).join("")}</ol>${typeof itinHot==="function"?itinHot(c,d,i):""}${typeof itinKlook==="function"?itinKlook(d):""}${itinNear(d,i,c.city,ieSeen)}</li>`).join("")}</ol>
+   ${itinWhy(c)}${typeof kcpBox==="function"?kcpBox(KCP_ITIN[c.key]):""}${(ieSeen=new Set(),"")}<ol class="idays" itemprop="itinerary" itemscope itemtype="https://schema.org/ItemList">${c.plan.map((d,i)=>`<li class="iday" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><meta itemprop="position" content="${i+1}"><div class="idh"><span class="idn">${esc(dayLabel(i+1))}</span><h3 itemprop="name">${esc(d.t)}</h3></div><ol class="istops">${d.s.map(itinStop).join("")}</ol>${typeof itinHot==="function"?itinHot(c,d,i):""}${typeof itinKlook==="function"?itinKlook(d):""}${itinNear(d,i,c.city,ieSeen)}</li>`).join("")}</ol>
    ${typeof itinAds==="function"?itinAds(c):""}${typeof itinHotels==="function"?itinHotels(c):""}${typeof itinPkg==="function"?itinPkg(c):""}${c.tips.length?`<div class="gblk"><h4><span class="gbi">${gsvg("list")}</span>일정 팁</h4><ul class="gul">${c.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
    <p class="sisrc">2026년 10월 기준 · 요금과 시간은 바뀔 수 있으니 방문 전에 공식 사이트에서 확인하세요.</p>
    ${others.length?`<div class="gmore"><h4>다른 일정</h4><div>${others.map(o=>`<a href="${itinHref(o.key)}" data-itin="${o.key}"><span>${esc(o.title)}</span> →</a>`).join("")}</div></div>`:""}
@@ -2702,6 +2702,69 @@ function itinKlook(d){
   return `<div class="ieat ihot"><span class="ieh">근처에서 할 만한 것 · 광고</span>${u.map(k=>{const p=KLOOK[k];return `<a class="ieatc" href="${klookU(p.p)}" target="_blank" rel="sponsored noopener"><b>${esc(p.n)}</b><em>${esc(p.k)}</em><i>${adGo(p.k)}</i></a>`;}).join("")}<small class="ihotn">${KLOOK_NOTE}</small></div>`;
 }
 /*KLOOK_END*/
+/*KCP_BEGIN*/
+/* 클룩 쿠폰 배너 (한국어만, i18n_work/patch_klookcp.py). end: 마지막 사용일(한국 날짜), 지나면 자동으로 숨김 */
+const KCP = {
+  bus:{v:"5% 할인", n:"일본 고속버스·공항버스", d:"한 번에 최대 7달러 할인 · 1인 5회까지", c:"BUSLAUNCH5", end:"2027-01-31", u:"japan-bus/", city:["tokyo","osaka"]},
+  takayama:{v:"3,000엔 할인", n:"JR 다카야마·호쿠리쿠 패스(5일)", d:"'후쿠이 패스 포함' 패키지를 골라야 적용 · 1인 1회", c:"TAKAYAMA2800", end:"2027-03-31", u:"activity/2969-5-day-jr-takayama-hokuriku-area-tourist-pass-jr-pass/", city:["nagoya"]},
+  luggage:{v:"6,000엔 할인", n:"신칸센 당일 짐 배송", d:"오사카·교토 ↔ 히로시마·후쿠오카 구간 · 1인 1회", c:"JRWDELIVERY", end:"2027-03-31", u:"activity/219194-same-day-delivery-west/", city:["osaka","hiroshima","fukuoka"]},
+  htb:{v:"5% 할인", n:"하우스텐보스 1일권 + 하카타 왕복 열차", d:"최대 15달러 할인", c:"JRBUSAN26", end:"2027-03-31", u:"activity/221924-enjoy-huis-ten-bosch-ticket-round-trip-express-1-day-passport/", city:["fukuoka"]},
+  hotel:{v:"5% 할인", n:"클룩 앱 첫 숙소 예약", d:"클룩 앱에서 숙소를 처음 예약할 때만 적용", c:"HOTELONAPP", end:"", u:"hotels/", city:null},
+};
+const KCP_DEALS = {"":["bus","takayama","luggage","htb","hotel"], stay:["hotel"], attractions:["bus","takayama","luggage","htb"]};
+const KCP_ITIN = {"tokyo-fuji-4n5d":["bus"], "fuji-day":["bus"], "takayama-shirakawago-2n3d":["takayama"], "hiroshima-miyajima-1n2d":["luggage"]};
+const kcpLive = k => !KCP[k].end || Date.now() <= Date.parse(KCP[k].end+"T23:59:59+09:00");
+const kcpDay = e => { const [,m,d]=e.split("-"); return `${+m}월 ${+d}일까지`; };
+function kcpBox(keys){
+  if(typeof klookOn!=="function" || !klookOn()) return "";
+  const l = (keys||[]).filter(kcpLive); if(!l.length) return "";
+  return `<aside class="kcp" aria-label="클룩 할인 쿠폰"><p class="kcph"><b>🎫 클룩 할인 쿠폰</b><span>코드를 복사해서 클룩 결제 화면에 넣으세요.</span></p><ul class="kcpl">${l.map(k=>{ const p=KCP[k];
+    return `<li><span class="kcpv">${esc(p.v)}</span><span class="kcpn"><b>${esc(p.n)}</b><small>${esc(p.d)}</small>${p.end?`<small>${kcpDay(p.end)}</small>`:""}</span><button type="button" class="kcpc" data-kcp="${p.c}" aria-label="쿠폰 코드 ${p.c} 복사"><b>${p.c}</b><small>코드 복사</small></button><a class="kcpg" href="https://www.klook.com/ko/${p.u}?aid=${KLOOK_AID}" target="_blank" rel="sponsored noopener">상품 보기</a></li>`; }).join("")}</ul>
+   <p class="adnote"><b>광고</b> ${l.some(k=>KCP[k].end)?"선착순 쿠폰은 날짜 전에 끝날 수 있어요. ":""}${KLOOK_NOTE}</p></aside>`;
+}
+/* 트립닷컴 Go 재팬 쿠폰: 받기형(코드 없음). end 지나면 숨김 */
+const TCP_URL = "https://kr.trip.com/sale/w/37676/gojapan.html?locale=ko-kr&curr=krw&Allianceid=11318805&SID=338752058&trip_sub1=gonihon_coupon";
+const TCP_END = "2027-09-01";
+const TCP = {
+  air:{v:"50% 할인", n:"한국 출발 일본 항공권", d:"최대 10만원 할인", w:"매주 수요일 오전 11시 선착순"},
+  hotel:{v:"50% 할인", n:"일본 호텔", d:"최대 10만원 할인", w:"매주 수요일 오전 11시 선착순"},
+  usj:{v:"1+1", n:"유니버설 스튜디오 재팬 티켓", d:"2월 14일까지", w:"선착순, 쿠폰을 받고 예약", end:"2027-02-14"},
+  stay3:{v:"5% 할인", n:"일본 호텔 3박 이상", d:"'일본 여행 쿠폰팩'에 들어 있어요", w:"'모두 발급받기'로 받기"},
+};
+const TCP_DEALS = {"":["air","hotel","usj","stay3"], stay:["hotel","stay3"], air:["air"], attractions:["usj"]};
+function tcpBox(keys){
+  if(((window.I18N&&window.I18N.lang)||"ko")!=="ko") return "";
+  const on = e => !e || Date.now() <= Date.parse(e+"T23:59:59+09:00");
+  const l = on(TCP_END) ? (keys||[]).filter(k=>on(TCP[k].end)) : []; if(!l.length) return "";
+  return `<aside class="kcp tcp" aria-label="트립닷컴 일본 할인 쿠폰"><p class="kcph"><b>🎫 트립닷컴 일본 할인 쿠폰</b><span>코드 입력 없이, 로그인하고 쿠폰을 받으면 돼요.</span></p><ul class="kcpl">${l.map(k=>{ const p=TCP[k];
+    return `<li><span class="kcpv">${esc(p.v)}</span><span class="kcpn"><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span><span class="kcpw">${esc(p.w)}</span></li>`; }).join("")}</ul>
+   <a class="kcpg" href="${esc(TCP_URL)}" target="_blank" rel="sponsored noopener">쿠폰 받으러 가기</a>
+   <p class="adnote"><b>광고</b> 선착순 쿠폰은 금방 소진될 수 있어요. Trip.com 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받아요.</p></aside>`;
+}
+const tcpDeals = t => tcpBox((TCP_DEALS[t]||[]).filter(k=>k!=="usj" || !st.dcity || st.dcity==="osaka"));
+/* 마이리얼트립 쿠폰: 받기형, 금액은 파트너용 쿠폰 페이지 기준 */
+const MCP = {
+  tour:{n:"해외 투어·티켓", u:"https://myrealt.rip/1Mqxa19"},
+  stay:{n:"해외 숙소", u:"https://myrealt.rip/1Mqxg78"},
+};
+const MCP_DEALS = {"":["tour","stay"], stay:["stay"], attractions:["tour"], tours:["tour"]};
+function mcpBox(keys){
+  if(((window.I18N&&window.I18N.lang)||"ko")!=="ko" || !(keys||[]).length) return "";
+  return `<aside class="kcp mcp" aria-label="마이리얼트립 할인 쿠폰"><p class="kcph"><b>🎫 마이리얼트립 할인 쿠폰</b><span>코드 입력 없이, 로그인하고 쿠폰을 받으면 돼요.</span></p><ul class="kcpl">${keys.map(k=>{ const p=MCP[k];
+    return `<li><span class="kcpv">최대 3,000원</span><span class="kcpn"><b>${esc(p.n)}</b><small>15만원 이상 3,000원 · 5만원 이상 1,000원 할인</small><small>받은 날부터 7일 안에 사용</small></span><a class="kcpg" href="${p.u}" target="_blank" rel="sponsored noopener">쿠폰 받으러 가기</a></li>`; }).join("")}</ul>
+   <p class="adnote"><b>광고</b> 선착순이라 일찍 끝날 수 있고, 일부 상품에는 쓸 수 없어요. 마이리얼트립 마케팅 파트너십으로 구매 시 일정 비율의 수수료를 받아요.</p></aside>`;
+}
+const mcpDeals = t => mcpBox(MCP_DEALS[t]);
+const kcpDeals = t => kcpBox((KCP_DEALS[t]||[]).filter(k=>!KCP[k].city || !st.dcity || KCP[k].city.includes(st.dcity)));
+const kcpCity = c => kcpBox(Object.keys(KCP).filter(k=>KCP[k].city && KCP[k].city.includes(c)));
+document.addEventListener("click", async e=>{
+  const b = e.target.closest("[data-kcp]"); if(!b) return; e.preventDefault();
+  const c = b.dataset.kcp; let ok = false;
+  try{ await navigator.clipboard.writeText(c); ok = true; }catch(_){
+    const t=document.createElement("textarea"); t.value=c; t.style.cssText="position:fixed;opacity:0"; document.body.appendChild(t); t.select(); try{ ok=document.execCommand("copy"); }catch(_){} t.remove(); b.focus(); }
+  const s = b.querySelector("small"); s.textContent = ok ? "복사했어요 ✓" : "직접 입력해 주세요"; clearTimeout(b._t); b._t = setTimeout(()=>{ s.textContent="코드 복사"; }, 2000);
+});
+/*KCP_END*/
 /*MRTHOT_BEGIN*/
 /* 마이리얼트립 인기 티켓·패스·투어 (한국어만, i18n_work/patch_mrthot.py, 2026-12-25 판매순) */
 const MRT_HOT = {
@@ -3316,7 +3379,7 @@ V.stay = function(){
         <button type="button" class="stxbtn" data-sttog="${k}"><span class="o">장단점 펼쳐 보기</span><span class="c">장단점 접기</span></button>
         <p class="stmore">${stayA(k,`${esc(CITIES[k].ko)} 숙소 자세히 보기<i> →</i>`,"more")}</p></section>`; }).join("")}`;
     return `<div class="wx">
-     <div class="ghead"><h2>일본 숙소 추천과 예약 방법</h2><p>${esc(sec?sec.lead:"")}</p></div>${typeof hsBox==="function"?hsBox(""):""}
+     <div class="ghead"><h2>일본 숙소 추천과 예약 방법</h2><p>${esc(sec?sec.lead:"")}</p></div>${typeof hsBox==="function"?hsBox(""):""}${typeof kcpBox==="function"?kcpBox(["hotel"])+tcpBox(["hotel","stay3"])+mcpBox(["stay"]):""}
      ${subTabs(tabs,t)}
      ${body}
      ${note}
@@ -3330,7 +3393,7 @@ V.stay = function(){
   else { body = `<div class="stgrid">${a.opts.map(o=>stayAreaCard(o,c)).join("")}</div>`; faq = qa(`${n}에서는 어느 동네에 묵는 게 좋나요?`, a.opts.map(o=>`<span><b>${esc(o.name)}</b>: <span>${esc(o.for)}</span></span>`).join(" / ")); }
   return `<div class="wx">
    <nav class="wxcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">${bc(1,stayA("all","일본 숙소 추천과 예약 방법"))}</nav>
-   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(a.sub)}</p></div>${typeof hsBox==="function"?hsBox(c):""}
+   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(a.sub)}</p></div>${typeof hsBox==="function"?hsBox(c):""}${typeof kcpBox==="function"?kcpBox(["hotel"])+tcpBox(["hotel","stay3"])+mcpBox(["stay"]):""}
    ${stayChips(c,t)}
    ${subTabs(tabs,t)}
    ${t===""&&typeof stayNote==="function"?stayNote(c,""):""}
@@ -3720,6 +3783,7 @@ V.deals = function(){
    <p class="adnote dltop"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받고, 가격은 같아요.</p>
    ${subTabs(dealTabs(), t)}
    ${dealCityBar(t)}
+   ${typeof kcpBox==="function"?kcpDeals(t)+tcpDeals(t)+mcpDeals(t):""}
    ${!t&&!st.dcity&&typeof mrtDeals==="function"?mrtDeals():""}
    ${body}
    <p class="sisrc">2026년 12월 5일 기준이에요. 할인 표시는 Trip.com 호텔·마이리얼트립 eSIM 페이지에서 확인했고, 투어·입장권은 Trip.com 검색 결과의 최저가로 연결돼요.${dealKo()?" 마이리얼트립 인기 투어는 2026년 12월 13일 마이리얼트립 파트너 상품 사진 모음에서 골랐어요.":""}${dealKo()?" 패키지 여행은 2026년 12월 12일·15일 네이버 여행 인기 상품을 골랐어요.":""}</p>
@@ -3806,6 +3870,7 @@ V.transport = function(){
   }
   return `<div class="sechead"><div><h2>교통</h2><p>공항에서 시내까지, 그리고 도시 안에서 이동하는 방법</p></div></div>
    ${subTabs(TTABS,t)}
+   ${typeof kcpBox==="function"?(t===""?kcpCity(st.city):""):""}
    ${body}`;
 };
 /*TTABS_END*/
