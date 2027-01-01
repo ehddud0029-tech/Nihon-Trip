@@ -142,7 +142,7 @@ V.stay = function(){
         <button type="button" class="stxbtn" data-sttog="${k}"><span class="o">장단점 펼쳐 보기</span><span class="c">장단점 접기</span></button>
         <p class="stmore">${stayA(k,`${esc(CITIES[k].ko)} 숙소 자세히 보기<i> →</i>`,"more")}</p></section>`; }).join("")}`;
     return `<div class="wx">
-     <div class="ghead"><h2>일본 숙소 추천과 예약 방법</h2><p>${esc(sec?sec.lead:"")}</p></div>${typeof hsBox==="function"?hsBox(""):""}
+     <div class="ghead"><h2>일본 숙소 추천과 예약 방법</h2><p>${esc(sec?sec.lead:"")}</p></div>${typeof hsBox==="function"?hsBox(""):""}${typeof kcpBox==="function"?kcpBox(["hotel"])+tcpBox(["hotel","stay3"])+mcpBox(["stay"]):""}
      ${subTabs(tabs,t)}
      ${body}
      ${note}
@@ -156,7 +156,7 @@ V.stay = function(){
   else { body = `<div class="stgrid">${a.opts.map(o=>stayAreaCard(o,c)).join("")}</div>`; faq = qa(`${n}에서는 어느 동네에 묵는 게 좋나요?`, a.opts.map(o=>`<span><b>${esc(o.name)}</b>: <span>${esc(o.for)}</span></span>`).join(" / ")); }
   return `<div class="wx">
    <nav class="wxcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">${bc(1,stayA("all","일본 숙소 추천과 예약 방법"))}</nav>
-   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(a.sub)}</p></div>${typeof hsBox==="function"?hsBox(c):""}
+   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(a.sub)}</p></div>${typeof hsBox==="function"?hsBox(c):""}${typeof kcpBox==="function"?kcpBox(["hotel"])+tcpBox(["hotel","stay3"])+mcpBox(["stay"]):""}
    ${stayChips(c,t)}
    ${subTabs(tabs,t)}
    ${t===""&&typeof stayNote==="function"?stayNote(c,""):""}

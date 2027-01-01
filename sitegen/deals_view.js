@@ -136,6 +136,7 @@ V.deals = function(){
    <p class="adnote dltop"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받고, 가격은 같아요.</p>
    ${subTabs(dealTabs(), t)}
    ${dealCityBar(t)}
+   ${typeof kcpBox==="function"?kcpDeals(t)+tcpDeals(t)+mcpDeals(t):""}
    ${!t&&!st.dcity&&typeof mrtDeals==="function"?mrtDeals():""}
    ${body}
    <p class="sisrc">2026년 12월 5일 기준이에요. 할인 표시는 Trip.com 호텔·마이리얼트립 eSIM 페이지에서 확인했고, 투어·입장권은 Trip.com 검색 결과의 최저가로 연결돼요.${dealKo()?" 마이리얼트립 인기 투어는 2026년 12월 13일 마이리얼트립 파트너 상품 사진 모음에서 골랐어요.":""}${dealKo()?" 패키지 여행은 2026년 12월 12일·15일 네이버 여행 인기 상품을 골랐어요.":""}</p>
