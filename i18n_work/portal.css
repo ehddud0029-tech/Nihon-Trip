@@ -55,7 +55,8 @@ html:not([lang="ko"]) .month.now::after{content:none}
 .ptwx{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--ink-2)}.ptwx b{font-size:22px;color:var(--ink)}
 .pttri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;font-size:13.5px}.pttri b{display:block;font-size:16.5px}.pttri em{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:6px;font-style:normal;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--c) 13%,var(--surface));color:var(--c)}
 footer .wrap{text-align:center}
-@media (max-width:1020px){.ptg{grid-template-columns:minmax(0,1fr)}.pts{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));min-height:0}}
+@media (max-width:1020px){.ptg{grid-template-columns:minmax(0,1fr)}.pts{grid-template-columns:minmax(0,1fr);min-height:0}.pts>.ptb:not(.ptcps),.pts.ptno,.pts:empty,.ptcp.ptpc{display:none}.ptcp.ptpc+.ptcp{border-top:0}.ptcp:not(.ptpc)~.ptcp:not(.ptpc){border-top:1px solid var(--line)}}
+@media (min-width:600px) and (max-width:1130px){nav.main a,nav.main a:hover{padding:0 12px}nav.main a svg{display:none}}
 @media (max-width:760px){header.top>.wrap .brand{left:28px}}
 @media (max-width:599px){
 .ptart{height:58px;width:230px;max-width:60%}.top .lang,.top #savedBtn{top:-50px}.top .lang{right:12px}.top #savedBtn{right:auto;left:12px;font-size:0;gap:0;padding:8px}.top #savedBtn::before{content:"♡";font-size:17px;line-height:1}.top #savedBtn .n{margin-left:5px}

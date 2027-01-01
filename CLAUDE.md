@@ -167,3 +167,4 @@ python3 /home/claude/nihon-src/restore.py
 - 쿠폰 배너(2027-01-01, 사용자 요청, i18n_work/patch_klookcp.py): 할인 예약·숙소·추천 일정·교통 한눈에 보기에 클룩 쿠폰 코드(KCP), 할인 예약·숙소에 트립닷컴 Go 재팬(TCP) 받기 버튼. 사용자는 퍼센트 할인 쿠폰을 선호(마이리얼트립 3,000원·신칸센 짐 배송·다카야마 패스는 요청으로 뺌). 한국어만, end가 지나면 자동 숨김. patch_klook.py 다음에 실행, patch_ttabs.py를 다시 돌리면 이 패치도 다시. 쿠폰 금액·기간은 파트너 사이트에서 확인한 것만.
 - 같은 id를 쓰던 스미요시 신사 둘 나누기 + 틀린 사진 4장(2027-01-01, i18n_work/patch_dupid.py): 오사카 스미요시 다이샤는 s_sumiyoshitaisha. region_inject 뒤에 다시 돌리고 patch_photos.py도 이어서.
 - 포털형 새 디자인(2027-01-01, 사용자 요청·승인, i18n_work/patch_portal.py + portal.css + portal.js): 가운데 검색창, 둥근 메뉴, 흰 카드 2단, 첫 화면 보드(N월의 일본·테마별 여행·추천 일정), 옆 위젯(#pside, 방문자 브라우저에서만 그림), 할인 예약의 겹치는 상품은 싼 쪽만. 디자인은 portal.css·portal.js를 고치고 patch_portal.py를 다시 돌려요. 축제 등 사진 보강은 portal_photos.py(→ patch_photos.py). 번역은 tr/zh/th_portal.tsv.
+- 모바일(1020px 이하)에서는 옆 위젯을 숨기고 메뉴에 맞는 쿠폰만 보여요(사용자 요청 2027-01-01, portal.js ptMob).

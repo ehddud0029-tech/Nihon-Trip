@@ -24,6 +24,15 @@ const _ptCard = itinCard; itinCard = c => { const x=byId(PT_COVER[c.key])||byId(
 const _ptHome = V.home; V.home = function(){ return ptHome()+`<section class="ptb">${_ptHome.call(this)}</section>`; };
 /* 옆 위젯: 방문자 브라우저에서만 */
 const ptStart = x => { const m=/^(?:(\d{4})년 )?(\d+)월 (\d+)[일~]/.exec(x.when); if(!m||/무렵/.test(x.when)) return null; const t=new Date(); t.setHours(0,0,0,0); let d=new Date(m[1]?+m[1]:t.getFullYear(),m[2]-1,+m[3]); if(!m[1]&&d<t) d=new Date(t.getFullYear()+1,m[2]-1,+m[3]); return d<t?null:Math.round((d-t)/864e5); };
+/* 모바일(한 줄 화면)에서는 위젯을 숨기고, 그 메뉴에 맞는 쿠폰만 보여요 */
+function ptMob(){
+  const v=st.view, osaka=["all","osaka"].includes(st.city), spot=["park",...(osaka?["usj"]:[])], it=v==="place"?byId(st.place):null;
+  const ic=v==="itin"&&st.itin&&ITIN.find(x=>x.key===st.itin), iu=ic&&ic.plan.some(d=>d.s.includes("s_universal"));
+  if(it) return it.type==="spot" ? ["park",...(it.id==="s_universal"?["usj"]:[])] : it.type==="fest" ? ["hotel"] : [];
+  if(v==="itin") return ["park","hotel",...(iu?["usj"]:[])];
+  if(v==="guide") return {flight:["air"],budget:["air","hotel"],onsen:["hotel"],rentcar:["car"]}[st.gsec]||[];
+  return {home:["park","air","hotel"],spots:spot,festivals:["air","hotel"],transport:["bus","pickup","car"],airport:["pickup","bus"]}[v]||[];
+}
 function ptSide(){
   const el=$("#pside"); if(!el || st.view==="map") return; const M=NOW_M, ko=LANG==="ko";
   const wc = WXN[st.city]?st.city:"tokyo", hi=WXN[wc].hi[M-1], lo=WXN[wc].lo[M-1];
@@ -31,9 +40,11 @@ function ptSide(){
   const lv = p => p>=110?["혼잡","--shu"]:p>=90?["보통","--ai"]:["원활","--matsu"];
   const fs = FESTS.map(x=>[x,ptStart(x)]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]).slice(0,8);
   const on = e => !e || Date.now()<=Date.parse(e+"T23:59:59+09:00");
-  const cps = ko && !document.querySelector("#main .tcp") ? [...(on(TCP_END)?["park","air","hotel","usj","pickup","car"].map(k=>({...TCP[k],u:TCP_URL,s:"트립닷컴"})):[]), {...KCP.bus,u:"https://www.klook.com/ko/"+KCP.bus.u+"?aid="+KLOOK_AID,s:"클룩 · 코드 "+KCP.bus.c}].filter(p=>on(p.end)) : [];
+  const cps = ko && !document.querySelector("#main .tcp") ? [...(on(TCP_END)?["park","air","hotel","usj","pickup","car"].map(k=>({...TCP[k],k,u:TCP_URL,s:"트립닷컴"})):[]), {...KCP.bus,k:"bus",u:"https://www.klook.com/ko/"+KCP.bus.u+"?aid="+KLOOK_AID,s:"클룩 · 코드 "+KCP.bus.c}].filter(p=>on(p.end)) : [];
+  const mk=ptMob().filter(k=>k!=="bus"||!document.querySelector("#main .kcp")), mob=cps.some(p=>mk.includes(p.k));
+  el.classList.toggle("ptno",!mob);
   el.innerHTML = `<section class="ptb ptmy"><a class="ptcta" data-view="saved"${ROUTED?` href="${window.NT_BASE+LPRE}saved/"`:' href="#"'}>나의 여행</a></section>`
-   +(cps.length?`<section class="ptb"><div class="ptsh"><h2>할인 쿠폰</h2><small class="ptad">광고</small></div>${cps.map(p=>`<a class="ptcp" href="${esc(p.u)}" target="_blank" rel="sponsored noopener"><b>${esc(p.v.replace(" 할인",""))}</b><span><strong>${esc(p.n)}</strong><small>${esc(p.s)} · ${esc(p.d)}</small></span></a>`).join("")}<p class="ptn">제휴 링크로 예약하면 Go Nihon Trip이 수수료를 받아요.</p></section>`:"")
+   +(cps.length?`<section class="ptb ptcps"><div class="ptsh"><h2>할인 쿠폰</h2><small class="ptad">광고</small></div>${cps.map(p=>`<a class="ptcp${mk.includes(p.k)?"":" ptpc"}" href="${esc(p.u)}" target="_blank" rel="sponsored noopener"><b>${esc(p.v.replace(" 할인",""))}</b><span><strong>${esc(p.n)}</strong><small>${esc(p.s)} · ${esc(p.d)}</small></span></a>`).join("")}<p class="ptn">제휴 링크로 예약하면 Go Nihon Trip이 수수료를 받아요.</p></section>`:"")
    +`<section class="ptb"><div class="ptsh"><h2>${esc(wxNm(wc))} · ${M}월</h2></div><div class="ptwx"><span>최고 기온 <b>${Math.round(hi)}°</b></span><span>최저 기온 <b>${Math.round(lo)}°</b></span></div></section>`
    +`<section class="ptb"><div class="ptsh"><h2>${M}월 혼잡도</h2><small>한 달 평균과 비교</small></div><div class="pttri">${cr.map(([n,p])=>{ const a=lv(p); return `<div><span>${esc(n)}</span><b>${Math.round(p)}%</b><em style="--c:var(${a[1]})">${a[0]}</em></div>`; }).join("")}</div><p class="ptn">일본 관광청 2025년 외국인 숙박 통계</p></section>`
    +(fs.length?`<section class="ptb"><div class="ptsh"><h2>곧 열리는 축제</h2></div>${fs.map(([x,n])=>`<a class="ptf" href="${placeHref(x.id)}" data-open="${x.id}"><b>${n?"D-"+n:"D-day"}</b><span><strong>${esc(x.name)}</strong><small>${esc(x.when)}</small></span></a>`).join("")}</section>`:"");
