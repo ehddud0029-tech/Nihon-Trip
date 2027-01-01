@@ -134,6 +134,7 @@ GRAB = r'''async (url)=>{
   const b=document.body.cloneNode(true);
   b.querySelectorAll("script").forEach(x=>x.remove());
   b.querySelector("#langMenu")?.setAttribute("hidden","");
+  b.querySelector("#pside")?.replaceChildren(); { const q=b.querySelector("#psearch"); if(q){ q.replaceChildren(); q.setAttribute("hidden",""); } }   // 포털형 디자인 (patch_portal.py)
   const mm=b.querySelector("#mapmsg"); if(mm){ mm.removeAttribute("hidden"); mm.textContent=(window.__tr||(x=>x))("지도를 불러오는 중이에요"); }
   b.querySelector("#mapc")?.replaceChildren(); b.querySelector("#mapwrap")?.removeAttribute("data-live"); b.querySelector("#mapwrap")?.removeAttribute("style");
   return {title:document.title, desc:document.querySelector('meta[name="description"]').getAttribute("content"), body:b.innerHTML, path:location.pathname, ld:window.__ld||null};
