@@ -36,19 +36,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Shippori+Mincho+B1:wght@700&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<link rel="stylesheet" href="/app.css?v=2d77ad45">
+<link rel="stylesheet" href="/app.css?v=abd7b984">
 <script>window.NT_BASE="/";(function(){var B=NT_BASE,p=location.pathname,r=p.toLowerCase().indexOf(B.toLowerCase())===0?p.slice(B.length):p.replace(/^\//,"");
 var cur=(r.match(/^(en|ja|zh|tw|th|es|fr)(\/|$)/)||[])[1]||"ko",q=(location.search.match(/[?&]lang=(ko|en|ja|zh|tw|th|es|fr)\b/)||[])[1],s=null;
 try{s=localStorage.getItem("tabishiori-lang")}catch(e){} if(q){try{localStorage.setItem("tabishiori-lang",q)}catch(e){}}
 var want=q||(cur==="ko"&&/^(en|ja|zh|tw|th|es|fr)$/.test(s||"")&&!/bot|crawl|spider|slurp|yeti|daum|bing/i.test(navigator.userAgent)?s:null);
 if(want&&want!==cur){var bare=cur==="ko"?r:r.replace(/^(en|ja|zh|tw|th|es|fr)\/?/,"");location.replace(B+(want==="ko"?"":want+"/")+bare+location.hash);return;}
 window.NT_LANG=cur;document.documentElement.lang=cur==="zh"?"zh-Hans":cur==="tw"?"zh-Hant":cur;
-if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/script><script src="'+B+'engine.js?v=2d77ad45"><\/script>');})();</script>
+if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=abd7b984"><\/script><script src="'+B+'engine.js?v=abd7b984"><\/script>');})();</script>
 </head>
 <body>
 <header class="top">
+<!--PT_ART--><svg class="ptart" viewBox="0 0 380 96" aria-hidden="true"><circle cx="190" cy="52" r="42" fill="#c4452c"></circle><path d="M70 96 152 44q8-5 15-4h46q7-1 15 4l82 52z" fill="#23395b"></path><path d="m152 44 15-4h46l15 4 15 10-13-2-10 9-12-9-12 12-13-11-12 9-10-9-14 3z" fill="#fff"></path><path class="pthill" d="M0 96q60-20 120-7t130-3 130 10z"></path></svg>
   <div class="wrap">
     <a class="brand" href="/" data-view="home"><span class="seal seal-go" title="Go Nihon Trip" aria-hidden="true">GO</span><span><b>Nihon Trip</b><small>gonihontrip.com</small></span></a>
+    <form class="ptq" id="ptq" role="search"><input id="ptqi" type="search" placeholder="관광지, 축제, 맛집 검색" aria-label="검색" autocomplete="off"><button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></button></form>
     <div class="lang" id="lang">
       <button class="langbtn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"></path></svg><b id="langCode">KR</b><span class="caret">▾</span></button>
       <div class="langmenu" id="langMenu" role="menu" hidden=""><button type="button" role="menuitemradio" class="notranslate" lang="ko" data-lang="ko" aria-checked="true">한국어<small>✓</small></button><button type="button" role="menuitemradio" class="notranslate" lang="en" data-lang="en" aria-checked="false">English<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="ja" data-lang="ja" aria-checked="false">日本語<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="zh" data-lang="zh" aria-checked="false">简体中文<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="tw" data-lang="tw" aria-checked="false">繁體中文<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="th" data-lang="th" aria-checked="false">ไทย<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="es" data-lang="es" aria-checked="false">Español<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="fr" data-lang="fr" aria-checked="false">Français<small></small></button></div>
@@ -72,6 +74,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
     </div></nav>
 </header>
 
+<div class="ptg"><div class="ptc"><section id="psearch" hidden=""></section>
 <section class="hero wrap">
   <div class="eyebrow">日本旅行 · 여행 준비</div>
   <h1 id="heroTitle">나라 3월 날씨: 최고 14°·최저 4° | 옷차림·강수량</h1>
@@ -93,7 +96,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
         <ol class="picks"><li><button type="button" class="pick" data-rec="0"><b>오키나와</b><span class="pd">한겨울에도 낮 20°안팎. 1월 하순 북부부터 벚꽃이 펴요.</span></button><span class="rxs"><button type="button" data-open="s_nakijin" class="rx">나키진 성터</button><button type="button" data-open="kouri" class="rx">고우리 대교</button><button type="button" data-open="churaumi" class="rx">추라우미 수족관</button><button type="button" data-open="yaedake" class="rx f">모토부 야에다케 벚꽃 축제</button></span></li><li><button type="button" class="pick" data-rec="1"><b>홋카이도</b><span class="pd">설경과 온천, 스키 시즌이에요. 하순부터 얼음 축제가 이어져요.</span></button><span class="rxs"><button type="button" data-open="s_noboribetsu" class="rx">노보리베쓰 지옥계곡</button><button type="button" data-open="s_xmastree" class="rx">비에이 크리스마스트리 나무</button><button type="button" data-open="s_otarucanal_night" class="rx">오타루 운하 가스등 산책길</button><button type="button" data-open="f_penguinwalk" class="rx f">아사히야마 동물원 펭귄 산책</button><button type="button" data-open="f_bluecanal" class="rx f">오타루 푸른 운하</button></span></li></ol>
         <dd class="sub">도시를 누르면 관련 관광지·축제로 이동해요</dd></div>
       <div class="bnow"><dt>1월에만 즐길 수 있는 것</dt>
-        <ol class="picks"><li><button type="button" class="pick" data-open="yaedake"><b>모토부 야에다케 벚꽃 축제</b><em class="pm">북부 (모토부</em><span class="pd">1월 하순 ~ 2월 초</span><span class="pdx">일본에서 가장 이르게 피는 진분홍 벚꽃(간히자쿠라) 축제.</span></button></li><li><button type="button" class="pick" data-open="f_penguinwalk"><b>아사히야마 동물원 펭귄 산책</b><em class="pm">아사히카와</em><span class="pd">12월 하순 ~ 3월 중순</span><span class="pdx">겨울에만 볼 수 있는 행사로, 킹펭귄 무리가 눈길을 줄지어 걸어요. 운동이 부족해지는 겨울에 맞춰 시작했대요.</span></button></li><li><button type="button" class="pick" data-open="s_nakijin"><b>나키진 성터</b><em class="pm">북부 (모토부</em><span class="pd">1월 하순~2월 초</span><span class="pdx">일본에서 가장 이른 벚꽃(간히자쿠라)이 펴요.</span></button></li></ol>
+        <ol class="picks"><li><button type="button" class="pick" data-open="yaedake"><b>모토부 야에다케 벚꽃 축제</b><em class="pm">오키나와</em><span class="pd">1월 하순 ~ 2월 초</span><span class="pdx">일본에서 가장 이르게 피는 진분홍 벚꽃(간히자쿠라) 축제.</span></button></li><li><button type="button" class="pick" data-open="f_penguinwalk"><b>아사히야마 동물원 펭귄 산책</b><em class="pm">아사히카와</em><span class="pd">12월 하순 ~ 3월 중순</span><span class="pdx">겨울에만 볼 수 있는 행사로, 킹펭귄 무리가 눈길을 줄지어 걸어요. 운동이 부족해지는 겨울에 맞춰 시작했대요.</span></button></li><li><button type="button" class="pick" data-open="s_nakijin"><b>나키진 성터</b><em class="pm">오키나와</em><span class="pd">1월 하순~2월 초</span><span class="pdx">일본에서 가장 이른 벚꽃(간히자쿠라)이 펴요.</span></button></li></ol>
         <dd class="sub">이름을 누르면 자세히 볼 수 있어요</dd></div><div class="brec"><dt>1월 추천 투어·숙소</dt><dd><div class="adrecs"><a class="adrec" href="https://kr.trip.com/things-to-do/list?keyword=Biei%20Christmas%20tree%20tour&amp;Allianceid=11318805&amp;SID=338752058&amp;trip_sub1=gonihontrip" target="_blank" rel="sponsored noopener"><span class="adk">투어·입장권</span><b>비에이 겨울 당일 투어</b><span class="add">크리스마스트리 나무·흰수염 폭포·청의 호수 조명</span><span class="adgo">Trip.com에서 최저가 보기 →</span></a><a class="adrec" href="https://kr.trip.com/things-to-do/list?keyword=Sapporo%20ski%20day%20tour&amp;Allianceid=11318805&amp;SID=338752058&amp;trip_sub1=gonihontrip" target="_blank" rel="sponsored noopener"><span class="adk">투어·입장권</span><b>삿포로 스키 당일 투어</b><span class="add">삿포로 국제 스키장 등, 강습·온천을 묶은 상품도 있어요</span><span class="adgo">Trip.com에서 최저가 보기 →</span></a><a class="adrec" href="https://kr.trip.com/things-to-do/list?keyword=Shirakawa-go%20tour&amp;Allianceid=11318805&amp;SID=338752058&amp;trip_sub1=gonihontrip" target="_blank" rel="sponsored noopener"><span class="adk">투어·입장권</span><b>시라카와고 투어</b><span class="add">갓쇼즈쿠리 마을 당일 투어</span><span class="adgo">Trip.com에서 최저가 보기 →</span></a><a class="adrec h" href="https://kr.trip.com/hotels/list?city=641&amp;Allianceid=11318805&amp;SID=338752058&amp;trip_sub1=gonihon_city" target="_blank" rel="sponsored noopener"><span class="adk">숙소 · Trip.com</span><b>삿포로 숙소</b><span class="add">날짜를 고르면 여러 호텔 요금을 한 번에 비교할 수 있어요.</span><span class="adgo">Trip.com 할인가로 숙소 예약하기 ↗</span></a></div><p class="adnote"><b>광고</b> 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받고, 가격은 같아요.</p></dd></div></dl>
   <div class="wx" id="wx" hidden=""></div>
   <div class="wxnote" id="wxnote">실시간 날씨를 불러오지 못해 평년값을 보여드려요.</div>
@@ -126,6 +129,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
    <div class="wxlinks"><a class="btn ghost" href="/osaka/nara/festivals/" data-wxfest="osaka" data-wxarea="nara" data-m="3">3월 축제 보기<i> →</i></a><a class="btn ghost" href="/weather/3/" data-wxc="all" data-wxm="3">일본 3월 날씨와 옷차림<i> →</i></a></div>
    <p class="sisrc">기상청 평년값(1991~2020년) 기준이에요. 그해 날씨에 따라 다를 수 있어요.</p><p class="sisrc">홋카이도는 삿포로, 오키나와는 나하, 시코쿠는 다카마쓰 관측값이에요.</p><p class="sisrc">교토·나라·다카야마·하코다테·이시가키는 그 지역 관측값이에요.</p>
   </div></main>
+</div><aside class="pts" id="pside" aria-label="여행 위젯"></aside></div>
 
 <footer><div class="wrap">Go Nihon Trip · 날씨 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 사진 <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (각 사진의 저작자·라이선스는 상세 화면에 표시) · 이동 시간·운영 정보는 바뀔 수 있으니 공식 사이트에서 다시 확인하세요.<div class="flinks"><a href="/about/" data-view="about">사이트 소개</a> · <a href="/contact/" data-view="contact">문의하기</a> · <a href="/privacy/" data-view="privacy">개인정보처리방침</a></div></div></footer>
 
@@ -147,10 +151,10 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
 
 <div class="scrim" id="scrim" hidden=""></div>
 <aside class="drawer" id="drawer" hidden="" aria-modal="true" role="dialog"></aside>
-<script src="/areas.js?v=2d77ad45"></script>
-<script src="/autoreserve.js?v=2d77ad45"></script>
-<script src="/google_picks.js?v=2d77ad45"></script>
-<script src="/geo.js?v=2d77ad45"></script>
-<script src="/app.js?v=2d77ad45"></script>
+<script src="/areas.js?v=abd7b984"></script>
+<script src="/autoreserve.js?v=abd7b984"></script>
+<script src="/google_picks.js?v=abd7b984"></script>
+<script src="/geo.js?v=abd7b984"></script>
+<script src="/app.js?v=abd7b984"></script>
 </body>
 </html>

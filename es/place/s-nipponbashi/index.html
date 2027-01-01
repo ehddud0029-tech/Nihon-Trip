@@ -28,19 +28,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Shippori+Mincho+B1:wght@700&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<link rel="stylesheet" href="/app.css?v=2d77ad45">
+<link rel="stylesheet" href="/app.css?v=abd7b984">
 <script>window.NT_BASE="/";(function(){var B=NT_BASE,p=location.pathname,r=p.toLowerCase().indexOf(B.toLowerCase())===0?p.slice(B.length):p.replace(/^\//,"");
 var cur=(r.match(/^(en|ja|zh|tw|th|es|fr)(\/|$)/)||[])[1]||"ko",q=(location.search.match(/[?&]lang=(ko|en|ja|zh|tw|th|es|fr)\b/)||[])[1],s=null;
 try{s=localStorage.getItem("tabishiori-lang")}catch(e){} if(q){try{localStorage.setItem("tabishiori-lang",q)}catch(e){}}
 var want=q||(cur==="ko"&&/^(en|ja|zh|tw|th|es|fr)$/.test(s||"")&&!/bot|crawl|spider|slurp|yeti|daum|bing/i.test(navigator.userAgent)?s:null);
 if(want&&want!==cur){var bare=cur==="ko"?r:r.replace(/^(en|ja|zh|tw|th|es|fr)\/?/,"");location.replace(B+(want==="ko"?"":want+"/")+bare+location.hash);return;}
 window.NT_LANG=cur;document.documentElement.lang=cur==="zh"?"zh-Hans":cur==="tw"?"zh-Hant":cur;
-if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/script><script src="'+B+'engine.js?v=2d77ad45"><\/script>');})();</script>
+if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=abd7b984"><\/script><script src="'+B+'engine.js?v=abd7b984"><\/script>');})();</script>
 </head>
 <body>
 <header class="top">
+<!--PT_ART--><svg class="ptart" viewBox="0 0 380 96" aria-hidden="true"><circle cx="190" cy="52" r="42" fill="#c4452c"></circle><path d="M70 96 152 44q8-5 15-4h46q7-1 15 4l82 52z" fill="#23395b"></path><path d="m152 44 15-4h46l15 4 15 10-13-2-10 9-12-9-12 12-13-11-12 9-10-9-14 3z" fill="#fff"></path><path class="pthill" d="M0 96q60-20 120-7t130-3 130 10z"></path></svg>
   <div class="wrap">
     <a class="brand" href="/es/" data-view="home"><span class="seal seal-go" title="Go Nihon Trip" aria-hidden="true">GO</span><span><b>Nihon Trip</b><small>gonihontrip.com</small></span></a>
+    <form class="ptq" id="ptq" role="search"><input id="ptqi" type="search" placeholder="Busca lugares, festivales, comida" aria-label="Buscar" autocomplete="off"><button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></button></form>
     <div class="lang" id="lang">
       <button class="langbtn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"></path></svg><b id="langCode">ES</b><span class="caret">▾</span></button>
       <div class="langmenu" id="langMenu" role="menu" hidden=""><button type="button" role="menuitemradio" class="notranslate" lang="ko" data-lang="ko" aria-checked="false">한국어<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="en" data-lang="en" aria-checked="false">English<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="ja" data-lang="ja" aria-checked="false">日本語<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="zh" data-lang="zh" aria-checked="false">简体中文<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="tw" data-lang="tw" aria-checked="false">繁體中文<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="th" data-lang="th" aria-checked="false">ไทย<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="es" data-lang="es" aria-checked="true">Español<small>✓</small></button><button type="button" role="menuitemradio" class="notranslate" lang="fr" data-lang="fr" aria-checked="false">Français<small></small></button></div>
@@ -64,6 +66,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
     </div></nav>
 </header>
 
+<div class="ptg"><div class="ptc"><section id="psearch" hidden=""></section>
 <section class="hero wrap">
   <div class="eyebrow">日本旅行 · Preparar el viaje</div>
   <div id="heroTitle">Dotonbori &amp; Namba (Osaka): ¿por dónde empezar?</div>
@@ -98,7 +101,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
     <div class="plate"><span class="tag">Calles &amp; Lugares</span><span class="where">Dotonbori &amp; Namba</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l1.5-5h15L21 10z"></path><path d="M3 10c0 1.4 1.3 2 2.25 2S7.5 11.4 7.5 10c0 1.4 1.3 2 2.25 2S12 11.4 12 10c0 1.4 1.3 2 2.25 2s2.25-.6 2.25-2c0 1.4 1.3 2 2.25 2S21 11.4 21 10"></path><path d="M10 20v-4.5h4V20"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Osaka_Dotonbori_Ebisu_Bridge.jpg/960px-Osaka_Dotonbori_Ebisu_Bridge.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="Dotonbori" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="ok"></div>
     <div class="body"><h3>Dotonbori</h3><div class="jpn">道頓堀</div><p>La calle emblemática de Osaka, con enormes letreros y puestos de comida junto al canal.</p><div class="vnote"><h4>Nuestra visita</h4><p>Dotonbori es uno de los lugares más visitados por los turistas. Reúne muchos restaurantes famosos y tiendas, así que su gran ventaja es que puedes hacerlo todo en un mismo sitio. Pero hay tanta gente que en los restaurantes populares las esperas son largas, y algunos ni siquiera admiten cola. Para los sitios que de verdad quieras probar, recomiendo reservar.</p><small>Escrito por el editor de Go Nihon Trip tras visitarlo en persona.</small></div>
     <div class="meta"><span>Est. Namba · Est. Nipponbashi</span><span class="feeb" title="Gratis">Gratis</span></div></div></a><a class="card" href="/es/place/s-hozenji/" data-open="s_hozenji" style="--c:var(--shu)">
-    <div class="plate"><span class="tag">Historia &amp; Templos</span><span class="where">Dotonbori &amp; Namba</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5c3 .8 15 .8 18 0M5 6.8 4.6 9M19 6.8l.4 2.2M3.5 9.5h17M7 9.5V21M17 9.5V21M11 9.5v3h2v-3"></path></svg></span><img src="https://upload.wikimedia.org/wikipedia/commons/9/99/HouzennjiDVC00213.JPG?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail_unscaled" alt="Hozenji Yokocho" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="ok"></div>
+    <div class="plate"><span class="tag">Historia &amp; Templos</span><span class="where">Dotonbori &amp; Namba</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5c3 .8 15 .8 18 0M5 6.8 4.6 9M19 6.8l.4 2.2M3.5 9.5h17M7 9.5V21M17 9.5V21M11 9.5v3h2v-3"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Doutombori_%E6%B3%95%E5%96%84%E5%AF%BA%E6%A8%AA%E4%B8%81_-_panoramio_%284%29.jpg/960px-Doutombori_%E6%B3%95%E5%96%84%E5%AF%BA%E6%A8%AA%E4%B8%81_-_panoramio_%284%29.jpg" alt="Hozenji Yokocho" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="ok"></div>
     <div class="body"><h3>Hozenji Yokocho</h3><div class="jpn">法善寺横丁</div><p>Un pequeño templo en un callejón empedrado. Pide un deseo echando agua sobre la estatua de Fudo Myoo cubierta de musgo.</p>
     <div class="meta"><span>Est. Namba · Est. Nipponbashi</span><span class="feeb" title="Gratis">Gratis</span></div></div></a><a class="card" href="/es/place/s-yasaka/" data-open="s_yasaka" style="--c:var(--shu)">
     <div class="plate"><span class="tag">Historia &amp; Templos</span><span class="where">Dotonbori &amp; Namba</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5c3 .8 15 .8 18 0M5 6.8 4.6 9M19 6.8l.4 2.2M3.5 9.5h17M7 9.5V21M17 9.5V21M11 9.5v3h2v-3"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Namba-yasaka-jinja_haiden1.jpg/960px-Namba-yasaka-jinja_haiden1.jpg?utm_source=ja.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="Namba Yasaka Shrine" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="ok"></div>
@@ -121,6 +124,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
     <div class="meta"><span>¥¥<span style="opacity:.3">¥</span></span></div></div></a></div></section>
    <div class="pl-all"><a class="btn" href="/es/osaka/dotonbori/spots/" data-view="spots">Ver la lista completa<i> →</i></a></div>
   </article></main>
+</div><aside class="pts" id="pside" aria-label="Información de viaje"></aside></div>
 
 <footer><div class="wrap">Go Nihon Trip · Tiempo <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Foto <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (El autor y la licencia de cada foto aparecen en su ficha) · Los tiempos de viaje y horarios pueden cambiar; compruébalos en las webs oficiales.<div class="flinks"><a href="/es/about/" data-view="about">Acerca de</a> · <a href="/es/contact/" data-view="contact">Contáctanos</a> · <a href="/es/privacy/" data-view="privacy">Política de privacidad</a></div></div></footer>
 
@@ -142,10 +146,10 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
 
 <div class="scrim" id="scrim" hidden=""></div>
 <aside class="drawer" id="drawer" hidden="" aria-modal="true" role="dialog"></aside>
-<script src="/areas.js?v=2d77ad45"></script>
-<script src="/autoreserve.js?v=2d77ad45"></script>
-<script src="/google_picks.js?v=2d77ad45"></script>
-<script src="/geo.js?v=2d77ad45"></script>
-<script src="/app.js?v=2d77ad45"></script>
+<script src="/areas.js?v=abd7b984"></script>
+<script src="/autoreserve.js?v=abd7b984"></script>
+<script src="/google_picks.js?v=abd7b984"></script>
+<script src="/geo.js?v=abd7b984"></script>
+<script src="/app.js?v=abd7b984"></script>
 </body>
 </html>

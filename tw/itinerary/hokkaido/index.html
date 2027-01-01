@@ -36,19 +36,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Shippori+Mincho+B1:wght@700&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<link rel="stylesheet" href="/app.css?v=2d77ad45">
+<link rel="stylesheet" href="/app.css?v=abd7b984">
 <script>window.NT_BASE="/";(function(){var B=NT_BASE,p=location.pathname,r=p.toLowerCase().indexOf(B.toLowerCase())===0?p.slice(B.length):p.replace(/^\//,"");
 var cur=(r.match(/^(en|ja|zh|tw|th|es|fr)(\/|$)/)||[])[1]||"ko",q=(location.search.match(/[?&]lang=(ko|en|ja|zh|tw|th|es|fr)\b/)||[])[1],s=null;
 try{s=localStorage.getItem("tabishiori-lang")}catch(e){} if(q){try{localStorage.setItem("tabishiori-lang",q)}catch(e){}}
 var want=q||(cur==="ko"&&/^(en|ja|zh|tw|th|es|fr)$/.test(s||"")&&!/bot|crawl|spider|slurp|yeti|daum|bing/i.test(navigator.userAgent)?s:null);
 if(want&&want!==cur){var bare=cur==="ko"?r:r.replace(/^(en|ja|zh|tw|th|es|fr)\/?/,"");location.replace(B+(want==="ko"?"":want+"/")+bare+location.hash);return;}
 window.NT_LANG=cur;document.documentElement.lang=cur==="zh"?"zh-Hans":cur==="tw"?"zh-Hant":cur;
-if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/script><script src="'+B+'engine.js?v=2d77ad45"><\/script>');})();</script>
+if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=abd7b984"><\/script><script src="'+B+'engine.js?v=abd7b984"><\/script>');})();</script>
 </head>
 <body>
 <header class="top">
+<!--PT_ART--><svg class="ptart" viewBox="0 0 380 96" aria-hidden="true"><circle cx="190" cy="52" r="42" fill="#c4452c"></circle><path d="M70 96 152 44q8-5 15-4h46q7-1 15 4l82 52z" fill="#23395b"></path><path d="m152 44 15-4h46l15 4 15 10-13-2-10 9-12-9-12 12-13-11-12 9-10-9-14 3z" fill="#fff"></path><path class="pthill" d="M0 96q60-20 120-7t130-3 130 10z"></path></svg>
   <div class="wrap">
     <a class="brand" href="/tw/" data-view="home"><span class="seal seal-go" title="Go Nihon Trip" aria-hidden="true">GO</span><span><b>Nihon Trip</b><small>gonihontrip.com</small></span></a>
+    <form class="ptq" id="ptq" role="search"><input id="ptqi" type="search" placeholder="搜尋景點、慶典、美食" aria-label="搜尋" autocomplete="off"><button type="submit" aria-label="搜尋"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></button></form>
     <div class="lang" id="lang">
       <button class="langbtn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"></path></svg><b id="langCode">繁</b><span class="caret">▾</span></button>
       <div class="langmenu" id="langMenu" role="menu" hidden=""><button type="button" role="menuitemradio" class="notranslate" lang="ko" data-lang="ko" aria-checked="false">한국어<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="en" data-lang="en" aria-checked="false">English<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="ja" data-lang="ja" aria-checked="false">日本語<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="zh" data-lang="zh" aria-checked="false">简体中文<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="tw" data-lang="tw" aria-checked="true">繁體中文<small>✓</small></button><button type="button" role="menuitemradio" class="notranslate" lang="th" data-lang="th" aria-checked="false">ไทย<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="es" data-lang="es" aria-checked="false">Español<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="fr" data-lang="fr" aria-checked="false">Français<small></small></button></div>
@@ -72,6 +74,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
     </div></nav>
 </header>
 
+<div class="ptg"><div class="ptc"><section id="psearch" hidden=""></section>
 <section class="hero wrap">
   <div class="eyebrow">日本旅行 · 行前準備</div>
   <h1 id="heroTitle">北海道旅行推薦行程6條 – 1晚2天到3晚4天</h1>
@@ -88,7 +91,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
         <ol class="picks"><li><button type="button" class="pick" data-rec="0"><b>沖繩</b><span class="pd">即使隆冬白天也在20°左右。1月下旬起北部櫻花開放。</span></button><span class="rxs"><button type="button" data-open="s_nakijin" class="rx">今歸仁城跡</button><button type="button" data-open="kouri" class="rx">古宇利大橋</button><button type="button" data-open="churaumi" class="rx">美麗海水族館</button><button type="button" data-open="yaedake" class="rx f">本部八重嶽櫻花祭</button></span></li><li><button type="button" class="pick" data-rec="1"><b>北海道</b><span class="pd">雪景、溫泉與滑雪的季節，下旬起冰雪節接連舉行。</span></button><span class="rxs"><button type="button" data-open="s_noboribetsu" class="rx">登別地獄谷</button><button type="button" data-open="s_xmastree" class="rx">美瑛聖誕樹之木</button><button type="button" data-open="s_otarucanal_night" class="rx">小樽運河煤氣燈步道</button><button type="button" data-open="f_penguinwalk" class="rx f">旭山動物園企鵝散步</button><button type="button" data-open="f_bluecanal" class="rx f">小樽藍色運河</button></span></li></ol>
         <dd class="sub">點選城市可跳轉到相關景點和節慶</dd></div>
       <div class="bnow"><dt>只有1月才能體驗的</dt>
-        <ol class="picks"><li><button type="button" class="pick" data-open="yaedake"><b>本部八重嶽櫻花祭</b><em class="pm">北部（本部</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早開放的深粉色櫻花（寒緋櫻）祭。</span></button></li><li><button type="button" class="pick" data-open="f_penguinwalk"><b>旭山動物園企鵝散步</b><em class="pm">旭川</em><span class="pd">12月下旬～3月中旬</span><span class="pdx">只在冬天舉辦，一群帝企鵝排隊走在雪道上，據說是為了讓它們冬天多運動而開始的。</span></button></li><li><button type="button" class="pick" data-open="s_nakijin"><b>今歸仁城跡</b><em class="pm">北部（本部</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早的櫻花（寒緋櫻）開放。</span></button></li></ol>
+        <ol class="picks"><li><button type="button" class="pick" data-open="yaedake"><b>本部八重嶽櫻花祭</b><em class="pm">沖繩</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早開放的深粉色櫻花（寒緋櫻）祭。</span></button></li><li><button type="button" class="pick" data-open="f_penguinwalk"><b>旭山動物園企鵝散步</b><em class="pm">旭川</em><span class="pd">12月下旬～3月中旬</span><span class="pdx">只在冬天舉辦，一群帝企鵝排隊走在雪道上，據說是為了讓它們冬天多運動而開始的。</span></button></li><li><button type="button" class="pick" data-open="s_nakijin"><b>今歸仁城跡</b><em class="pm">沖繩</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早的櫻花（寒緋櫻）開放。</span></button></li></ol>
         <dd class="sub">點選名稱可檢視詳情</dd></div></dl>
   <div class="wx" id="wx" hidden=""></div>
   <div class="wxnote" id="wxnote">無法載入即時天氣，顯示往年平均值。</div>
@@ -99,32 +102,32 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
    <div class="ghead"><h2>北海道推薦行程</h2><p>北海道城市之間距離遠，一次最好選一兩個區域。札幌、小樽是基本，函館或美瑛、富良野另外安排。</p></div>
    <nav class="wxmon ijump"><a href="/tw/itinerary/tokyo/" data-itin="tokyo">東京</a><a href="/tw/itinerary/osaka/" data-itin="osaka">大阪</a><a href="/tw/itinerary/fukuoka/" data-itin="fukuoka">福岡</a><a href="/tw/itinerary/hokkaido/" data-itin="hokkaido" class="on" aria-current="page">北海道</a><a href="/tw/itinerary/okinawa/" data-itin="okinawa">沖繩</a><a href="/tw/itinerary/nagoya/" data-itin="nagoya">名古屋</a><a href="/tw/itinerary/hiroshima/" data-itin="hiroshima">廣島</a><a href="/tw/itinerary/shikoku/" data-itin="shikoku">四国</a></nav>
    <section class="ifirst"><h3 class="sgh"><span>第一次去就選這條</span></h3><p class="ifr">札幌市區、運河小城小樽、夜景，第一次去北海道該去的地方都包含了。</p><div class="igrid"><a class="icard" href="/tw/itinerary/sapporo-3n4d/" data-itin="sapporo-3n4d">
-    <div class="ich"><span class="inb">3晚4天</span><span class="ist">17個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l1.5-5h15L21 10z"></path><path d="M3 10c0 1.4 1.3 2 2.25 2S7.5 11.4 7.5 10c0 1.4 1.3 2 2.25 2S12 11.4 12 10c0 1.4 1.3 2 2.25 2s2.25-.6 2.25-2c0 1.4 1.3 2 2.25 2S21 11.4 21 10"></path><path d="M10 20v-4.5h4V20"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Otaru_Hokkaido_Japan.jpg/960px-Otaru_Hokkaido_Japan.jpg?utm_source=ja.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="小樽運河" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">3晚4天</span><span class="ist">17個地點</span></div>
     <h3>札幌·小樽4天3晚</h3><p>結合札幌市區和運河小城小樽的北海道首遊路線。</p>
     <ol class="iflow"><li>大通·薄野</li><li>小樽</li><li>點心工廠·啤酒·夜景</li><li>札幌站周邊</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a></div></section>
    <section class="iall"><h3 class="sgh"><span>全部行程</span></h3><div class="igrid"><a class="icard" href="/tw/itinerary/hakodate-1n2d/" data-itin="hakodate-1n2d">
-    <div class="ich"><span class="inb">1晚2天</span><span class="ist">7個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20 9 9l4 6.5 2.5-3.5L21.5 20z"></path><path d="M7.5 11.6 9 13l1.4-1.3"></path><circle cx="17.5" cy="6" r="2"></circle></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Kanemori_Red_Brick_Warehouse_Hakodate_Hokkaido_pref_Japan01n.jpg/960px-Kanemori_Red_Brick_Warehouse_Hakodate_Hokkaido_pref_Japan01n.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="函館山夜景" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">1晚2天</span><span class="ist">7個地點</span></div>
     <h3>函館2天1晚</h3><p>欣賞日本三大夜景、品嚐朝市海鮮蓋飯的港口城市之旅。</p>
     <ol class="iflow"><li>五稜郭·元町·夜景</li><li>朝市·修道院·溫泉</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a><a class="icard" href="/tw/itinerary/furano-2n3d/" data-itin="furano-2n3d">
-    <div class="ich"><span class="inb">2晚3天</span><span class="ist">8個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20 9 9l4 6.5 2.5-3.5L21.5 20z"></path><path d="M7.5 11.6 9 13l1.4-1.3"></path><circle cx="17.5" cy="6" r="2"></circle></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Biei_Blue-pond.jpg/960px-Biei_Blue-pond.jpg?utm_source=ja.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="美瑛青池" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">2晚3天</span><span class="ist">8個地點</span></div>
     <h3>旭川·美瑛·富良野3天2晚</h3><p>從動物園和拉麵之城出發，馳騁在山丘與花田連綿的美瑛、富良野。7月薰衣草季最受歡迎。</p>
     <ol class="iflow"><li>旭川</li><li>美瑛</li><li>富良野</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a><a class="icard" href="/tw/itinerary/sapporo-2n3d/" data-itin="sapporo-2n3d">
-    <div class="ich"><span class="inb">2晚3天</span><span class="ist">11個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5c3 .8 15 .8 18 0M5 6.8 4.6 9M19 6.8l.4 2.2M3.5 9.5h17M7 9.5V21M17 9.5V21M11 9.5v3h2v-3"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Sapporo-Clock-Tower-2018.jpg/960px-Sapporo-Clock-Tower-2018.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="札幌鐘樓" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">2晚3天</span><span class="ist">11個地點</span></div>
     <h3>札幌·小樽3天2晚</h3><p>札幌市區和運河小城小樽的短途組合，最後以早市海鮮收尾。</p>
     <ol class="iflow"><li>大通公園·薄野</li><li>小樽</li><li>二條市場·札幌站（回國日）</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a><a class="icard" href="/tw/itinerary/sapporo-3n4d/" data-itin="sapporo-3n4d">
-    <div class="ich"><span class="inb">3晚4天</span><span class="ist">17個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l1.5-5h15L21 10z"></path><path d="M3 10c0 1.4 1.3 2 2.25 2S7.5 11.4 7.5 10c0 1.4 1.3 2 2.25 2S12 11.4 12 10c0 1.4 1.3 2 2.25 2s2.25-.6 2.25-2c0 1.4 1.3 2 2.25 2S21 11.4 21 10"></path><path d="M10 20v-4.5h4V20"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Otaru_Hokkaido_Japan.jpg/960px-Otaru_Hokkaido_Japan.jpg?utm_source=ja.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="小樽運河" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">3晚4天</span><span class="ist">17個地點</span></div>
     <h3>札幌·小樽4天3晚</h3><p>結合札幌市區和運河小城小樽的北海道首遊路線。</p>
     <ol class="iflow"><li>大通·薄野</li><li>小樽</li><li>點心工廠·啤酒·夜景</li><li>札幌站周邊</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a><a class="icard" href="/tw/itinerary/sapporo-winter-3n4d/" data-itin="sapporo-winter-3n4d">
-    <div class="ich"><span class="inb">3晚4天</span><span class="ist">15個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20 9 9l4 6.5 2.5-3.5L21.5 20z"></path><path d="M7.5 11.6 9 13l1.4-1.3"></path><circle cx="17.5" cy="6" r="2"></circle></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Shirahige-no-taki_Shirogane_Onsen_Biei_Hokkaido_Japan01s3.jpg/960px-Shirahige-no-taki_Shirogane_Onsen_Biei_Hokkaido_Japan01s3.jpg?utm_source=ja.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="白鬚瀑布" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">3晚4天</span><span class="ist">15個地點</span></div>
     <h3>冬季北海道4天3晚（12～2月）</h3><p>住在札幌，各用一天遊覽美瑛雪景和小樽運河，無需自駕，乘火車和巴士團即可。</p>
     <ol class="iflow"><li>大通·薄野</li><li>美瑛雪景（巴士團）</li><li>小樽運河與玻璃工坊</li><li>二條市場·紅磚廳舍（回國日）</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a><a class="icard" href="/tw/itinerary/sapporo-snowfes-3n4d/" data-itin="sapporo-snowfes-3n4d">
-    <div class="ich"><span class="inb">3晚4天</span><span class="ist">12個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M12 3v1.5M8.5 4.5h7M8.5 19.5h7M12 19.5V21"></path><path d="M8.5 4.5C5.5 6.5 5 9 5 12s.5 5.5 3.5 7.5h7c3-2 3.5-4.5 3.5-7.5s-.5-5.5-3.5-7.5"></path><path d="M5.3 9h13.4M5 12h14M5.3 15h13.4"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/SapporoFestival8.JPG/960px-SapporoFestival8.JPG?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="札幌冰雪節" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">3晚4天</span><span class="ist">12個地點</span></div>
     <h3>札幌雪祭4天3晚（2月初）</h3><p>一次看遍三大冬季慶典：札幌雪祭、小樽雪燈之路和支笏湖冰濤節。</p>
     <ol class="iflow"><li>雪祭：大通·薄野</li><li>小樽雪燈之路</li><li>登別·支笏湖（巴士團）</li><li>二條市場·紅磚廳舍（回國日）</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a></div></section>
@@ -136,6 +139,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
    </dl></section>
    <div class="wxlinks ttlinks"><a class="btn ghost" href="/tw/hokkaido/stay/" data-stayc="hokkaido" data-sub="">適合住宿的區域<i> →</i></a><a class="btn ghost" href="/tw/hokkaido/weather/" data-wxc="hokkaido" data-wxm="0">每月氣溫·降水<i> →</i></a></div>
   </div></main>
+</div><aside class="pts" id="pside" aria-label="旅行資訊"></aside></div>
 
 <footer><div class="wrap">Go Nihon Trip · 天氣 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 照片 <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> （每張照片的作者·授權資訊顯示在詳情頁面）· 交通時間和營業資訊可能變動，請在官方網站再次確認。<div class="flinks"><a href="/tw/about/" data-view="about">關於本站</a> · <a href="/tw/contact/" data-view="contact">聯絡我們</a> · <a href="/tw/privacy/" data-view="privacy">隱私政策</a></div></div></footer>
 
@@ -157,10 +161,10 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
 
 <div class="scrim" id="scrim" hidden=""></div>
 <aside class="drawer" id="drawer" hidden="" aria-modal="true" role="dialog"></aside>
-<script src="/areas.js?v=2d77ad45"></script>
-<script src="/autoreserve.js?v=2d77ad45"></script>
-<script src="/google_picks.js?v=2d77ad45"></script>
-<script src="/geo.js?v=2d77ad45"></script>
-<script src="/app.js?v=2d77ad45"></script>
+<script src="/areas.js?v=abd7b984"></script>
+<script src="/autoreserve.js?v=abd7b984"></script>
+<script src="/google_picks.js?v=abd7b984"></script>
+<script src="/geo.js?v=abd7b984"></script>
+<script src="/app.js?v=abd7b984"></script>
 </body>
 </html>

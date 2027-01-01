@@ -29,19 +29,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Shippori+Mincho+B1:wght@700&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<link rel="stylesheet" href="/app.css?v=2d77ad45">
+<link rel="stylesheet" href="/app.css?v=abd7b984">
 <script>window.NT_BASE="/";(function(){var B=NT_BASE,p=location.pathname,r=p.toLowerCase().indexOf(B.toLowerCase())===0?p.slice(B.length):p.replace(/^\//,"");
 var cur=(r.match(/^(en|ja|zh|tw|th|es|fr)(\/|$)/)||[])[1]||"ko",q=(location.search.match(/[?&]lang=(ko|en|ja|zh|tw|th|es|fr)\b/)||[])[1],s=null;
 try{s=localStorage.getItem("tabishiori-lang")}catch(e){} if(q){try{localStorage.setItem("tabishiori-lang",q)}catch(e){}}
 var want=q||(cur==="ko"&&/^(en|ja|zh|tw|th|es|fr)$/.test(s||"")&&!/bot|crawl|spider|slurp|yeti|daum|bing/i.test(navigator.userAgent)?s:null);
 if(want&&want!==cur){var bare=cur==="ko"?r:r.replace(/^(en|ja|zh|tw|th|es|fr)\/?/,"");location.replace(B+(want==="ko"?"":want+"/")+bare+location.hash);return;}
 window.NT_LANG=cur;document.documentElement.lang=cur==="zh"?"zh-Hans":cur==="tw"?"zh-Hant":cur;
-if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/script><script src="'+B+'engine.js?v=2d77ad45"><\/script>');})();</script>
+if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=abd7b984"><\/script><script src="'+B+'engine.js?v=abd7b984"><\/script>');})();</script>
 </head>
 <body>
 <header class="top">
+<!--PT_ART--><svg class="ptart" viewBox="0 0 380 96" aria-hidden="true"><circle cx="190" cy="52" r="42" fill="#c4452c"></circle><path d="M70 96 152 44q8-5 15-4h46q7-1 15 4l82 52z" fill="#23395b"></path><path d="m152 44 15-4h46l15 4 15 10-13-2-10 9-12-9-12 12-13-11-12 9-10-9-14 3z" fill="#fff"></path><path class="pthill" d="M0 96q60-20 120-7t130-3 130 10z"></path></svg>
   <div class="wrap">
     <a class="brand" href="/zh/" data-view="home"><span class="seal seal-go" title="Go Nihon Trip" aria-hidden="true">GO</span><span><b>Nihon Trip</b><small>gonihontrip.com</small></span></a>
+    <form class="ptq" id="ptq" role="search"><input id="ptqi" type="search" placeholder="搜索景点、庆典、美食" aria-label="搜索" autocomplete="off"><button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></button></form>
     <div class="lang" id="lang">
       <button class="langbtn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"></path></svg><b id="langCode">简</b><span class="caret">▾</span></button>
       <div class="langmenu" id="langMenu" role="menu" hidden=""><button type="button" role="menuitemradio" class="notranslate" lang="ko" data-lang="ko" aria-checked="false">한국어<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="en" data-lang="en" aria-checked="false">English<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="ja" data-lang="ja" aria-checked="false">日本語<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="zh" data-lang="zh" aria-checked="true">简体中文<small>✓</small></button><button type="button" role="menuitemradio" class="notranslate" lang="tw" data-lang="tw" aria-checked="false">繁體中文<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="th" data-lang="th" aria-checked="false">ไทย<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="es" data-lang="es" aria-checked="false">Español<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="fr" data-lang="fr" aria-checked="false">Français<small></small></button></div>
@@ -65,6 +67,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
     </div></nav>
 </header>
 
+<div class="ptg"><div class="ptc"><section id="psearch" hidden=""></section>
 <section class="hero wrap">
   <div class="eyebrow">日本旅行 · 行前准备</div>
   <h1 id="heroTitle">系岛海岸自驾一日游 – 推荐行程</h1>
@@ -81,7 +84,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
         <ol class="picks"><li><button type="button" class="pick" data-rec="0"><b>冲绳</b><span class="pd">即使隆冬白天也在20°左右。1月下旬起北部樱花开放。</span></button><span class="rxs"><button type="button" data-open="s_nakijin" class="rx">今归仁城迹</button><button type="button" data-open="kouri" class="rx">古宇利大桥</button><button type="button" data-open="churaumi" class="rx">美丽海水族馆</button><button type="button" data-open="yaedake" class="rx f">本部八重岳樱花祭</button></span></li><li><button type="button" class="pick" data-rec="1"><b>北海道</b><span class="pd">雪景、温泉与滑雪的季节，下旬起冰雪节接连举行。</span></button><span class="rxs"><button type="button" data-open="s_noboribetsu" class="rx">登别地狱谷</button><button type="button" data-open="s_xmastree" class="rx">美瑛圣诞树之木</button><button type="button" data-open="s_otarucanal_night" class="rx">小樽运河煤气灯步道</button><button type="button" data-open="f_penguinwalk" class="rx f">旭山动物园企鹅散步</button><button type="button" data-open="f_bluecanal" class="rx f">小樽蓝色运河</button></span></li></ol>
         <dd class="sub">点击城市可跳转到相关景点和节庆</dd></div>
       <div class="bnow"><dt>只有1月才能体验的</dt>
-        <ol class="picks"><li><button type="button" class="pick" data-open="yaedake"><b>本部八重岳樱花祭</b><em class="pm">北部（本部</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早开放的深粉色樱花（寒绯樱）祭。</span></button></li><li><button type="button" class="pick" data-open="f_penguinwalk"><b>旭山动物园企鹅散步</b><em class="pm">旭川</em><span class="pd">12月下旬～3月中旬</span><span class="pdx">只在冬天举办，一群帝企鹅排队走在雪道上，据说是为了让它们冬天多运动而开始的。</span></button></li><li><button type="button" class="pick" data-open="s_nakijin"><b>今归仁城迹</b><em class="pm">北部（本部</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早的樱花（寒绯樱）开放。</span></button></li></ol>
+        <ol class="picks"><li><button type="button" class="pick" data-open="yaedake"><b>本部八重岳樱花祭</b><em class="pm">冲绳</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早开放的深粉色樱花（寒绯樱）祭。</span></button></li><li><button type="button" class="pick" data-open="f_penguinwalk"><b>旭山动物园企鹅散步</b><em class="pm">旭川</em><span class="pd">12月下旬～3月中旬</span><span class="pdx">只在冬天举办，一群帝企鹅排队走在雪道上，据说是为了让它们冬天多运动而开始的。</span></button></li><li><button type="button" class="pick" data-open="s_nakijin"><b>今归仁城迹</b><em class="pm">冲绳</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早的樱花（寒绯樱）开放。</span></button></li></ol>
         <dd class="sub">点击名称可查看详情</dd></div></dl>
   <div class="wx" id="wx" hidden=""></div>
   <div class="wxnote" id="wxnote">无法加载实时天气，显示往年平均值。</div>
@@ -95,6 +98,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
    <p class="sisrc">截至2026年10月 · 价格和时间可能变动，出发前请在官方网站确认。</p>
    <div class="gmore"><h4>其他行程</h4><div><a href="/zh/itinerary/fukuoka-2n3d/" data-itin="fukuoka-2n3d"><span>福冈3天2晚</span> →</a><a href="/zh/itinerary/kyushu-3n4d/" data-itin="kyushu-3n4d"><span>福冈·由布院·别府4天3晚</span> →</a><a href="/zh/itinerary/fukuoka-1n2d/" data-itin="fukuoka-1n2d"><span>福冈2天1晚</span> →</a><a href="/zh/itinerary/fukuoka-sakura-2n3d/" data-itin="fukuoka-sakura-2n3d"><span>福冈赏樱3天2晚（3月下旬～4月初）</span> →</a></div></div>
   </div></main>
+</div><aside class="pts" id="pside" aria-label="旅行信息"></aside></div>
 
 <footer><div class="wrap">Go Nihon Trip · 天气 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 照片 <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> （每张照片的作者·授权信息显示在详情页面）· 交通时间和营业信息可能变动，请在官方网站再次确认。<div class="flinks"><a href="/zh/about/" data-view="about">关于本站</a> · <a href="/zh/contact/" data-view="contact">联系我们</a> · <a href="/zh/privacy/" data-view="privacy">隐私政策</a></div></div></footer>
 
@@ -116,10 +120,10 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
 
 <div class="scrim" id="scrim" hidden=""></div>
 <aside class="drawer" id="drawer" hidden="" aria-modal="true" role="dialog"></aside>
-<script src="/areas.js?v=2d77ad45"></script>
-<script src="/autoreserve.js?v=2d77ad45"></script>
-<script src="/google_picks.js?v=2d77ad45"></script>
-<script src="/geo.js?v=2d77ad45"></script>
-<script src="/app.js?v=2d77ad45"></script>
+<script src="/areas.js?v=abd7b984"></script>
+<script src="/autoreserve.js?v=abd7b984"></script>
+<script src="/google_picks.js?v=abd7b984"></script>
+<script src="/geo.js?v=abd7b984"></script>
+<script src="/app.js?v=abd7b984"></script>
 </body>
 </html>

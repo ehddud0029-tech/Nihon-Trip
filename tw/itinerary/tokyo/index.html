@@ -36,19 +36,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Shippori+Mincho+B1:wght@700&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<link rel="stylesheet" href="/app.css?v=2d77ad45">
+<link rel="stylesheet" href="/app.css?v=abd7b984">
 <script>window.NT_BASE="/";(function(){var B=NT_BASE,p=location.pathname,r=p.toLowerCase().indexOf(B.toLowerCase())===0?p.slice(B.length):p.replace(/^\//,"");
 var cur=(r.match(/^(en|ja|zh|tw|th|es|fr)(\/|$)/)||[])[1]||"ko",q=(location.search.match(/[?&]lang=(ko|en|ja|zh|tw|th|es|fr)\b/)||[])[1],s=null;
 try{s=localStorage.getItem("tabishiori-lang")}catch(e){} if(q){try{localStorage.setItem("tabishiori-lang",q)}catch(e){}}
 var want=q||(cur==="ko"&&/^(en|ja|zh|tw|th|es|fr)$/.test(s||"")&&!/bot|crawl|spider|slurp|yeti|daum|bing/i.test(navigator.userAgent)?s:null);
 if(want&&want!==cur){var bare=cur==="ko"?r:r.replace(/^(en|ja|zh|tw|th|es|fr)\/?/,"");location.replace(B+(want==="ko"?"":want+"/")+bare+location.hash);return;}
 window.NT_LANG=cur;document.documentElement.lang=cur==="zh"?"zh-Hans":cur==="tw"?"zh-Hant":cur;
-if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/script><script src="'+B+'engine.js?v=2d77ad45"><\/script>');})();</script>
+if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=abd7b984"><\/script><script src="'+B+'engine.js?v=abd7b984"><\/script>');})();</script>
 </head>
 <body>
 <header class="top">
+<!--PT_ART--><svg class="ptart" viewBox="0 0 380 96" aria-hidden="true"><circle cx="190" cy="52" r="42" fill="#c4452c"></circle><path d="M70 96 152 44q8-5 15-4h46q7-1 15 4l82 52z" fill="#23395b"></path><path d="m152 44 15-4h46l15 4 15 10-13-2-10 9-12-9-12 12-13-11-12 9-10-9-14 3z" fill="#fff"></path><path class="pthill" d="M0 96q60-20 120-7t130-3 130 10z"></path></svg>
   <div class="wrap">
     <a class="brand" href="/tw/" data-view="home"><span class="seal seal-go" title="Go Nihon Trip" aria-hidden="true">GO</span><span><b>Nihon Trip</b><small>gonihontrip.com</small></span></a>
+    <form class="ptq" id="ptq" role="search"><input id="ptqi" type="search" placeholder="搜尋景點、慶典、美食" aria-label="搜尋" autocomplete="off"><button type="submit" aria-label="搜尋"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></button></form>
     <div class="lang" id="lang">
       <button class="langbtn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"></path></svg><b id="langCode">繁</b><span class="caret">▾</span></button>
       <div class="langmenu" id="langMenu" role="menu" hidden=""><button type="button" role="menuitemradio" class="notranslate" lang="ko" data-lang="ko" aria-checked="false">한국어<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="en" data-lang="en" aria-checked="false">English<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="ja" data-lang="ja" aria-checked="false">日本語<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="zh" data-lang="zh" aria-checked="false">简体中文<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="tw" data-lang="tw" aria-checked="true">繁體中文<small>✓</small></button><button type="button" role="menuitemradio" class="notranslate" lang="th" data-lang="th" aria-checked="false">ไทย<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="es" data-lang="es" aria-checked="false">Español<small></small></button><button type="button" role="menuitemradio" class="notranslate" lang="fr" data-lang="fr" aria-checked="false">Français<small></small></button></div>
@@ -72,6 +74,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
     </div></nav>
 </header>
 
+<div class="ptg"><div class="ptc"><section id="psearch" hidden=""></section>
 <section class="hero wrap">
   <div class="eyebrow">日本旅行 · 行前準備</div>
   <h1 id="heroTitle">東京旅行推薦行程7條 – 一日遊到4晚5天</h1>
@@ -88,7 +91,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
         <ol class="picks"><li><button type="button" class="pick" data-rec="0"><b>沖繩</b><span class="pd">即使隆冬白天也在20°左右。1月下旬起北部櫻花開放。</span></button><span class="rxs"><button type="button" data-open="s_nakijin" class="rx">今歸仁城跡</button><button type="button" data-open="kouri" class="rx">古宇利大橋</button><button type="button" data-open="churaumi" class="rx">美麗海水族館</button><button type="button" data-open="yaedake" class="rx f">本部八重嶽櫻花祭</button></span></li><li><button type="button" class="pick" data-rec="1"><b>北海道</b><span class="pd">雪景、溫泉與滑雪的季節，下旬起冰雪節接連舉行。</span></button><span class="rxs"><button type="button" data-open="s_noboribetsu" class="rx">登別地獄谷</button><button type="button" data-open="s_xmastree" class="rx">美瑛聖誕樹之木</button><button type="button" data-open="s_otarucanal_night" class="rx">小樽運河煤氣燈步道</button><button type="button" data-open="f_penguinwalk" class="rx f">旭山動物園企鵝散步</button><button type="button" data-open="f_bluecanal" class="rx f">小樽藍色運河</button></span></li></ol>
         <dd class="sub">點選城市可跳轉到相關景點和節慶</dd></div>
       <div class="bnow"><dt>只有1月才能體驗的</dt>
-        <ol class="picks"><li><button type="button" class="pick" data-open="yaedake"><b>本部八重嶽櫻花祭</b><em class="pm">北部（本部</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早開放的深粉色櫻花（寒緋櫻）祭。</span></button></li><li><button type="button" class="pick" data-open="f_penguinwalk"><b>旭山動物園企鵝散步</b><em class="pm">旭川</em><span class="pd">12月下旬～3月中旬</span><span class="pdx">只在冬天舉辦，一群帝企鵝排隊走在雪道上，據說是為了讓它們冬天多運動而開始的。</span></button></li><li><button type="button" class="pick" data-open="s_nakijin"><b>今歸仁城跡</b><em class="pm">北部（本部</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早的櫻花（寒緋櫻）開放。</span></button></li></ol>
+        <ol class="picks"><li><button type="button" class="pick" data-open="yaedake"><b>本部八重嶽櫻花祭</b><em class="pm">沖繩</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早開放的深粉色櫻花（寒緋櫻）祭。</span></button></li><li><button type="button" class="pick" data-open="f_penguinwalk"><b>旭山動物園企鵝散步</b><em class="pm">旭川</em><span class="pd">12月下旬～3月中旬</span><span class="pdx">只在冬天舉辦，一群帝企鵝排隊走在雪道上，據說是為了讓它們冬天多運動而開始的。</span></button></li><li><button type="button" class="pick" data-open="s_nakijin"><b>今歸仁城跡</b><em class="pm">沖繩</em><span class="pd">1月下旬～2月上旬</span><span class="pdx">日本最早的櫻花（寒緋櫻）開放。</span></button></li></ol>
         <dd class="sub">點選名稱可檢視詳情</dd></div></dl>
   <div class="wx" id="wx" hidden=""></div>
   <div class="wxnote" id="wxnote">無法載入即時天氣，顯示往年平均值。</div>
@@ -99,36 +102,36 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
    <div class="ghead"><h2>東京推薦行程</h2><p>東京的景點分散在各個街區，最好一天逛一兩個區域。只看市區2晚3天就夠，加上箱根、鎌倉或富士山的話4晚5天比較合適。</p></div>
    <nav class="wxmon ijump"><a href="/tw/itinerary/tokyo/" data-itin="tokyo" class="on" aria-current="page">東京</a><a href="/tw/itinerary/osaka/" data-itin="osaka">大阪</a><a href="/tw/itinerary/fukuoka/" data-itin="fukuoka">福岡</a><a href="/tw/itinerary/hokkaido/" data-itin="hokkaido">北海道</a><a href="/tw/itinerary/okinawa/" data-itin="okinawa">沖繩</a><a href="/tw/itinerary/nagoya/" data-itin="nagoya">名古屋</a><a href="/tw/itinerary/hiroshima/" data-itin="hiroshima">廣島</a><a href="/tw/itinerary/shikoku/" data-itin="shikoku">四国</a></nav>
    <section class="ifirst"><h3 class="sgh"><span>第一次去就選這條</span></h3><p class="ifr">能均衡地看到老東京和新東京，第一次去東京最穩妥。</p><div class="igrid"><a class="icard" href="/tw/itinerary/tokyo-3n4d/" data-itin="tokyo-3n4d">
-    <div class="ich"><span class="inb">3晚4天</span><span class="ist">17個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l1.5-5h15L21 10z"></path><path d="M3 10c0 1.4 1.3 2 2.25 2S7.5 11.4 7.5 10c0 1.4 1.3 2 2.25 2S12 11.4 12 10c0 1.4 1.3 2 2.25 2s2.25-.6 2.25-2c0 1.4 1.3 2 2.25 2S21 11.4 21 10"></path><path d="M10 20v-4.5h4V20"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Shibuya_Crossing%2C_Aerial.jpg/960px-Shibuya_Crossing%2C_Aerial.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="澀谷十字路口" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">3晚4天</span><span class="ist">17個地點</span></div>
     <h3>東京精華4天3晚</h3><p>把老東京和新東京分開遊覽的首遊路線。</p>
     <ol class="iflow"><li>淺草·晴空塔</li><li>原宿·澀谷·新宿</li><li>豐洲·銀座·台場</li><li>東京站·上野</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a></div></section>
    <section class="iall"><h3 class="sgh"><span>全部行程</span></h3><div class="igrid"><a class="icard" href="/tw/itinerary/fuji-day/" data-itin="fuji-day">
-    <div class="ich"><span class="inb day">一日遊</span><span class="ist">4個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20 9 9l4 6.5 2.5-3.5L21.5 20z"></path><path d="M7.5 11.6 9 13l1.4-1.3"></path><circle cx="17.5" cy="6" r="2"></circle></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Chuurei-tou_Fujiyoshida_17025277650_c59733d6ba_o.jpg/960px-Chuurei-tou_Fujiyoshida_17025277650_c59733d6ba_o.jpg?utm_source=ja.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="新倉山淺間公園（忠靈塔）" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb day">一日遊</span><span class="ist">4個地點</span></div>
     <h3>富士山河口湖一日遊</h3><p>從東京一早出發，一天逛遍富士山觀景勝地。</p>
     <ol class="iflow"><li>河口湖·忠靈塔</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a><a class="icard" href="/tw/itinerary/hakone-1n2d/" data-itin="hakone-1n2d">
-    <div class="ich"><span class="inb">1晚2天</span><span class="ist">6個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5c3 .8 15 .8 18 0M5 6.8 4.6 9M19 6.8l.4 2.2M3.5 9.5h17M7 9.5V21M17 9.5V21M11 9.5v3h2v-3"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Hakonejinja_-01.jpg/960px-Hakonejinja_-01.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="箱根神社" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">1晚2天</span><span class="ist">6個地點</span></div>
     <h3>箱根溫泉2天1晚</h3><p>在旅館住一晚，環遊美術館、火山谷和湖上游船的路線。</p>
     <ol class="iflow"><li>箱根湯本·雕刻之森</li><li>大涌谷·蘆之湖</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a><a class="icard" href="/tw/itinerary/tokyo-2n3d/" data-itin="tokyo-2n3d">
-    <div class="ich"><span class="inb">2晚3天</span><span class="ist">14個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5c3 .8 15 .8 18 0M5 6.8 4.6 9M19 6.8l.4 2.2M3.5 9.5h17M7 9.5V21M17 9.5V21M11 9.5v3h2v-3"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Sensoji_2023.jpg/960px-Sensoji_2023.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="浅草寺" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">2晚3天</span><span class="ist">14個地點</span></div>
     <h3>東京3天2晚</h3><p>初次去東京的短途路線，老東京、繁華街區和東京站各一天。</p>
     <ol class="iflow"><li>淺草·上野·秋葉原</li><li>原宿·澀谷·新宿</li><li>皇居·東京站（回國日）</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a><a class="icard" href="/tw/itinerary/tokyo-3n4d/" data-itin="tokyo-3n4d">
-    <div class="ich"><span class="inb">3晚4天</span><span class="ist">17個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l1.5-5h15L21 10z"></path><path d="M3 10c0 1.4 1.3 2 2.25 2S7.5 11.4 7.5 10c0 1.4 1.3 2 2.25 2S12 11.4 12 10c0 1.4 1.3 2 2.25 2s2.25-.6 2.25-2c0 1.4 1.3 2 2.25 2S21 11.4 21 10"></path><path d="M10 20v-4.5h4V20"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Shibuya_Crossing%2C_Aerial.jpg/960px-Shibuya_Crossing%2C_Aerial.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="澀谷十字路口" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">3晚4天</span><span class="ist">17個地點</span></div>
     <h3>東京精華4天3晚</h3><p>把老東京和新東京分開遊覽的首遊路線。</p>
     <ol class="iflow"><li>淺草·晴空塔</li><li>原宿·澀谷·新宿</li><li>豐洲·銀座·台場</li><li>東京站·上野</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a><a class="icard" href="/tw/itinerary/tokyo-sakura-3n4d/" data-itin="tokyo-sakura-3n4d">
-    <div class="ich"><span class="inb">3晚4天</span><span class="ist">14個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20 9 9l4 6.5 2.5-3.5L21.5 20z"></path><path d="M7.5 11.6 9 13l1.4-1.3"></path><circle cx="17.5" cy="6" r="2"></circle></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Meguro_River_Spring_2014%282%29.jpg/960px-Meguro_River_Spring_2014%282%29.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="中目黑目黑川" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">3晚4天</span><span class="ist">14個地點</span></div>
     <h3>東京賞櫻4天3晚（3月下旬～4月初）</h3><p>從上野公園、新宿御苑到目黑川，每天遊覽一兩處東京代表性賞櫻名所。</p>
     <ol class="iflow"><li>上野公園櫻花道</li><li>新宿御苑與目黑川夜櫻</li><li>皇居周邊與東京塔</li><li>淺草·晴空塔（回國日）</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a><a class="icard" href="/tw/itinerary/tokyo-kamakura-4n5d/" data-itin="tokyo-kamakura-4n5d">
-    <div class="ich"><span class="inb">4晚5天</span><span class="ist">25個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5c3 .8 15 .8 18 0M5 6.8 4.6 9M19 6.8l.4 2.2M3.5 9.5h17M7 9.5V21M17 9.5V21M11 9.5v3h2v-3"></path></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Templo_K%C5%8Dtoku-in%2C_Kamakura_-_2026_-_05.jpg/960px-Templo_K%C5%8Dtoku-in%2C_Kamakura_-_2026_-_05.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="鎌倉大佛（高德院）" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">4晚5天</span><span class="ist">25個地點</span></div>
     <h3>東京·橫濱·鎌倉5天4晚</h3><p>住在東京，分別花一天去海邊小鎮鎌倉和港口城市橫濱。</p>
     <ol class="iflow"><li>淺草·上野</li><li>澀谷·新宿</li><li>鎌倉·江之島</li><li>橫濱</li><li>東京站·銀座</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a><a class="icard" href="/tw/itinerary/tokyo-fuji-4n5d/" data-itin="tokyo-fuji-4n5d">
-    <div class="ich"><span class="inb">4晚5天</span><span class="ist">18個地點</span></div>
+    <div class="plate" style="--c:var(--ai)"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20 9 9l4 6.5 2.5-3.5L21.5 20z"></path><path d="M7.5 11.6 9 13l1.4-1.3"></path><circle cx="17.5" cy="6" r="2"></circle></svg></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Chuurei-tou_Fujiyoshida_17025277650_c59733d6ba_o.jpg/960px-Chuurei-tou_Fujiyoshida_17025277650_c59733d6ba_o.jpg?utm_source=ja.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="新倉山淺間公園（忠靈塔）" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="ich"><span class="inb">4晚5天</span><span class="ist">18個地點</span></div>
     <h3>東京·富士山河口湖5天4晚</h3><p>東京之旅中途在河口湖住一晚，近距離欣賞富士山。</p>
     <ol class="iflow"><li>淺草·晴空塔</li><li>河口湖·忠靈塔</li><li>忍野八海 → 東京</li><li>原宿·澀谷·新宿</li><li>皇居·東京站（回國日）</li></ol>
     <span class="igo">檢視行程<i> →</i></span></a></div></section>
@@ -140,6 +143,7 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
    </dl></section>
    <div class="wxlinks ttlinks"><a class="btn ghost" href="/tw/tokyo/stay/" data-stayc="tokyo" data-sub="">適合住宿的區域<i> →</i></a><a class="btn ghost" href="/tw/tokyo/weather/" data-wxc="tokyo" data-wxm="0">每月氣溫·降水<i> →</i></a></div>
   </div></main>
+</div><aside class="pts" id="pside" aria-label="旅行資訊"></aside></div>
 
 <footer><div class="wrap">Go Nihon Trip · 天氣 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 照片 <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> （每張照片的作者·授權資訊顯示在詳情頁面）· 交通時間和營業資訊可能變動，請在官方網站再次確認。<div class="flinks"><a href="/tw/about/" data-view="about">關於本站</a> · <a href="/tw/contact/" data-view="contact">聯絡我們</a> · <a href="/tw/privacy/" data-view="privacy">隱私政策</a></div></div></footer>
 
@@ -161,10 +165,10 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=2d77ad45"><\/s
 
 <div class="scrim" id="scrim" hidden=""></div>
 <aside class="drawer" id="drawer" hidden="" aria-modal="true" role="dialog"></aside>
-<script src="/areas.js?v=2d77ad45"></script>
-<script src="/autoreserve.js?v=2d77ad45"></script>
-<script src="/google_picks.js?v=2d77ad45"></script>
-<script src="/geo.js?v=2d77ad45"></script>
-<script src="/app.js?v=2d77ad45"></script>
+<script src="/areas.js?v=abd7b984"></script>
+<script src="/autoreserve.js?v=abd7b984"></script>
+<script src="/google_picks.js?v=abd7b984"></script>
+<script src="/geo.js?v=abd7b984"></script>
+<script src="/app.js?v=abd7b984"></script>
 </body>
 </html>
