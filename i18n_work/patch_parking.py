@@ -13,6 +13,12 @@ PO = {}
 for k, rows in osm.items():
     if k.startswith('ar') or k in cur or not rows: continue
     PO[k] = [int(round(rows[0]['d'] / 10.0) * 10) or 10, min(len(rows), 10)]
+# 좌표를 고친 곳(patch_geofix.FIX)은 예전 좌표로 잰 거리라 숫자를 빼고 '주변 주차장 있음'만 (2027-01-01, 새 좌표 500m 안 주차장 있는 것 확인). 확인 못 한 2곳은 뺌
+import sys; sys.path.insert(0, '/home/claude/i18n_work')
+from patch_geofix import FIX
+for k in FIX:
+    if k in ('s_nenba', 's_fuji5th'): PO.pop(k, None)
+    elif k in PO: PO[k][0] = 0
 
 BLOCK = '/*PARK_BEGIN*/\nconst PARK = ' + json.dumps(cur, ensure_ascii=False, separators=(',', ':')) + ';\nconst PARK_OSM = ' + json.dumps(PO, separators=(',', ':')) + ';\n' + r'''const PARK_T = {
  ko:{o:"전용 주차장 있음",n:"전용 주차장 없음 · 주변 유료 주차장 이용",m:"근처 공영·제휴 주차장 이용",cap:"약 {c}대",free:"무료",paid:"유료",r:"{m}분 {y}엔",v:"1회 {y}엔",d:"하루 최대 {y}엔",osm:"주변 주차장 있음 · 가장 가까운 곳 약 {d}m",map:"지도에서 주차장 찾기 ↗",src:"주차장: 공식 안내 기준(2026년 11월), 주변 주차장 위치 © OpenStreetMap contributors · 행사·성수기에는 만차·이용 제한이 있을 수 있어요."},
@@ -36,7 +42,7 @@ function parkRow(it){
     if(p.r) sub.push(T.r.replace("{m}",p.r[0]).replace("{y}",n(p.r[1])));
     if(p.v) sub.push(T.v.replace("{y}",n(p.v)));
     if(p.d) sub.push(T.d.replace("{y}",n(p.d)));
-  } else if(o){ main=T.osm.replace("{d}",o[0]); }
+  } else if(o){ main=o[0]?T.osm.replace("{d}",o[0]):T.osm.split(/ · |・/)[0]; }
   else return "";
   const mapU = g ? `https://www.google.com/maps/search/${encodeURIComponent("駐車場")}/@${g[0]},${g[1]},16z` : "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(it.jp+" 駐車場");
   return `<dt>주차장</dt><dd class="si pk"><span>${esc(main)}</span>${sub.length?`<span>${esc(sub.join(" · "))}</span>`:""}<a class="pkmap" href="${mapU}" target="_blank" rel="noopener">${esc(T.map)}</a></dd>`;

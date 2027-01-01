@@ -101,6 +101,10 @@ if __name__ == '__main__':
         s = open(f'{W}/{f}', encoding='utf-8').read()
         for k, (a, b) in FIX.items():
             if f.endswith('.py'): s, n = re.subn(r'(\("%s","\w+","\w+",\d+,)[\d.]+,[\d.]+' % k, lambda m: f'{m[1]}{a},{b}', s)
+            elif 'const PARK_OSM = ' in s:   # 주차장 거리표(같은 id를 씀)는 건드리지 않음
+                i = s.index('const PARK_OSM = '); j = s.index('\n', i); n = 0; o = []
+                for t in (s[:i], s[j:]): t, m_ = re.subn(r'("%s": ?\[)\d+(?:\.\d+)?, ?\d+(?:\.\d+)?\]' % k, lambda m: f'{m[1]}{a}, {b}]', t); o.append(t); n += m_
+                s = o[0] + s[i:j] + o[1]
             else: s, n = re.subn(r'("%s": ?\[)\d+(?:\.\d+)?, ?\d+(?:\.\d+)?\]' % k, lambda m: f'{m[1]}{a}, {b}]', s)
             if n: hit.add(k)
         open(f'{W}/{f}', 'w', encoding='utf-8').write(s)

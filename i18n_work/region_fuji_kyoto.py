@@ -309,11 +309,11 @@ POPULAR = [
   "s_nakameguro": {"f": "F", "h": [["24h"]]},
  }),
  POP("osaka", [
-  ("s_sumiyoshi", "shinsekai", "heritage", X("스미요시 다이샤", "Sumiyoshi Taisha", "住吉大社", "Santuario Sumiyoshi Taisha", "Sanctuaire Sumiyoshi Taisha", "住吉大社"), "住吉大社",
+  ("s_sumiyoshitaisha", "shinsekai", "heritage", X("스미요시 다이샤", "Sumiyoshi Taisha", "住吉大社", "Santuario Sumiyoshi Taisha", "Sanctuaire Sumiyoshi Taisha", "住吉大社"), "住吉大社",
    X("전국 스미요시 신사의 총본사. 반원형으로 솟은 붉은 다리 '소리하시'가 상징이에요.", "Head shrine of all Sumiyoshi shrines in Japan, famous for its steeply arched red Sorihashi bridge.", "全国の住吉神社の総本社。反り上がった朱色の「反橋」がシンボル。", "Santuario principal de todos los Sumiyoshi de Japón, famoso por su arqueado puente rojo Sorihashi.", "Sanctuaire principal de tous les Sumiyoshi du Japon, célèbre pour son pont rouge très arqué, le Sorihashi.", "全国住吉神社的总本社，高高拱起的朱红色“反桥”是它的象征。"),
    X("스미요시구", "Sumiyoshi-ku", "住吉区", "Sumiyoshi-ku", "Sumiyoshi-ku", "住吉区"), X("난카이 스미요시타이샤역 도보 3분", "3 min walk from Nankai Sumiyoshi-taisha Sta.", "南海 住吉大社駅から徒歩3分", "A 3 min a pie de la est. Nankai Sumiyoshi-taisha", "À 3 min à pied de la gare Nankai Sumiyoshi-taisha", "南海住吉大社站步行3分钟"),
    X("난바에서 난카이선으로 약 10분. 노면전차 한카이선을 타 보는 것도 재미있어요.", "About 10 min from Namba on the Nankai Line; riding the Hankai streetcar is fun too.", "難波から南海線で約10分。路面電車の阪堺線に乗るのも楽しいです。", "A unos 10 min de Namba en la línea Nankai; también es divertido ir en el tranvía Hankai.", "À env. 10 min de Namba par la ligne Nankai ; le tramway Hankai est aussi amusant.", "从难波乘南海线约10分钟，也可以体验路面电车阪堺线。"), 34.6125, 135.4930, "Sumiyoshi-taisha"),
- ], {"s_sumiyoshi": {"f": "F", "h": [["6:00", "17:00", 0, [4, 9]], ["6:30", "17:00", 0, [10, 3]]], "c": ["none"]}}),
+ ], {"s_sumiyoshitaisha": {"f": "F", "h": [["6:00", "17:00", 0, [4, 9]], ["6:30", "17:00", 0, [10, 3]]], "c": ["none"]}}),
  POP("osaka", [
   ("s_kodaiji", "kyoto", "heritage", X("고다이지", "Kodai-ji", "高台寺", "Kodai-ji", "Kodai-ji", "高台寺"), "高台寺",
    X("도요토미 히데요시의 부인 네네가 세운 절. 정원과 대나무숲, 가을 밤 조명이 아름다워요.", "A temple founded by Nene, wife of Toyotomi Hideyoshi, known for its gardens, bamboo grove and autumn night illuminations.", "豊臣秀吉の妻・ねねが建てた寺。庭園と竹林、秋の夜のライトアップが美しい。", "Templo fundado por Nene, esposa de Toyotomi Hideyoshi, con jardines, bambú e iluminaciones nocturnas en otoño.", "Temple fondé par Nene, épouse de Toyotomi Hideyoshi, réputé pour ses jardins, sa bambouseraie et ses illuminations d'automne.", "丰臣秀吉之妻宁宁所建的寺院，庭园、竹林和秋夜灯光都很美。"),

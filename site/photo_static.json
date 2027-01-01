@@ -184,11 +184,10 @@
 "commons": true
 },
 "churaumi": {
-"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Okinawa_Churaumi_Aquarium_logo.svg/960px-Okinawa_Churaumi_Aquarium_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"file": "Okinawa Churaumi Aquarium logo.svg",
-"lang": "en",
-"artist": "Okinawa Churaumi Aquarium",
-"license": "Public domain",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Whale_shark_at_Churauma_Aquarium%2C_Okinawa.jpg/960px-Whale_shark_at_Churauma_Aquarium%2C_Okinawa.jpg",
+"file": "Whale shark at Churauma Aquarium, Okinawa.jpg",
+"artist": "Mokkie",
+"license": "CC BY-SA 3.0",
 "commons": true
 },
 "kouri": {
@@ -328,11 +327,10 @@
 "commons": true
 },
 "beniimo": {
-"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Kambar_wh.jpg/960px-Kambar_wh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"file": "Kambar wh.jpg",
-"lang": "en",
-"artist": "Remi Tournebize",
-"license": "CC BY-SA 3.0",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/JP_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_%E9%82%A3%E9%9C%B8_Naha_%E5%9C%8B%E9%9A%9B%E9%80%9A_Kokusai-dori_shop_%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF_%E3%81%8A%E3%81%8B%E3%81%97%E3%81%94%E3%81%A6%E3%82%93_Okashigoten_food_January_2025_R12S_22.jpg/960px-JP_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_%E9%82%A3%E9%9C%B8_Naha_%E5%9C%8B%E9%9A%9B%E9%80%9A_Kokusai-dori_shop_%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF_%E3%81%8A%E3%81%8B%E3%81%97%E3%81%94%E3%81%A6%E3%82%93_Okashigoten_food_January_2025_R12S_22.jpg",
+"file": "JP 日本 Japan 沖繩 OKINAWA 那霸 Naha 國際通 Kokusai-dori shop 御菓子御殿 おかしごてん Okashigoten food January 2025 R12S 22.jpg",
+"artist": "Naha Mama Pavilionz",
+"license": "CC0",
 "commons": true
 },
 "ginza": {
@@ -392,11 +390,11 @@
 "commons": true
 },
 "tenjin": {
-"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Fukuoka_City_chuo-ward.png/960px-Fukuoka_City_chuo-ward.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"file": "Fukuoka City chuo-ward.png",
-"lang": "en",
-"artist": "User:Ningyou",
-"license": "CC BY-SA 2.5",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Tenjin-underground-mall.jpg/960px-Tenjin-underground-mall.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"file": "Tenjin-underground-mall.jpg",
+"lang": "ja",
+"artist": "MaedaAkihiko",
+"license": "CC BY-SA 4.0",
 "commons": true
 },
 "tanuki": {
@@ -416,11 +414,10 @@
 "commons": true
 },
 "hanami": {
-"src": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Castle_Himeji_sakura02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-"file": "Castle Himeji sakura02.jpg",
-"lang": "en",
-"artist": "",
-"license": "CC BY-SA 3.0",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Ueno-Park.JPG/960px-Ueno-Park.JPG",
+"file": "Ueno-Park.JPG",
+"artist": "Ukiyoe",
+"license": "Public domain",
 "commons": true
 },
 "dontaku": {
@@ -1725,14 +1722,6 @@
 "lang": "en",
 "artist": "Pontafon",
 "license": "CC BY-SA 3.0",
-"commons": true
-},
-"s_sumiyoshi": {
-"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Sumiyoshi-taisha%2C_keidai-2.jpg/960px-Sumiyoshi-taisha%2C_keidai-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-"file": "Sumiyoshi-taisha, keidai-2.jpg",
-"lang": "en",
-"artist": "Saigen Jiro",
-"license": "CC0",
 "commons": true
 },
 "s_fukuokajo": {
@@ -4421,6 +4410,14 @@
 "lang": "commons",
 "artist": "Rsa",
 "license": "CC BY-SA 3.0",
+"commons": true
+},
+"s_sumiyoshitaisha": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Sumiyoshi-taisha%2C_keidai-2.jpg/960px-Sumiyoshi-taisha%2C_keidai-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"file": "Sumiyoshi-taisha, keidai-2.jpg",
+"lang": "en",
+"artist": "Saigen Jiro",
+"license": "CC0",
 "commons": true
 }
 }
