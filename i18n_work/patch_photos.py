@@ -27,7 +27,7 @@ for f in FILES:
     else:
         a = 'let PHOTO = {};'; assert s.count(a) == 1; s = s.replace(a, BLOCK + a)
     for a, b in R:
-        if b in s: continue
+        if b in s or ('const imgTag' in a and 'const imgTag = id => PHOTO[id] ? `<img data-ph=' in s): continue  # patch_photoslide가 data-ph를 붙인 뒤
         assert s.count(a) == 1, (f, a[:50], s.count(a))
         s = s.replace(a, b)
     open(f, 'w', encoding='utf-8').write(s); print('patched', f, len(DATA), 'photos')

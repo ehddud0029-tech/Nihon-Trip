@@ -1,0 +1,8 @@
+.slbox{position:relative;overflow:hidden}
+.slbox img.sl{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover}
+.drawer .plate.slbox img.sl,.place .plate.slbox img.sl{object-fit:contain}
+.sldots{position:absolute;left:0;right:0;bottom:7px;z-index:2;display:flex;justify-content:center;gap:4px;pointer-events:none}
+.sldots i{width:5px;height:5px;border-radius:50%;background:#fff;opacity:.55;box-shadow:0 0 2px rgba(0,0,0,.6)}.sldots i.on{opacity:1;width:12px;border-radius:3px}
+.dlpics{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--line)}.dlpics .dlimg{height:100%;aspect-ratio:auto}
+.dph.slbox{border-radius:var(--r) var(--r) 0 0}.dph .sldots{bottom:auto;top:8px}
+.slcs{display:grid}.slcs .slc{grid-area:1/1;visibility:hidden}.slcs .slc.on{visibility:visible}
