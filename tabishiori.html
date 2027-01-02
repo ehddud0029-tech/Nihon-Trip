@@ -2440,6 +2440,18 @@ function cityScrollInit(){
   }
   requestAnimationFrame(cityArrows);
 }
+/* 실시간 시간별·주간 날씨 칸: 큰 도시·소도시 공용 (patch_wxlivesub.py) */
+function wxLiveHTML(w){
+  const j = jstParts(), d = w.daily, di = Math.max(0, d.time.indexOf(j.date));
+  const h = w.hourly, hi = Math.max(0, h.time.indexOf(`${j.date}T${j.hour}:00`));
+  const hours = hourlyChart(h, hi);
+  const days = d.time.slice(di).map((t,i)=>{
+    const dt = new Date(t+"T00:00:00");
+    const label = i===0?"오늘":i===1?"내일":`${dt.getMonth()+1}/${dt.getDate()} ${DOW[dt.getDay()]}`;
+    return `<div class="wxday${i===0?" today":""}"><b>${label}</b><span class="wxdi" title="${wmo(d.weather_code[di+i])}">${wicon(d.weather_code[di+i])}</span><span class="wxdc">${wmo(d.weather_code[di+i])}</span><span class="wxdt"><span class="hi">${rnd(d.temperature_2m_max[di+i])}°</span> / <span class="lo">${rnd(d.temperature_2m_min[di+i])}°</span></span><span class="wxdp">💧 ${d.precipitation_probability_max[di+i]??"–"}%</span></div>`;
+  }).join("");
+  return `${hours}<div class="wxweek"><div class="wxwhead">주간 날씨</div><div class="wxwgrid">${days}</div></div>`;
+}
 function renderCities(){
   const list = [["all","전체","日本"],...Object.entries(CITIES).map(([k,v])=>[k,v.ko,v.jp])];
   $("#cityscroll").hidden = st.view==="home";
@@ -2455,6 +2467,7 @@ function renderCities(){
   wxBox.hidden = true;   /* 시간별·주간 날씨는 날씨 페이지에서만 */
   window.WX_LIVE_HTML = "";
   setTimeout(()=>{ const lv=document.getElementById("wxLive"); if(lv){ lv.innerHTML=window.WX_LIVE_HTML||""; lv.parentElement.hidden=!window.WX_LIVE_HTML; } },0);
+  if(!c && st.view==="weather" && WX && WX[st.city]) window.WX_LIVE_HTML = wxLiveHTML(WX[st.city]);   // 교토·나라 등 소도시
   if(c){
     $("#brief").classList.remove("ball","bthemed");
     const j = jstParts();
@@ -2471,14 +2484,7 @@ function renderCities(){
         <dd class="wxnow"><span class="big">${rnd(curT)}°</span> <b>${wmo(curC)}</b><span class="wxicon" aria-hidden="true">${wicon(curC)}</span></dd>
         <dd class="sub wxline">체감 ${rnd(w.current.apparent_temperature)}° · 최고 <span class="hi">${rnd(d.temperature_2m_max[di])}°</span> · 최저 <span class="lo">${rnd(d.temperature_2m_min[di])}°</span></dd>
         <dd class="sub">강수확률 ${d.precipitation_probability_max[di]??"–"}%</dd></div>`;
-      const hours = hourlyChart(h, hi);
-      const days = d.time.slice(di).map((t,i)=>{
-        const dt = new Date(t+"T00:00:00");
-        const label = i===0?"오늘":i===1?"내일":`${dt.getMonth()+1}/${dt.getDate()} ${DOW[dt.getDay()]}`;
-        return `<div class="wxday${i===0?" today":""}"><b>${label}</b><span class="wxdi" title="${wmo(d.weather_code[di+i])}">${wicon(d.weather_code[di+i])}</span><span class="wxdc">${wmo(d.weather_code[di+i])}</span><span class="wxdt"><span class="hi">${rnd(d.temperature_2m_max[di+i])}°</span> / <span class="lo">${rnd(d.temperature_2m_min[di+i])}°</span></span><span class="wxdp">💧 ${d.precipitation_probability_max[di+i]??"–"}%</span></div>`;
-      }).join("");
-      wxBox.innerHTML = `${hours}<div class="wxweek"><div class="wxwhead">주간 날씨</div><div class="wxwgrid">${days}</div></div>`;
-      window.WX_LIVE_HTML = wxBox.innerHTML;
+      window.WX_LIVE_HTML = wxLiveHTML(w);
     }else{
       wxCell = `<div class="bw"><dt>${A?esc(A.ko)+" ":""}오늘 날씨</dt>
         <dd class="wxtime">${clock} <small>일본 현재</small></dd>
