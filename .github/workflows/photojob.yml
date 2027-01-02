@@ -1,0 +1,18 @@
+name: photo-more
+on:
+  push:
+    branches: [claude/project-thread-qfchtq]
+    paths: ['photojob/more.py', 'photojob/items.json']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q fonts-noto-cjk >/dev/null; pip install -q pillow
+      - run: cd photojob && python3 more.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add photojob && git commit -m "photo candidates" && git push
