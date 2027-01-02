@@ -829,6 +829,11 @@ ol.arlist .nm a{color:inherit;text-decoration:none}ol.arlist .nm a:hover{color:v
 .brief>.bgift>dt::before{content:"🎁"}
 .gifts{scroll-margin-top:150px}@media (max-width:599px){.gifts{scroll-margin-top:76px}}
 /*DDCSS_END*/
+/*GIFTCSS_BEGIN*/
+.brief.brief .bgift ol.picks{grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;padding-right:0}.brief.brief .bgift ol.picks .pick b{grid-column:2;border:0;padding:0;align-self:center}.brief.brief .bgift ol.picks .pick .pm{grid-column:3;justify-self:stretch;align-self:center;text-align:center;margin:0;white-space:nowrap}.brief.brief .bgift ol.picks .pick .pdx{grid-column:2/-1}
+.giftgrid.gfew{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.giftgrid.gnop .gphoto.gnone{height:64px}.giftgrid.gnop .gphoto.gnone svg{width:32px;height:32px}.giftgrid.gnop .gcredit{display:none}.giftgrid.gnop .gh{margin-top:8px}
+.gmoreg{margin-top:14px}.gmoreg summary{cursor:pointer;font-weight:700;color:var(--ai);padding:10px 0}.gmoreg[open] summary{margin-bottom:6px}
+/*GIFTCSS_END*/
 /*IECSS_BEGIN*/
 .ieat{margin:10px 0 2px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;gap:6px}
 .ieat .ieh{font-size:13px;font-weight:700;color:var(--shu)}.ieat .ieh::before{content:"🍽️ "}
@@ -2507,7 +2512,7 @@ function renderCities(){
     }else if(st.view==="shopping"){
       const gl = GIFTS.filter(x=>x.city===st.city), inA = x => A && (A.vg||A.tg||[A.key]).includes(x.sub);
       const gs = [...gl.filter(inA), ...gl.filter(x=>!inA(x))].slice(0,3);
-      topicCell = `<div class="bgift"><dt>${esc(where)} 사 갈 만한 선물</dt>${gs.length?`<ol class="picks">${gs.map(x=>`<li><span class="pick"><b>${esc(x.name)}</b><em class="pm">${esc((AREA[x.sub]&&AREA[x.sub].ko.split("·")[0])||CITIES[x.city].ko)}</em><span class="pdx">${esc(x.desc)}</span></span></li>`).join("")}</ol><dd class="sub links"><a href="#gifts">특산물·선물 추천 전체 보기 ↓</a></dd>`:`<dd class="sub">등록된 선물 정보가 없어요</dd>`}</div>`;
+      topicCell = `<div class="bgift"><dt>${esc(where)} 사 갈 만한 선물</dt>${gs.length?`<ol class="picks">${gs.map(x=>`<li><span class="pick"><b>${esc(x.name)}</b><em class="pm">${esc((AREA[x.sub]&&AREA[x.sub].ko.replace(/\s*\(.*$/,"").split("·")[0])||CITIES[x.city].ko)}</em><span class="pdx">${esc(x.desc)}</span></span></li>`).join("")}</ol><dd class="sub links"><a href="#gifts">특산물·선물 추천 전체 보기 ↓</a></dd>`:`<dd class="sub">등록된 선물 정보가 없어요</dd>`}</div>`;
     }else if(st.view==="transport"){
       const T = TRANSPORT[st.city];
       const q = encodeURIComponent((A?A.jp.split("・")[0]:c.jp)+" 駅");
@@ -2856,15 +2861,17 @@ const V = {
   }
   function giftSection(){
     const A = curArea();
-    let g = GIFTS.filter(x=>st.city==="all"||x.city===st.city);
+    let g = GIFTS.filter(x=>(st.city==="all"&&!x.more)||(x.city===st.city&&(!x.more||!A||x.sub===A.key)));   // 다른 지역 것은 대표 선물만 (patch_giftmore.py)
     if(A) g = [...g.filter(x=>x.sub===A.key), ...g.filter(x=>x.sub!==A.key)];
     if(!g.length) return "";
-    const place = x => (AREA[x.sub]?.ko.split("·")[0])||CITIES[x.city].ko;
-    return `<section class="gifts" id="gifts"><div class="sechead"><div><h2>특산물·선물 추천</h2><p>${st.city==="all"?"일본":esc(CITIES[st.city].ko)}에서 사 가기 좋은 선물과 파는 곳 ${g.length}가지${A?` · ${esc(A.ko)} 것을 먼저 보여드려요`:""}</p></div></div>
-      <div class="giftgrid">${g.map(x=>`<article class="gift${A&&x.sub===A.key?" here":""}">${!PHOTO[x.id]?`<div class="gphoto gnone" style="--c:var(${GIFT_C[x.cat]||"--shu"})">${SVGI(GIFT_ICON[x.cat]||MICON.shop)}</div><div class="gcredit" aria-hidden="true">&nbsp;</div>`:""}${PHOTO[x.id]?`<div class="gphoto">${imgTag(x.id)}</div><div class="gcredit slcs"><span class="slc on">사진: ${esc(PHOTO[x.id].artist||"")}${PHOTO[x.id].license?" · "+esc(PHOTO[x.id].license):""} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PHOTO[x.id].file)}" target="_blank" rel="noopener">위키미디어 공용</a></span>${(PHOTO_MORE[x.id]||[]).map(m=>`<span class="slc">사진: ${esc(m[2])} · ${esc(m[3])} · <a href="${phPage(m)}" target="_blank" rel="noopener">위키미디어 공용</a></span>`).join("")}</div>`:""}<div class="gh"><span class="gcat">${esc(x.cat)}</span><span class="gplace">${esc(place(x))}</span></div>
+    const place = x => (AREA[x.sub]?.ko.replace(/\s*\(.*$/,"").split("·")[0])||CITIES[x.city].ko;
+    const own = A ? g.filter(x=>x.sub===A.key) : g, rest = A ? g.filter(x=>x.sub!==A.key) : [];
+    const gcards = l => `<div class="giftgrid${l.length<5?" gfew":""}${l.some(x=>PHOTO[x.id])?"":" gnop"}">${l.map(x=>`<article class="gift${A&&x.sub===A.key?" here":""}">${!PHOTO[x.id]?`<div class="gphoto gnone" style="--c:var(${GIFT_C[x.cat]||"--shu"})">${SVGI(GIFT_ICON[x.cat]||MICON.shop)}</div><div class="gcredit" aria-hidden="true">&nbsp;</div>`:""}${PHOTO[x.id]?`<div class="gphoto">${imgTag(x.id)}</div><div class="gcredit slcs"><span class="slc on">사진: ${esc(PHOTO[x.id].artist||"")}${PHOTO[x.id].license?" · "+esc(PHOTO[x.id].license):""} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PHOTO[x.id].file)}" target="_blank" rel="noopener">위키미디어 공용</a></span>${(PHOTO_MORE[x.id]||[]).map(m=>`<span class="slc">사진: ${esc(m[2])} · ${esc(m[3])} · <a href="${phPage(m)}" target="_blank" rel="noopener">위키미디어 공용</a></span>`).join("")}</div>`:""}<div class="gh"><span class="gcat">${esc(x.cat)}</span><span class="gplace">${esc(place(x))}</span></div>
         <h3>${esc(x.name)}</h3><div class="gjp">${esc(x.jp)}</div><p>${esc(x.desc)}</p>
-        <div class="gwhere"><b>파는 곳</b>${x.where.map(([ko,q])=>`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${esc(ko)} ↗</a>`).join("")}</div></article>`).join("")}</div>
-      <p class="credit">공항·주요 역의 기념품 매장에서도 대부분 살 수 있어요. 영업시간과 재고는 구글 지도 링크에서 확인하세요.</p></section>`;
+        <div class="gwhere"><b>파는 곳</b>${x.where.map(([ko,q])=>`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${esc(ko)} ↗</a>`).join("")}</div></article>`).join("")}</div>`;
+    return `<section class="gifts" id="gifts"><div class="sechead"><div><h2>특산물·선물 추천</h2><p>${st.city==="all"?"일본":esc(CITIES[st.city].ko)}에서 사 가기 좋은 선물과 파는 곳 ${g.length}가지${A?` · ${esc(A.ko)} 것을 먼저 보여드려요`:""}</p></div></div>
+      ${gcards(own.length?own:rest)}${own.length&&rest.length?`<details class="gmoreg"><summary>다른 지역의 대표 선물도 보기</summary>${gcards(rest)}</details>`:""}
+      <p class="credit">공항·주요 역의 기념품 매장에서도 대부분 살 수 있어요. 영업시간과 재고는 구글 지도 링크에서 확인하세요.</p><p class="credit">고기가 든 먹거리(부타만·시우마이 등)와 생과일은 한국을 비롯한 많은 나라에 가지고 들어갈 수 없어요. 일본에서 드세요.</p></section>`;
   }
   const base = SHOPS.filter(it=>inCity(it)&&matchQ(it));
   const sub = base.filter(inSub), fallback = curArea() && !sub.length;
