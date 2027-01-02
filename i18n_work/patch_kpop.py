@@ -3,7 +3,7 @@
 - 내용은 클룩 제휴 포털 '기타 툴 > 숙소 프로모션 > 위젯 생성'(제휴 ID 150228 Go Nihon Trip, 국가 일본 1012, BEST 프로모션 tag 0, 원화, 6개)의 공식 위젯.
   사진·가격·링크는 클룩이 열 때마다 새로 채움. 클룩 사진은 이 위젯 안에서만 쓸 수 있으니 따로 저장해 쓰지 말 것.
 - 위젯이 준비됐다는 신호(sync-height)를 받은 뒤에만 팝업을 띄움(광고 차단 등으로 안 오면 안 띄움). 숙소가 있는데도 높이를 0으로 알려 주는 때가 많아(클룩 쪽 측정 오류, 2027-01-02 확인) 그때는 6곳 기준 높이를 씀.
-- 8개 언어 첫 화면(KPT에 문구·통화가 있는 언어)에서, 방문(탭)마다 한 번. 위젯 안 글자는 data-lang이 아니라 방문자 브라우저 언어를 따름(2027-01-02 확인). '오늘 하루 보지 않기'는 그날 하루 숨김. PC는 가운데 창, 모바일(700px 이하)은 화면 아래 작은 창에서 옆으로 넘겨 봄.
+- 8개 언어 첫 화면과 숙소 화면(stay)에서 들어온 지 2.5초 뒤(KPOP.wait), 방문(탭)마다 화면별로 한 번씩(사용자 요청 2027-01-02). KPT에 문구·통화가 있는 언어만. 위젯 안 글자는 data-lang이 아니라 방문자 브라우저 언어를 따름(2027-01-02 확인). '오늘 하루 보지 않기'는 그날 하루 숨김. PC는 가운데 창, 모바일(700px 이하)은 화면 아래 작은 창에서 옆으로 넘겨 봄.
 - 페이지 생성(gen.py)처럼 자동 조작 브라우저에서는 안 뜸(navigator.webdriver). 시험할 때는 window.NT_KPOP=1.
 html·pre에 적용, 여러 번 돌려도 안전. patch_klook.py·patch_portal.py 뒤에 실행."""
 import re
@@ -29,7 +29,8 @@ CSS = '''/*KPOPCSS_BEGIN*/
 '''
 JS = r'''/*KPOP_BEGIN*/
 /* 첫 화면 클룩 숙소 특가 팝업 (i18n_work/patch_kpop.py) */
-const KPOP = {on:false, h:0, mob:false, n:6};
+const KPOP = {on:false, h:0, mob:false, n:6, wait:2500, at:0, done:{}};   // at: 지금 화면에 들어온 시각
+const kpKey = v => v==="home"?"nt_kpop":"nt_kpop_"+v;
 /* [제목, 광고 표시, 닫기, 오늘 하루 보지 않기, 불러오는 중, 제휴 안내, 통화, 위젯 언어] */
 const KPT = {
   ko:["일본 숙소 특가","광고","닫기","오늘 하루 보지 않기","숙소를 불러오고 있어요.",KLOOK_NOTE,"KRW","ko"],
@@ -51,10 +52,10 @@ function kpFit(){
   ins.style.width=w+"px"; ins.style.height=h+"px"; f.style.height=h+"px"; ins.style.transform=`scale(${s})`;
   box.style.width=Math.floor(w*s)+"px"; box.style.height=Math.floor(h*s)+"px";
 }
-function kpClose(day){ const el=$("#kpop"); if(!el) return; if(day) kpSet(()=>localStorage,"nt_kpop",kpDay()); const b=KPOP.back; el.remove(); KPOP.on=false; KPOP.h=0; if(b&&b.isConnected&&b!==document.body) b.focus({preventScroll:true}); }
+function kpClose(day){ const el=$("#kpop"); if(!el) return; if(day) kpSet(()=>localStorage,"nt_kpop",kpDay()); const b=KPOP.back; el.remove(); clearTimeout(KPOP.t); clearTimeout(KPOP.s); KPOP.on=false; KPOP.h=0; KPOP.v=""; if(b&&b.isConnected&&b!==document.body) b.focus({preventScroll:true}); }
 function kpShow(){
-  const el=$("#kpop"); if(!el || KPOP.on) return; if(st.view!=="home" || document.body.classList.contains("is-search")){ kpClose(); return; }
-  KPOP.on=true; KPOP.back=document.activeElement; kpFit(); el.classList.add("on"); el.removeAttribute("aria-hidden"); kpSet(()=>sessionStorage,"nt_kpop","1");
+  const el=$("#kpop"); if(!el || KPOP.on) return; if(st.view!==KPOP.v || document.body.classList.contains("is-search")){ kpClose(); return; }
+  KPOP.on=true; KPOP.back=document.activeElement; kpFit(); el.classList.add("on"); el.removeAttribute("aria-hidden"); kpSet(()=>sessionStorage,kpKey(KPOP.v),"1");
   if(!KPOP.mob) el.querySelector(".kpopx").focus({preventScroll:true});
 }
 function kpLoad(){
@@ -68,22 +69,26 @@ window.addEventListener("message",e=>{
   if(e.origin!=="https://affiliate.klook.com" || !e.data || e.data.event!=="sync-height") return;
   const f=document.querySelector("#kpop iframe"); if(!f || f.contentWindow!==e.source) return;
   let h=+e.data.data||0; if(h<200){ if(KPOP.h) return; h=KPOP.mob?2118:740; }
-  clearTimeout(KPOP.t); if(KPOP.mob) KPOP.n=Math.max(1,Math.min(6,Math.round(h/353))); KPOP.h=h; setTimeout(()=>{ kpFit(); kpShow(); },300);
+  clearTimeout(KPOP.t); if(KPOP.mob) KPOP.n=Math.max(1,Math.min(6,Math.round(h/353))); KPOP.h=h; clearTimeout(KPOP.s); KPOP.s=setTimeout(()=>{ kpFit(); kpShow(); },Math.max(300,KPOP.at+KPOP.wait-performance.now()));
 });
 function kpStart(){
-  if(KPOP.done || st.view!=="home" || !KLOOK_AID || !kpT() || (navigator.webdriver && !window.NT_KPOP)) return;
-  if(kpGet(()=>sessionStorage,"nt_kpop") || kpGet(()=>localStorage,"nt_kpop")===kpDay()){ KPOP.done=true; return; }
-  KPOP.done=true;
-  const go=()=>setTimeout(()=>{ if(st.view!=="home"){ KPOP.done=false; return; }
-    const el=document.createElement("div"); const t=kpT(); el.className="kpop notranslate"; el.id="kpop"; el.setAttribute("aria-hidden","true");
+  const v=st.view;
+  if(!["home","stay"].includes(v) || KPOP.done[v] || !KLOOK_AID || !kpT() || (navigator.webdriver && !window.NT_KPOP)) return;
+  KPOP.done[v]=true;
+  if(kpGet(()=>sessionStorage,kpKey(v)) || kpGet(()=>localStorage,"nt_kpop")===kpDay()) return;
+  const go=()=>setTimeout(()=>{ if(st.view!==v || $("#kpop")){ KPOP.done[v]=false; return; }
+    KPOP.v=v; const el=document.createElement("div"); const t=kpT(); el.className="kpop notranslate"; el.id="kpop"; el.setAttribute("aria-hidden","true");
     el.innerHTML=`<div class="kpopb" role="dialog" aria-labelledby="kpopt"><div class="kpoph"><h2 id="kpopt">${t[0]}</h2><small>${t[1]}</small><button type="button" class="kpopx" data-kpx="1" aria-label="${t[2]}">×</button></div><div class="kpopw"><div class="kpops"></div></div><div class="kpopf"><p>${esc(t[5])}</p><button type="button" data-kpx="day">${t[3]}</button></div></div>`;
-    document.body.append(el); kpLoad(); },800);
+    document.body.append(el); kpLoad(); },100);
   if(document.readyState==="complete") go(); else window.addEventListener("load",go,{once:true});
 }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-kpx]"); if(b) kpClose(b.dataset.kpx==="day"); else if(e.target.id==="kpop") kpClose(); });
 document.addEventListener("keydown",e=>{ if(!KPOP.on) return; if(e.key==="Escape") kpClose(); });
 window.addEventListener("resize",()=>{ if(!KPOP.on) return; if((innerWidth<=700)!==KPOP.mob) kpClose(); else kpFit(); });
-const _kpRender = render; render = function(){ _kpRender(); if(KPOP.on && st.view!=="home") kpClose(); kpStart(); };
+const _kpRender = render; render = function(){ _kpRender();
+  if(KPOP.cur!==st.view){ if(KPOP.cur) KPOP.at=performance.now(); KPOP.cur=st.view; }
+  if(KPOP.v && st.view!==KPOP.v){ if(!KPOP.on) KPOP.done[KPOP.v]=false; kpClose(); }
+  kpStart(); };
 /*KPOP_END*/
 '''
 for f in FILES:
