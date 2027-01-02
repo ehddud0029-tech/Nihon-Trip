@@ -24,11 +24,11 @@ function kpLoad(){
   const s=document.createElement("script"); s.async=true; s.src="https://affiliate.klook.com/widget/fetch-iframe-init.js"; s.onload=s.onerror=()=>s.remove(); document.head.append(s);
   clearTimeout(KPOP.t); KPOP.t=setTimeout(kpRetry,6000);
 }
-const kpRetry = () => { if(KPOP.on) return; clearTimeout(KPOP.t); if(KPOP.try<3 && st.view==="home") kpLoad(); else kpClose(); };
+const kpRetry = () => { if(KPOP.on) return; clearTimeout(KPOP.t); if(KPOP.try<6 && st.view==="home") kpLoad(); else kpClose(); };
 window.addEventListener("message",e=>{
   if(e.origin!=="https://affiliate.klook.com" || !e.data || e.data.event!=="sync-height") return;
   const f=document.querySelector("#kpop iframe"); if(!f || f.contentWindow!==e.source) return;
-  const h=+e.data.data||0; if(h<200){ if(!KPOP.on){ clearTimeout(KPOP.t); KPOP.t=setTimeout(kpRetry,700); } return; }
+  const h=+e.data.data||0; if(h<200){ if(!KPOP.on){ clearTimeout(KPOP.t); KPOP.t=setTimeout(kpRetry,500); } return; }
   clearTimeout(KPOP.t); if(KPOP.mob) KPOP.n=Math.max(1,Math.min(6,Math.round(h/362))); KPOP.h=h; setTimeout(()=>{ kpFit(); kpShow(); },300);
 });
 function kpStart(){
