@@ -168,4 +168,5 @@ python3 /home/claude/nihon-src/restore.py
 - 같은 id를 쓰던 스미요시 신사 둘 나누기 + 틀린 사진 4장(2027-01-01, i18n_work/patch_dupid.py): 오사카 스미요시 다이샤는 s_sumiyoshitaisha. region_inject 뒤에 다시 돌리고 patch_photos.py도 이어서.
 - 포털형 새 디자인(2027-01-01, 사용자 요청·승인, i18n_work/patch_portal.py + portal.css + portal.js): 가운데 검색창, 둥근 메뉴, 흰 카드 2단, 첫 화면 보드(N월의 일본·테마별 여행·추천 일정), 옆 위젯(#pside, 방문자 브라우저에서만 그림), 할인 예약의 겹치는 상품은 싼 쪽만. 디자인은 portal.css·portal.js를 고치고 patch_portal.py를 다시 돌려요. 축제 등 사진 보강은 portal_photos.py(→ patch_photos.py). 번역은 tr/zh/th_portal.tsv.
 - 모바일(1020px 이하)에서는 옆 위젯을 숨기고 메뉴에 맞는 쿠폰만 보여요(사용자 요청 2027-01-01, portal.js ptMob).
-- 첫 화면 클룩 숙소 특가 팝업(2027-01-02, 사용자 요청·승인, `i18n_work/patch_kpop.py`, html·pre, 여러 번 돌려도 안전): 클룩 제휴 포털 '숙소 프로모션' 공식 위젯(aid 150228, 일본 1012)을 씀. 한국어 첫 화면에서 탭마다 한 번, '오늘 하루 보지 않기' 있음. 자동 조작 브라우저에서는 안 뜸(시험: window.NT_KPOP=1). patch_portal.py를 다시 돌리면 이 패치도 다시.
+- 첫 화면 클룩 숙소 특가 팝업(2027-01-02, 사용자 요청·승인, `i18n_work/patch_kpop.py`, html·pre, 여러 번 돌려도 안전): 클룩 제휴 포털 '숙소 프로모션' 공식 위젯(aid 150228, 일본 1012)을 씀. 첫 화면(8개 언어)에서 탭마다 한 번, '오늘 하루 보지 않기' 있음. 자동 조작 브라우저에서는 안 뜸(시험: window.NT_KPOP=1). patch_portal.py를 다시 돌리면 이 패치도 다시.
+- 외국어 팝업·쿠폰(2027-01-02, 사용자 승인): 팝업은 8개 언어(patch_kpop.py의 KPT: 문구·통화, 위젯 안 글자는 방문자 브라우저 언어를 따름). 쿠폰은 오른쪽 칸(portal.js의 FCT 문구·FCK 클룩 코드·FTRIP 트립닷컴), 클룩 코드는 거주 국가 제한이 있어 언어마다 다름, 전부 2027-01-31까지라 2월에 새 코드로 교체. patch_portal.py → patch_kpop.py 순서.

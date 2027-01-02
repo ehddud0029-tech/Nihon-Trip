@@ -3,7 +3,7 @@
 - 내용은 클룩 제휴 포털 '기타 툴 > 숙소 프로모션 > 위젯 생성'(제휴 ID 150228 Go Nihon Trip, 국가 일본 1012, BEST 프로모션 tag 0, 원화, 6개)의 공식 위젯.
   사진·가격·링크는 클룩이 열 때마다 새로 채움. 클룩 사진은 이 위젯 안에서만 쓸 수 있으니 따로 저장해 쓰지 말 것.
 - 위젯이 준비됐다는 신호(sync-height)를 받은 뒤에만 팝업을 띄움(광고 차단 등으로 안 오면 안 띄움). 숙소가 있는데도 높이를 0으로 알려 주는 때가 많아(클룩 쪽 측정 오류, 2027-01-02 확인) 그때는 6곳 기준 높이를 씀.
-- 한국어 첫 화면에서만, 방문(탭)마다 한 번. '오늘 하루 보지 않기'는 그날 하루 숨김. PC는 가운데 창, 모바일(700px 이하)은 화면 아래 작은 창에서 옆으로 넘겨 봄.
+- 8개 언어 첫 화면(KPT에 문구·통화가 있는 언어)에서, 방문(탭)마다 한 번. 위젯 안 글자는 data-lang이 아니라 방문자 브라우저 언어를 따름(2027-01-02 확인). '오늘 하루 보지 않기'는 그날 하루 숨김. PC는 가운데 창, 모바일(700px 이하)은 화면 아래 작은 창에서 옆으로 넘겨 봄.
 - 페이지 생성(gen.py)처럼 자동 조작 브라우저에서는 안 뜸(navigator.webdriver). 시험할 때는 window.NT_KPOP=1.
 html·pre에 적용, 여러 번 돌려도 안전. patch_klook.py·patch_portal.py 뒤에 실행."""
 import re
@@ -30,6 +30,18 @@ CSS = '''/*KPOPCSS_BEGIN*/
 JS = r'''/*KPOP_BEGIN*/
 /* 첫 화면 클룩 숙소 특가 팝업 (i18n_work/patch_kpop.py) */
 const KPOP = {on:false, h:0, mob:false, n:6};
+/* [제목, 광고 표시, 닫기, 오늘 하루 보지 않기, 불러오는 중, 제휴 안내, 통화, 위젯 언어] */
+const KPT = {
+  ko:["일본 숙소 특가","광고","닫기","오늘 하루 보지 않기","숙소를 불러오고 있어요.",KLOOK_NOTE,"KRW","ko"],
+  en:["Japan hotel deals","Ad","Close","Don't show again today","Loading hotels…","Klook affiliate links. Go Nihon Trip earns a commission when you book through them.","USD","en-US"],
+  ja:["日本のホテル特集","広告","閉じる","今日は表示しない","ホテルを読み込んでいます…","Klookのアフィリエイトリンクです。予約されるとGo Nihon Tripが手数料を受け取ります。","JPY","ja"],
+  zh:["日本酒店特惠","广告","关闭","今天不再显示","正在加载酒店…","此为Klook联盟链接。通过链接预订后，Go Nihon Trip会获得佣金。","CNY","zh-CN"],
+  tw:["日本飯店特惠","廣告","關閉","今天不再顯示","正在載入飯店…","此為Klook聯盟連結。透過連結預訂後，Go Nihon Trip會獲得佣金。","TWD","zh-TW"],
+  es:["Ofertas de hoteles en Japón","Publicidad","Cerrar","No mostrar más hoy","Cargando hoteles…","Enlaces de afiliado de Klook. Go Nihon Trip recibe una comisión si reservas a través de ellos.","EUR","es"],
+  fr:["Offres d'hôtels au Japon","Publicité","Fermer","Ne plus afficher aujourd'hui","Chargement des hôtels…","Liens affiliés Klook. Go Nihon Trip perçoit une commission si vous réservez via ces liens.","EUR","fr"],
+  th:["ดีลโรงแรมในญี่ปุ่น","โฆษณา","ปิด","ไม่แสดงอีกในวันนี้","กำลังโหลดโรงแรม…","ลิงก์พันธมิตรของ Klook เมื่อจองผ่านลิงก์นี้ Go Nihon Trip จะได้รับค่าคอมมิชชัน","THB","th"],
+};
+const kpT = () => KPT[(window.I18N&&window.I18N.lang)||"ko"];
 const kpGet = (s,k) => { try{ return s().getItem(k); }catch(e){ return null; } }, kpSet = (s,k,v) => { try{ s().setItem(k,v); }catch(e){} };
 const kpDay = () => { const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
 function kpFit(){
@@ -48,7 +60,7 @@ function kpShow(){
 function kpLoad(){
   const el=$("#kpop"); if(!el) return; KPOP.mob=innerWidth<=700;
   const box=el.querySelector(".kpops");
-  box.innerHTML=`<p class="kpopl">숙소를 불러오고 있어요.</p><ins class="klk-aff-widget" style="width:${KPOP.mob?300:900}px" data-aid="${KLOOK_AID}" data-dest_id="1012" data-tag_id="0" data-currency="KRW" data-lang="ko" data-label1="" data-label2="" data-label3="" data-prod="deals_widget" data-total="6"></ins>`;
+  box.innerHTML=`<p class="kpopl">${kpT()[4]}</p><ins class="klk-aff-widget" style="width:${KPOP.mob?300:900}px" data-aid="${KLOOK_AID}" data-dest_id="1012" data-tag_id="0" data-currency="${kpT()[6]}" data-lang="${kpT()[7]}" data-label1="" data-label2="" data-label3="" data-prod="deals_widget" data-total="6"></ins>`;
   const s=document.createElement("script"); s.async=true; s.src="https://affiliate.klook.com/widget/fetch-iframe-init.js"; s.onload=s.onerror=()=>s.remove(); document.head.append(s);
   clearTimeout(KPOP.t); KPOP.t=setTimeout(()=>{ if(!KPOP.on) kpClose(); },10000);
 }
@@ -59,12 +71,12 @@ window.addEventListener("message",e=>{
   clearTimeout(KPOP.t); if(KPOP.mob) KPOP.n=Math.max(1,Math.min(6,Math.round(h/353))); KPOP.h=h; setTimeout(()=>{ kpFit(); kpShow(); },300);
 });
 function kpStart(){
-  if(KPOP.done || st.view!=="home" || !klookOn() || (navigator.webdriver && !window.NT_KPOP)) return;
+  if(KPOP.done || st.view!=="home" || !KLOOK_AID || !kpT() || (navigator.webdriver && !window.NT_KPOP)) return;
   if(kpGet(()=>sessionStorage,"nt_kpop") || kpGet(()=>localStorage,"nt_kpop")===kpDay()){ KPOP.done=true; return; }
   KPOP.done=true;
   const go=()=>setTimeout(()=>{ if(st.view!=="home"){ KPOP.done=false; return; }
-    const el=document.createElement("div"); el.className="kpop"; el.id="kpop"; el.setAttribute("aria-hidden","true");
-    el.innerHTML=`<div class="kpopb" role="dialog" aria-labelledby="kpopt"><div class="kpoph"><h2 id="kpopt">일본 숙소 특가</h2><small>광고</small><button type="button" class="kpopx" data-kpx="1" aria-label="닫기">×</button></div><div class="kpopw"><div class="kpops"></div></div><div class="kpopf"><p>${esc(KLOOK_NOTE)}</p><button type="button" data-kpx="day">오늘 하루 보지 않기</button></div></div>`;
+    const el=document.createElement("div"); const t=kpT(); el.className="kpop notranslate"; el.id="kpop"; el.setAttribute("aria-hidden","true");
+    el.innerHTML=`<div class="kpopb" role="dialog" aria-labelledby="kpopt"><div class="kpoph"><h2 id="kpopt">${t[0]}</h2><small>${t[1]}</small><button type="button" class="kpopx" data-kpx="1" aria-label="${t[2]}">×</button></div><div class="kpopw"><div class="kpops"></div></div><div class="kpopf"><p>${esc(t[5])}</p><button type="button" data-kpx="day">${t[3]}</button></div></div>`;
     document.body.append(el); kpLoad(); },800);
   if(document.readyState==="complete") go(); else window.addEventListener("load",go,{once:true});
 }
