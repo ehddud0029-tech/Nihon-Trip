@@ -720,6 +720,11 @@ ol.arlist .nm a{color:inherit;text-decoration:none}ol.arlist .nm a:hover{color:v
 .brief>.bgift>dt::before{content:"🎁"}
 .gifts{scroll-margin-top:150px}@media (max-width:599px){.gifts{scroll-margin-top:76px}}
 /*DDCSS_END*/
+/*GIFTCSS_BEGIN*/
+.brief.brief .bgift ol.picks{grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;padding-right:0}.brief.brief .bgift ol.picks .pick b{grid-column:2;border:0;padding:0;align-self:center}.brief.brief .bgift ol.picks .pick .pm{grid-column:3;justify-self:stretch;align-self:center;text-align:center;margin:0;white-space:nowrap}.brief.brief .bgift ol.picks .pick .pdx{grid-column:2/-1}
+.giftgrid.gfew{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.giftgrid.gnop .gphoto.gnone{height:64px}.giftgrid.gnop .gphoto.gnone svg{width:32px;height:32px}.giftgrid.gnop .gcredit{display:none}.giftgrid.gnop .gh{margin-top:8px}
+.gmoreg{margin-top:14px}.gmoreg summary{cursor:pointer;font-weight:700;color:var(--ai);padding:10px 0}.gmoreg[open] summary{margin-bottom:6px}
+/*GIFTCSS_END*/
 /*IECSS_BEGIN*/
 .ieat{margin:10px 0 2px;padding:10px 12px;background:var(--surface);border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;gap:6px}
 .ieat .ieh{font-size:13px;font-weight:700;color:var(--shu)}.ieat .ieh::before{content:"🍽️ "}
