@@ -29,14 +29,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Shippori+Mincho+B1:wght@700&display=swap">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<link rel="stylesheet" href="/app.css?v=bb148a69">
+<link rel="stylesheet" href="/app.css?v=76d0ecbe">
 <script>window.NT_BASE="/";(function(){var B=NT_BASE,p=location.pathname,r=p.toLowerCase().indexOf(B.toLowerCase())===0?p.slice(B.length):p.replace(/^\//,"");
 var cur=(r.match(/^(en|ja|zh|tw|th|es|fr)(\/|$)/)||[])[1]||"ko",q=(location.search.match(/[?&]lang=(ko|en|ja|zh|tw|th|es|fr)\b/)||[])[1],s=null;
 try{s=localStorage.getItem("tabishiori-lang")}catch(e){} if(q){try{localStorage.setItem("tabishiori-lang",q)}catch(e){}}
 var want=q||(cur==="ko"&&/^(en|ja|zh|tw|th|es|fr)$/.test(s||"")&&!/bot|crawl|spider|slurp|yeti|daum|bing/i.test(navigator.userAgent)?s:null);
 if(want&&want!==cur){var bare=cur==="ko"?r:r.replace(/^(en|ja|zh|tw|th|es|fr)\/?/,"");location.replace(B+(want==="ko"?"":want+"/")+bare+location.hash);return;}
 window.NT_LANG=cur;document.documentElement.lang=cur==="zh"?"zh-Hans":cur==="tw"?"zh-Hant":cur;
-if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=bb148a69"><\/script><script src="'+B+'engine.js?v=bb148a69"><\/script>');})();</script>
+if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=76d0ecbe"><\/script><script src="'+B+'engine.js?v=76d0ecbe"><\/script>');})();</script>
 </head>
 <body>
 <header class="top">
@@ -86,15 +86,16 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=bb148a69"><\/s
    <label class="hsf"><span>체크인</span><input type="date" name="in" min="2027-01-02" value="2027-01-16" required=""></label>
    <label class="hsf"><span>체크아웃</span><input type="date" name="out" min="2027-01-02" value="2027-01-19" required=""></label>
    <label class="hsf hsg"><span>성인</span><select name="ad"><option>1</option><option selected="">2</option><option>3</option><option>4</option></select></label>
-   <button type="submit">검색 ↗</button></div></form><aside class="kcp" aria-label="클룩 할인 쿠폰"><p class="kcph"><b>🎫 클룩 할인 쿠폰</b><span>코드를 복사해서 클룩 결제 화면에 넣으세요.</span></p><ul class="kcpl"><li><span class="kcpv">5% 할인</span><span class="kcpn"><b>클룩 앱 첫 숙소 예약</b><small>클룩 앱에서 숙소를 처음 예약할 때만 적용</small></span><button type="button" class="kcpc" data-kcp="HOTELONAPP" aria-label="쿠폰 코드 HOTELONAPP 복사"><b>HOTELONAPP</b><small>코드 복사</small></button><a class="kcpg" href="https://www.klook.com/ko/hotels/?aid=150228" target="_blank" rel="sponsored noopener">상품 보기</a></li></ul>
-   <p class="adnote"><b>광고</b> 클룩 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받아요.</p></aside><aside class="kcp tcp" aria-label="트립닷컴 일본 할인 쿠폰"><p class="kcph"><b>🎫 트립닷컴 일본 할인 쿠폰</b><span>코드 입력 없이, 로그인하고 쿠폰을 받으면 돼요.</span></p><ul class="kcpl"><li><span class="kcpv">50% 할인</span><span class="kcpn"><b>일본 호텔</b><small>최대 10만원 할인 · 앱 전용</small></span><span class="kcpw">매주 수요일 오전 11시 선착순</span></li><li><span class="kcpv">5% 할인</span><span class="kcpn"><b>일본 호텔 3박 이상</b><small>'일본 여행 쿠폰팩'에 들어 있어요</small></span><span class="kcpw">'모두 발급받기'로 받기</span></li></ul>
-   <a class="kcpg" href="https://kr.trip.com/sale/w/37676/gojapan.html?locale=ko-kr&amp;curr=krw&amp;Allianceid=11318805&amp;SID=338752058&amp;trip_sub1=gonihon_coupon" target="_blank" rel="sponsored noopener">쿠폰 받으러 가기</a>
-   <p class="adnote"><b>광고</b> 선착순 쿠폰은 금방 소진될 수 있어요. Trip.com 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받아요.</p></aside>
+   <button type="submit">검색 ↗</button></div></form>
    <div class="wxmon"><a href="/tokyo/stay/hotels/" data-stayc="tokyo" data-sub="hotels">도쿄</a><a href="/osaka/stay/hotels/" data-stayc="osaka" data-sub="hotels">오사카</a><a href="/fukuoka/stay/hotels/" data-stayc="fukuoka" data-sub="hotels">후쿠오카</a><a href="/hokkaido/stay/hotels/" data-stayc="hokkaido" data-sub="hotels">홋카이도</a><a href="/okinawa/stay/hotels/" data-stayc="okinawa" data-sub="hotels">오키나와</a><a href="/nagoya/stay/hotels/" data-stayc="nagoya" data-sub="hotels">나고야</a><a class="on" href="/hiroshima/stay/hotels/" data-stayc="hiroshima" data-sub="hotels">히로시마</a><a href="/shikoku/stay/hotels/" data-stayc="shikoku" data-sub="hotels">시코쿠</a></div>
    <nav class="dtabs sbtabs"><a href="/hiroshima/stay/" data-subtab="">묵기 좋은 동네</a><a href="/hiroshima/stay/hotels/" data-subtab="hotels" class="on" aria-current="page">추천 숙소</a><a href="/hiroshima/stay/booking/" data-subtab="booking">예약 방법</a></nav>
    
+   
    <h3 class="sgh"><span>추천 숙소</span></h3>
-   <p class="stsub">추천 숙소를 준비하고 있어요.</p>
+   <p class="stsub">추천 숙소를 준비하고 있어요.</p><aside class="kcp" aria-label="클룩 할인 쿠폰"><p class="kcph"><b>🎫 클룩 할인 쿠폰</b><span>코드를 복사해서 클룩 결제 화면에 넣으세요.</span></p><ul class="kcpl"><li><span class="kcpv">5% 할인</span><span class="kcpn"><b>클룩 앱 첫 숙소 예약</b><small>클룩 앱에서 숙소를 처음 예약할 때만 적용</small></span><button type="button" class="kcpc" data-kcp="HOTELONAPP" aria-label="쿠폰 코드 HOTELONAPP 복사"><b>HOTELONAPP</b><small>코드 복사</small></button><a class="kcpg" href="https://www.klook.com/ko/hotels/?aid=150228" target="_blank" rel="sponsored noopener">상품 보기</a></li></ul>
+   <p class="adnote"><b>광고</b> 클룩 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받아요.</p></aside><aside class="kcp tcp" aria-label="트립닷컴 일본 할인 쿠폰"><p class="kcph"><b>🎫 트립닷컴 일본 할인 쿠폰</b><span>코드 입력 없이, 로그인하고 쿠폰을 받으면 돼요.</span></p><ul class="kcpl"><li><span class="kcpv">50% 할인</span><span class="kcpn"><b>일본 호텔</b><small>최대 10만원 할인 · 앱 전용</small></span><span class="kcpw">매주 수요일 오전 11시 선착순</span></li><li><span class="kcpv">5% 할인</span><span class="kcpn"><b>일본 호텔 3박 이상</b><small>'일본 여행 쿠폰팩'에 들어 있어요</small></span><span class="kcpw">'모두 발급받기'로 받기</span></li></ul>
+   <a class="kcpg" href="https://kr.trip.com/sale/w/37676/gojapan.html?locale=ko-kr&amp;curr=krw&amp;Allianceid=11318805&amp;SID=338752058&amp;trip_sub1=gonihon_coupon" target="_blank" rel="sponsored noopener">쿠폰 받으러 가기</a>
+   <p class="adnote"><b>광고</b> 선착순 쿠폰은 금방 소진될 수 있어요. Trip.com 제휴 링크예요. 이 링크로 예약하면 Go Nihon Trip이 수수료를 받아요.</p></aside>
    
    
    <div class="wxlinks"><a class="btn ghost" href="/hiroshima/stay/" data-stayc="hiroshima" data-sub="">묵기 좋은 동네<i> →</i></a><a class="btn ghost" href="/hiroshima/stay/booking/" data-stayc="hiroshima" data-sub="booking">예약 방법<i> →</i></a></div>
@@ -121,10 +122,10 @@ if(cur!=="ko")document.write('<script src="'+B+'i18n/'+cur+'.js?v=bb148a69"><\/s
 
 <div class="scrim" id="scrim" hidden=""></div>
 <aside class="drawer" id="drawer" hidden="" aria-modal="true" role="dialog"></aside>
-<script src="/areas.js?v=bb148a69"></script>
-<script src="/autoreserve.js?v=bb148a69"></script>
-<script src="/google_picks.js?v=bb148a69"></script>
-<script src="/geo.js?v=bb148a69"></script>
-<script src="/app.js?v=bb148a69"></script>
+<script src="/areas.js?v=76d0ecbe"></script>
+<script src="/autoreserve.js?v=76d0ecbe"></script>
+<script src="/google_picks.js?v=76d0ecbe"></script>
+<script src="/geo.js?v=76d0ecbe"></script>
+<script src="/app.js?v=76d0ecbe"></script>
 </body>
 </html>
