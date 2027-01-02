@@ -3101,7 +3101,6 @@ V.guide = function(){
    <section class="gsec"><div class="gsech"><span class="gsi">${gsvg(sec.icon)}</span><div><h3>${esc(sec.name)}</h3><p>${esc(sec.lead)}</p></div></div>
     ${blocks.map(gBlock).join("")}
     <p class="gupd">${esc(sec.upd||GUIDE.page.upd)}</p></section>
-   <div class="gmore"><h4>다른 준비 정보</h4><div>${GUIDE.secs.filter(s=>s.key!==sec.key&&s.key!=="stay").map(s=>`<a href="${gsecHref(s.key)}" data-gsec="${s.key}">${gsvg(s.icon)}<span>${esc(s.name)}</span> →</a>`).join("")}</div></div>
   </div>`;
 };
 /* 관광지 입장료·운영 시간·휴무 (2026년 10월 확인)
@@ -4144,7 +4143,8 @@ function itinHot(c, d, i){
   const ids = [];
   if(i===0 && c.n>0){ const a = c.key.startsWith("kyoto") ? "kyoto" : /^(hakone|kobe|nara|fuji|itoshima|hakodate|furano|ishigaki|miyako|takayama)/.test(c.key) ? "" : c.city; (MRT_HOT_ARR[a]||[]).forEach(k=>ids.push(k)); }
   d.s.forEach(s=>(MRT_HOT_SPOT[s]||[]).forEach(k=>{ if(!(k==="osakyo"&&c.key==="kyoto-2n3d")) ids.push(k); }));   // 교토에 묵는 일정엔 오사카 출발 투어 안 붙임
-  const u = [...new Set(ids)].slice(0,3); if(!u.length) return "";
+  if(i===0) itinHot.seen = new Set();   // 같은 상품은 처음 나오는 날에만 (patch_dupclean.py)
+  const u = [...new Set(ids)].filter(k=>!itinHot.seen.has(k)).slice(0,3); if(!u.length) return ""; u.forEach(k=>itinHot.seen.add(k));
   return `<div class="ieat ihot"><span class="ieh">이날 쓰기 좋은 티켓·투어 · 광고</span>${u.map(k=>{const p=MRT_HOT[k];return `<a class="ieatc" href="${p.u}" target="_blank" rel="sponsored noopener"><b>${esc(p.n)}</b><em>${esc(p.k)}</em><i>${adGo(p.k)}</i></a>`;}).join("")}<small class="ihotn">마이리얼트립 마케팅 파트너십으로 구매 시 일정 비율의 수수료를 받아요.</small></div>`;
 }
 /*MRTHOT_END*/
@@ -4674,7 +4674,6 @@ const stayNb = (c,k) => c && k ? stayAreas(c).opts.find(o=>o.key===k) : null;
 const stayNbHotels = (c,o) => HOTELS.filter(h=>h.city===c && (o.name.includes(h.area) || h.area.includes(o.name.split(/[·( ]/)[0])));
 function stayNbPage(c,o){
   const a = stayAreas(c), ak = STAY_NB_AREA[o.key], n = esc(o.name), cn = esc(CITIES[c].ko);
-  const qa=(q,x)=>`<div class="faqi" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><dt itemprop="name">${q}</dt><dd itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">${x}</div></dd></div>`;
   const aps = typeof APS!=="undefined" && ak ? Object.keys(APS).filter(ap=>apOpts(ap,ak).length) : [];
   const apRows = aps.map(ap=>{ const op=apOpts(ap,ak)[0]; return `<li>${apA(ap,ak,`<b>${esc(apName(ap))}</b><span class="mode m-${op[0].mode}">${op[0].mode}</span><span class="aptm">${apMin(apSum(op))}</span><i class="apgo">›</i>`,"apm")}</li>`; }).join("");
   const spots = ak ? SPOTS.filter(x=>x.type==="spot" && x.sub===ak).slice(0,4) : [];
@@ -4683,18 +4682,13 @@ function stayNbPage(c,o){
   const near = (items) => `<ul class="stnear">${items}</ul>`;
   return `<div class="wx stnb">
    <nav class="wxcrumb" itemscope itemtype="https://schema.org/BreadcrumbList"><span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">${stayA("all",'<span itemprop="name">일본 숙소 추천과 예약 방법</span>').replace("<a ",'<a itemprop="item" ')}<meta itemprop="position" content="1"></span> › <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">${stayA(c,`<span itemprop="name">${cn} 숙소 추천</span>`).replace("<a ",'<a itemprop="item" ')}<meta itemprop="position" content="2"></span></nav>
-   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(o.for)}</p></div>${typeof hsBox==="function"?hsBox(c,o.key):""}
+   <div class="ghead"><h2>${n} 숙소 추천</h2></div>${typeof hsBox==="function"?hsBox(c,o.key):""}
    <nav class="wxmon stjump">${a.opts.map(x=>stayA(c,esc(x.name),x.key===o.key?"on":"",x.key)).join("")}</nav>
    <article class="gblk starea"><dl><dt>장점</dt><dd>${esc(o.pros)}</dd><dt>단점</dt><dd>${esc(o.cons)}</dd><dt>이런 분께</dt><dd>${esc(o.for)}</dd></dl></article>${typeof stayNote==="function"?stayNote(c,o.key):""}
    ${apRows?`<section class="stsec"><h3 class="sgh"><span>공항에서 시내 가는 법</span></h3><ul class="apmini">${apRows}</ul></section>`:""}
    ${spots.length?`<section class="stsec"><h3 class="sgh"><span>근처 관광지</span></h3>${near(spots.map(x=>`<li><a href="${placeHref(x.id)}" data-open="${x.id}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></a></li>`).join(""))}</section>`:""}
    ${shops.length?`<section class="stsec"><h3 class="sgh"><span>근처 맛집</span></h3>${near(shops.map(x=>`<li><a href="${esc(shopHref(x)||"#")}" target="_blank" rel="noopener"><b>${esc(x.n)}</b><span>${esc([x.dish,x.feat].filter(Boolean).join(" · "))}</span></a></li>`).join(""))}</section>`:""}
    ${hs.length||tripBox(tripNb(c,o.key))?`<section class="stsec"><h3 class="sgh"><span>추천 숙소</span></h3>${hs.length?`<div class="hgrid">${hs.map(hotelCard).join("")}</div>`:""}${tripBox(tripNb(c,o.key))}${STAY_AD}</section>`:""}
-   <section class="gblk faq" itemscope itemtype="https://schema.org/FAQPage"><h4>자주 묻는 질문</h4><dl>
-    ${qa(`${n}에 묵으면 좋은 점은 무엇인가요?`, esc(o.pros))}
-    ${qa(`${n}에 묵을 때 아쉬운 점은 무엇인가요?`, esc(o.cons))}
-    ${qa(`${n}는 어떤 여행자에게 맞나요?`, esc(o.for))}
-   </dl></section>
    <div class="wxlinks">${stayA(c,`${cn} 숙소 추천<i> →</i>`,"btn ghost")}${stayA(c,`예약 방법<i> →</i>`,"btn ghost","booking")}</div>
   </div>`;
 }
@@ -4977,11 +4971,11 @@ V.drink = function(){
    <div class="ghead"><h2>${n} 술 여행</h2><p>${esc(DRINK_INTRO[c])}</p></div>
    ${drinkChips(c,t)}
    ${drinkTabs(c,t)}
-   <h3 class="sgh"><span>${esc(DRINK_TAB_LABEL[t])}</span></h3>
+   ${t==="tips"?"":`<h3 class="sgh"><span>${esc(DRINK_TAB_LABEL[t])}</span></h3>`}
    ${body}
    ${note}
    ${faq.length?`<section class="gblk faq" itemscope itemtype="https://schema.org/FAQPage"><h4>자주 묻는 질문</h4><dl>${faq.join("")}</dl></section>`:""}
-   <div class="wxlinks">${DRINK_TABS.filter(k=>k!==t).map(k=>drinkA(c,`${esc(DRINK_TAB_LABEL[k])}<i> →</i>`,"btn ghost",k)).join("")}${typeof stayA==="function"?stayA(c,`${n} 숙소 추천<i> →</i>`,"btn ghost"):""}</div>
+   <div class="wxlinks">${typeof stayA==="function"?stayA(c,`${n} 숙소 추천<i> →</i>`,"btn ghost"):""}</div>
   </div>`;
 };
 /*DRINK_END*/
@@ -5215,12 +5209,16 @@ V.transport = function(){
    ${body}`;
 };
 /*TTABS_END*/
+/*TWINS_BEGIN*/
+const TWIN = {s_amemura:"amemura",s_asaichi:"asaichi",s_canal:"canal",s_nipponbashi:"denden",s_hokudai:"f_hokudai_ginkgo",s_kappabashi:"kappabashi",s_kanemori:"kanemori_shop",s_kuromon:"kuromon",s_naramachi:"naramachi",nishiki:"nishiki_shop",s_nagohpine:"pineapple",s_ninenzaka:"sannenzaka",s_shinsaibashi:"shinsaibashi",s_tanukikoji:"tanuki",s_tenjinbashi:"tenjinbashi",s_tenjinchika:"tenjin",s_tsuboya:"yachimun",s_yunotsubo:"yunotsubo",s_akihabara:"akiba",s_americanvillage:"americanvillage",s_daimyo:"daimyo",s_floral:"floral",s_komachi:"komachi",s_makishi:"makishi",s_sakaimachi:"sakaimachi",s_tomita:"tomita_shop"};   // 같은 곳이 두 번 등록된 짝 (patch_dupclean.py)
+const twinKey = x => TWIN[x.id]||x.id;
+/*TWINS_END*/
 V.place = function(){
   const it = byId(st.place); if(!it) return "";
   const c = CITIES[it.city], A = it.sub&&AREA[it.sub], view = TYPE_VIEW[it.type];
   const pool = ALL.filter(x=>x.id!==it.id && PLACE_TYPES.includes(x.type) && x.city===it.city);
   const hv = v => ROUTED ? ` href="${window.NT_BASE + LPRE + pathOf({...st, view:v, city:v==="home"?"all":st.city})}"` : ` href="#"`;
-  const near = [...new Set([...pool.filter(x=>x.sub===it.sub && x.type===it.type), ...pool.filter(x=>x.sub===it.sub && x.type!==it.type), ...pool.filter(x=>x.type===it.type)])].slice(0,8);
+  const near = [...new Set([...pool.filter(x=>x.sub===it.sub && x.type===it.type), ...pool.filter(x=>x.sub===it.sub && x.type!==it.type), ...pool.filter(x=>x.type===it.type)])].filter((x,i,a)=>twinKey(x)!==twinKey(it) && a.findIndex(y=>twinKey(y)===twinKey(x))===i).slice(0,8);
   return `<article class="place">
    <nav class="crumb" aria-label="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">${bcItem(1,"Go Nihon Trip",hv("home")+' data-view="home"')}<i>›</i>${bcItem(2,`<span>${esc(c.ko)}</span>${A?`<i> · </i><span>${esc(A.ko)}</span>`:""}<i> · </i><span>${esc(PAGE_LABEL[view])}</span>`,`${hv(view)} data-view="${view}"`)}<i>›</i>${bcItem(3,`<span>${esc(it.name)}</span>`)}</nav>
    <div class="pl-grid">${plateHTML(it)}<div class="pl-main">${detailHTML(it,"h1")}</div></div>

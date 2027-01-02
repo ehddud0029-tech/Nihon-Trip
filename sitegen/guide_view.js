@@ -60,6 +60,5 @@ V.guide = function(){
    <section class="gsec"><div class="gsech"><span class="gsi">${gsvg(sec.icon)}</span><div><h3>${esc(sec.name)}</h3><p>${esc(sec.lead)}</p></div></div>
     ${blocks.map(gBlock).join("")}
     <p class="gupd">${esc(sec.upd||GUIDE.page.upd)}</p></section>
-   <div class="gmore"><h4>다른 준비 정보</h4><div>${GUIDE.secs.filter(s=>s.key!==sec.key&&s.key!=="stay").map(s=>`<a href="${gsecHref(s.key)}" data-gsec="${s.key}">${gsvg(s.icon)}<span>${esc(s.name)}</span> →</a>`).join("")}</div></div>
   </div>`;
 };

@@ -96,7 +96,6 @@ const stayNb = (c,k) => c && k ? stayAreas(c).opts.find(o=>o.key===k) : null;
 const stayNbHotels = (c,o) => HOTELS.filter(h=>h.city===c && (o.name.includes(h.area) || h.area.includes(o.name.split(/[·( ]/)[0])));
 function stayNbPage(c,o){
   const a = stayAreas(c), ak = STAY_NB_AREA[o.key], n = esc(o.name), cn = esc(CITIES[c].ko);
-  const qa=(q,x)=>`<div class="faqi" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><dt itemprop="name">${q}</dt><dd itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">${x}</div></dd></div>`;
   const aps = typeof APS!=="undefined" && ak ? Object.keys(APS).filter(ap=>apOpts(ap,ak).length) : [];
   const apRows = aps.map(ap=>{ const op=apOpts(ap,ak)[0]; return `<li>${apA(ap,ak,`<b>${esc(apName(ap))}</b><span class="mode m-${op[0].mode}">${op[0].mode}</span><span class="aptm">${apMin(apSum(op))}</span><i class="apgo">›</i>`,"apm")}</li>`; }).join("");
   const spots = ak ? SPOTS.filter(x=>x.type==="spot" && x.sub===ak).slice(0,4) : [];
@@ -105,18 +104,13 @@ function stayNbPage(c,o){
   const near = (items) => `<ul class="stnear">${items}</ul>`;
   return `<div class="wx stnb">
    <nav class="wxcrumb" itemscope itemtype="https://schema.org/BreadcrumbList"><span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">${stayA("all",'<span itemprop="name">일본 숙소 추천과 예약 방법</span>').replace("<a ",'<a itemprop="item" ')}<meta itemprop="position" content="1"></span> › <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">${stayA(c,`<span itemprop="name">${cn} 숙소 추천</span>`).replace("<a ",'<a itemprop="item" ')}<meta itemprop="position" content="2"></span></nav>
-   <div class="ghead"><h2>${n} 숙소 추천</h2><p>${esc(o.for)}</p></div>${typeof hsBox==="function"?hsBox(c,o.key):""}
+   <div class="ghead"><h2>${n} 숙소 추천</h2></div>${typeof hsBox==="function"?hsBox(c,o.key):""}
    <nav class="wxmon stjump">${a.opts.map(x=>stayA(c,esc(x.name),x.key===o.key?"on":"",x.key)).join("")}</nav>
    <article class="gblk starea"><dl><dt>장점</dt><dd>${esc(o.pros)}</dd><dt>단점</dt><dd>${esc(o.cons)}</dd><dt>이런 분께</dt><dd>${esc(o.for)}</dd></dl></article>${typeof stayNote==="function"?stayNote(c,o.key):""}
    ${apRows?`<section class="stsec"><h3 class="sgh"><span>공항에서 시내 가는 법</span></h3><ul class="apmini">${apRows}</ul></section>`:""}
    ${spots.length?`<section class="stsec"><h3 class="sgh"><span>근처 관광지</span></h3>${near(spots.map(x=>`<li><a href="${placeHref(x.id)}" data-open="${x.id}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></a></li>`).join(""))}</section>`:""}
    ${shops.length?`<section class="stsec"><h3 class="sgh"><span>근처 맛집</span></h3>${near(shops.map(x=>`<li><a href="${esc(shopHref(x)||"#")}" target="_blank" rel="noopener"><b>${esc(x.n)}</b><span>${esc([x.dish,x.feat].filter(Boolean).join(" · "))}</span></a></li>`).join(""))}</section>`:""}
    ${hs.length||tripBox(tripNb(c,o.key))?`<section class="stsec"><h3 class="sgh"><span>추천 숙소</span></h3>${hs.length?`<div class="hgrid">${hs.map(hotelCard).join("")}</div>`:""}${tripBox(tripNb(c,o.key))}${STAY_AD}</section>`:""}
-   <section class="gblk faq" itemscope itemtype="https://schema.org/FAQPage"><h4>자주 묻는 질문</h4><dl>
-    ${qa(`${n}에 묵으면 좋은 점은 무엇인가요?`, esc(o.pros))}
-    ${qa(`${n}에 묵을 때 아쉬운 점은 무엇인가요?`, esc(o.cons))}
-    ${qa(`${n}는 어떤 여행자에게 맞나요?`, esc(o.for))}
-   </dl></section>
    <div class="wxlinks">${stayA(c,`${cn} 숙소 추천<i> →</i>`,"btn ghost")}${stayA(c,`예약 방법<i> →</i>`,"btn ghost","booking")}</div>
   </div>`;
 }

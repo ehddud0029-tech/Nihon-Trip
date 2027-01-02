@@ -229,11 +229,11 @@ V.drink = function(){
    <div class="ghead"><h2>${n} 술 여행</h2><p>${esc(DRINK_INTRO[c])}</p></div>
    ${drinkChips(c,t)}
    ${drinkTabs(c,t)}
-   <h3 class="sgh"><span>${esc(DRINK_TAB_LABEL[t])}</span></h3>
+   ${t==="tips"?"":`<h3 class="sgh"><span>${esc(DRINK_TAB_LABEL[t])}</span></h3>`}
    ${body}
    ${note}
    ${faq.length?`<section class="gblk faq" itemscope itemtype="https://schema.org/FAQPage"><h4>자주 묻는 질문</h4><dl>${faq.join("")}</dl></section>`:""}
-   <div class="wxlinks">${DRINK_TABS.filter(k=>k!==t).map(k=>drinkA(c,`${esc(DRINK_TAB_LABEL[k])}<i> →</i>`,"btn ghost",k)).join("")}${typeof stayA==="function"?stayA(c,`${n} 숙소 추천<i> →</i>`,"btn ghost"):""}</div>
+   <div class="wxlinks">${typeof stayA==="function"?stayA(c,`${n} 숙소 추천<i> →</i>`,"btn ghost"):""}</div>
   </div>`;
 };
 /*DRINK_END*/
