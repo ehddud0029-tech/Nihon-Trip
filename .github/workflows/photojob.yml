@@ -8,11 +8,19 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: {shard: [0,1,2,3,4,5,6,7,8,9]}
     steps:
       - uses: actions/checkout@v4
+        with: {sparse-checkout: photojob}
       - run: sudo apt-get install -y -q fonts-noto-cjk >/dev/null; pip install -q pillow
-      - run: cd photojob && python3 more.py
-      - run: |
+      - run: cd photojob && timeout 720 python3 -u more.py ${{ matrix.shard }}
+      - if: always()
+        run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add photojob && git commit -m "photo candidates" && git push
+          git add photojob/out && git commit -m "photo candidates ${{ matrix.shard }}"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%5+2)); done

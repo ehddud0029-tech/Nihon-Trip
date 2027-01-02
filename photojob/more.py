@@ -3,16 +3,20 @@ import json,time,urllib.request,urllib.parse,re,html,io,os
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw,ImageFont
 UA='photo-candidate-fetch/1.0'
-def get(url,n=4):
+def get(url,n=3):
     for k in range(n):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':UA}),timeout=60) as r: return r.read()
-        except Exception as e: err=e; time.sleep(3*(k+1))
+            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':UA}),timeout=20) as r: return r.read()
+        except Exception as e: err=e; time.sleep(1.5*(k+1))
     print('fail',url[:120],err); return b''
 def api(base,**p):
-    b=get(base+'?'+urllib.parse.urlencode(dict(p,format='json',formatversion='2',maxlag=5)))
-    try: return json.loads(b).get('query',{})
-    except Exception: return {}
+    for k in range(3):
+        b=get(base+'?'+urllib.parse.urlencode(dict(p,format='json',formatversion='2')))
+        try: j=json.loads(b)
+        except Exception: continue
+        if 'error' in j: print('apierr',j['error'].get('code')); time.sleep(2); continue
+        return j.get('query',{})
+    return {}
 C='https://commons.wikimedia.org/w/api.php'
 strip=lambda s: re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',s or ''))).strip()
 II=dict(prop='imageinfo',iiprop='url|size|mime|extmetadata',iiurlwidth=250,iiextmetadatafilter='Artist|LicenseShortName|ImageDescription|Categories|DateTimeOriginal')
@@ -57,10 +61,13 @@ def one(a):
         art[o['artist']]=art.get(o['artist'],0)+1; pre.add(kk); o.pop('cats'); o['why']=o['why'][:3]; out.append(o)
         if len(out)>=6: break
     return k,{'cats':cats,'c':out}
-IT=json.load(open('items.json',encoding='utf-8'))
+import sys
+SH=int(sys.argv[1]); IT=json.load(open('items.json',encoding='utf-8')); IT=dict(list(IT.items())[SH*60:SH*60+60]); T0=time.time()
 with ThreadPoolExecutor(4) as ex: R=dict(ex.map(one,IT.items()))
-json.dump(R,open('more.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
+os.makedirs('out',exist_ok=True)
+json.dump(R,open(f'out/more{SH}.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print('items',len(R),'with2',sum(len(v['c'])>=2 for v in R.values()),'zero',sum(not v['c'] for v in R.values()))
+print('api sec',time.time()-T0)
 import hashlib
 def turl(f,w=250):
     n=f.replace(' ','_'); h=hashlib.md5(n.encode()).hexdigest(); q=urllib.parse.quote(n)
@@ -68,10 +75,10 @@ def turl(f,w=250):
 F=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',13)
 def im(u):
     if not u: return None
-    b=get(u,3)
+    b=get(u,2)
     try: return Image.open(io.BytesIO(b)).convert('RGB')
     except Exception: return None
-os.makedirs('sheets',exist_ok=True)
+os.makedirs('out',exist_ok=True)
 ks=list(IT); TW,TH=190,122; RW=TW*7
 for n in range(0,len(ks),10):
     S=Image.new('RGB',(RW,10*(TH+20)),'white'); D=ImageDraw.Draw(S)
@@ -82,4 +89,6 @@ for n in range(0,len(ks),10):
             p.thumbnail((TW-4,TH-2)); S.paste(p,(c*TW,r*(TH+20)+18))
     for r,k in enumerate(ks[n:n+10]):
         D.text((2,r*(TH+20)),f"[{k}] {IT[k]['name']} {IT[k]['jp']} ({IT[k]['area']})",fill='red',font=F)
-    S.save(f'sheets/s{n//10:02d}.jpg',quality=82)
+    S.save(f'out/s{SH*6+n//10:02d}.jpg',quality=82)
+
+print('all sec',time.time()-T0)
